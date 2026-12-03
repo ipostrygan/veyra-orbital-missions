@@ -1,4 +1,4 @@
-import { SPHERE } from "../sphere";
+import { SPHERE } from "../config";
 
 export const FOV = 30;
 

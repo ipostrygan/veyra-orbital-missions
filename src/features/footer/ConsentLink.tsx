@@ -1,6 +1,6 @@
 "use client";
 
-import { resetConsent } from "./consent";
+import { resetConsent } from "./hooks/useConsent";
 
 /** Reopens the consent banner. */
 export function ConsentLink({ className }: { readonly className?: string }) {

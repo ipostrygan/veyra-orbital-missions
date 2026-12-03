@@ -3,7 +3,7 @@
 import { type RefObject, useEffect, useMemo, useRef } from "react";
 import { useFrame } from "@react-three/fiber";
 import type { Mesh, ShaderMaterial, SphereGeometry } from "three";
-import type { JourneyProgress } from "../progress";
+import type { JourneyProgress } from "../utils/progress";
 import { createMorphSphereMaterial } from "./sphereMaterial";
 
 /** Radians per second, and per chapter of scroll. */

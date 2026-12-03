@@ -5,7 +5,7 @@ import { Canvas, useFrame } from "@react-three/fiber";
 import type { PerspectiveCamera } from "three";
 import { ReadySignal } from "@/components/three/ReadySignal";
 import { isLiteDevice } from "@/lib/device";
-import type { JourneyProgress } from "../progress";
+import type { JourneyProgress } from "../utils/progress";
 import { FOV, sphereDistance } from "./framing";
 import { MorphSphere } from "./MorphSphere";
 import { TextRings } from "./TextRings";

@@ -17,7 +17,7 @@ import {
 import { formatArea, formatPriceCompact, formatUsdCompact } from "@/lib/format";
 import type { CatalogIds } from "@/domain/manifest";
 import { missionStories } from "@/domain/missionStories";
-import { type Picture, suiteSpecs, tierPictures } from "../catalog";
+import { type Picture, suiteSpecs, tierPictures } from "../data";
 import { FieldMessages } from "../Field";
 import { type FormErrors, fieldId } from "../utils/form";
 

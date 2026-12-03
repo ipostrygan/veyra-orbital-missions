@@ -3,7 +3,7 @@
 import { type RefObject, use, useEffect, useMemo, useRef } from "react";
 import { useFrame } from "@react-three/fiber";
 import { DoubleSide, type Group, MathUtils, MeshBasicMaterial } from "three";
-import type { JourneyProgress } from "../progress";
+import type { JourneyProgress } from "../utils/progress";
 import { createRingGeometry, loadRingText } from "./ringText";
 
 type RingSpec = {

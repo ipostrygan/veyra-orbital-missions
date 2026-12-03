@@ -3,7 +3,7 @@
 import { useCallback, useRef } from "react";
 import { useScrollChapter } from "@/hooks/useScrollChapter";
 import { BEAT, handoverAt, JOURNEY_LENGTH } from "../chapters";
-import type { JourneyProgress } from "../progress";
+import type { JourneyProgress } from "../utils/progress";
 import { formatTelemetry, type TelemetryReadout, telemetryAt } from "../utils/telemetry";
 
 /** Pinned for this many viewport heights: a little over one per chapter. */

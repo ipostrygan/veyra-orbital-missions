@@ -1,9 +1,9 @@
 "use client";
 
-import { introPlayed } from "@/lib/intro/store";
-import { COUNTDOWN_SECONDS } from "./utils/readout";
 import { useIntroPhase } from "@/hooks/useIntroPhase";
+import { introPlayed } from "@/lib/intro/store";
 import { useIntroSequence } from "./hooks/useIntroSequence";
+import { COUNTDOWN_SECONDS } from "./utils/readout";
 
 /**
  * Black screen, "VEYRA" and "ORBITAL" at the edges, a 1px line growing

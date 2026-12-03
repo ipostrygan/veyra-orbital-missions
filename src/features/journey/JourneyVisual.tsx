@@ -7,7 +7,7 @@ import { useInView } from "@/hooks/useInView";
 import { useNearView } from "@/hooks/useNearView";
 import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 import { cn } from "@/lib/cn";
-import type { JourneyProgress } from "./progress";
+import type { JourneyProgress } from "./utils/progress";
 
 const JourneyScene = dynamic(() => import("./scene/JourneyScene"), { ssr: false, loading: () => null });
 

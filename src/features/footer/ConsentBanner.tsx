@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { CtaButton } from "@/components/ui/CtaLink";
 import { Label } from "@/components/ui/Label";
 import { useIntroPhase } from "@/hooks/useIntroPhase";
-import { setConsent, useConsent } from "./consent";
+import { setConsent, useConsent } from "./hooks/useConsent";
 
 /** Long enough after the hand-off that the hero lands first. */
 const DELAY_MS = 2400;

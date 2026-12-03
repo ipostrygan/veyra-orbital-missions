@@ -6,7 +6,7 @@ import { chapters, handoverAt } from "./chapters";
 import { JourneyChapter } from "./JourneyChapter";
 import { JourneyHud } from "./JourneyHud";
 import { JourneyVisual } from "./JourneyVisual";
-import { SPHERE_CSS } from "./sphere";
+import { SPHERE_CSS } from "./config";
 import { useJourneySequence } from "./hooks/useJourneySequence";
 
 /** Type sizes follow the sphere, so the copy always fits inside it. */
