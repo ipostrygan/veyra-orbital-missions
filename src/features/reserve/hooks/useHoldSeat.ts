@@ -4,7 +4,7 @@ import { useRef, useState } from "react"
 import type { Reservation } from "@/contracts"
 import type { Manifest } from "@/hooks/useManifest"
 import { createReservation, unavailable } from "@/lib/api"
-import { earliestStep, toReservationInput, validateStep } from "../utils/form"
+import { earliestStep, toReservationInput } from "../utils/form"
 import { outcomeFor, type SoldOutNotice } from "../utils/holdOutcome"
 import type { ReservationForm } from "./useReservation"
 
@@ -18,7 +18,7 @@ export type HoldStatus =
 /** What holding a seat reads from the form, and the commands it may give it. */
 export type HoldForm = Pick<
   ReservationForm,
-  "draft" | "context" | "attempt" | "setAttempt" | "reveal" | "goTo" | "markUnavailable" | "finish"
+  "draft" | "context" | "attempt" | "setAttempt" | "check" | "reveal" | "goTo" | "markUnavailable" | "finish"
 >
 
 /**
@@ -30,7 +30,7 @@ export type HoldForm = Pick<
  * form is `outcomeFor`; this hook only carries it out.
  */
 export function useHoldSeat(
-  { draft, context, attempt, setAttempt, reveal, goTo, markUnavailable, finish }: HoldForm,
+  { draft, context, attempt, setAttempt, check, reveal, goTo, markUnavailable, finish }: HoldForm,
   { ids, reload }: Pick<Manifest, "ids" | "reload">,
 ) {
   const [status, setStatus] = useState<HoldStatus>({ kind: "idle" })
@@ -38,9 +38,19 @@ export function useHoldSeat(
   const sending = useRef(false)
 
   const submit = async () => {
+    // Locked from the first click, since checking the form is async too.
     if (sending.current) return
+    sending.current = true
+    try {
+      await hold()
+    } finally {
+      // Always released, or the button would stay locked until a reload.
+      sending.current = false
+    }
+  }
 
-    const found = validateStep("confirm", draft, context)
+  const hold = async () => {
+    const found = await check("confirm")
     const step = earliestStep(found)
     if (step) {
       goTo(step)
@@ -59,7 +69,6 @@ export function useHoldSeat(
     setAttempt(current)
     setNotice(null)
     setStatus({ kind: "sending" })
-    sending.current = true
     let result: Awaited<ReturnType<typeof createReservation>>
     try {
       result = await createReservation(input, current.key)
@@ -68,9 +77,6 @@ export function useHoldSeat(
       // that throws. The key is kept, so a retry can't book twice.
       setStatus({ kind: "failed", message: unavailable.message })
       return
-    } finally {
-      // Always released, or the button would stay locked until a reload.
-      sending.current = false
     }
 
     if (result.ok) {

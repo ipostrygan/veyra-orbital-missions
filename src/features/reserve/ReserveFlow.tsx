@@ -92,11 +92,10 @@ function Flow() {
     guests: (
       <GuestsStep
         guest={draft.guest}
+        register={form.register}
         party={draft.mission.party}
         errors={errors}
-        onGuest={form.setGuest}
         onParty={(party: PartyId) => form.chooseSlot("party", party)}
-        onBlur={form.blur}
       />
     ),
     confirm: (

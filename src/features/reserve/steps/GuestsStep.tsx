@@ -1,21 +1,22 @@
 "use client"
 
 import { useState } from "react"
+import type { UseFormRegister } from "react-hook-form"
 import { MIN_GUEST_AGE } from "@/contracts"
 import { Label } from "@/components/ui/Label"
 import { cn } from "@/lib/cn"
 import { type PartyId, parties } from "@/domain/mission"
 import { findCountry, listCountries } from "../utils/countries"
 import { CheckField, describedBy, Field, FieldMessages, fieldControl, Select, SelectField } from "../Field"
-import { type FieldName, type FormErrors, fieldId, type GuestDetails, type GuestField } from "../utils/form"
+import { type FormErrors, fieldId, type GuestDetails, type GuestField } from "../utils/form"
 
 type GuestsStepProps = {
+  /** The current details, for what the step reads back (the dialling code, the character count). */
   readonly guest: GuestDetails
+  readonly register: UseFormRegister<GuestDetails>
   readonly party: PartyId
   readonly errors: FormErrors
-  readonly onGuest: <K extends GuestField>(field: K, value: GuestDetails[K]) => void
   readonly onParty: (party: PartyId) => void
-  readonly onBlur: (field: FieldName) => void
 }
 
 /** The latest birthday that is old enough today, for the date input's `max`. */
@@ -26,26 +27,17 @@ function latestBirthday(): string {
 }
 
 /**
- * Step 3: how many are flying, and the lead guest. Errors show when a
- * field is left (not while typing) and clear as soon as it is fixed. The
- * rules are the API's own (`reservationFields`).
+ * Step 3: how many are flying, and the lead guest. The party is part of the
+ * trip; the lead guest's fields are registered with React Hook Form. Errors
+ * show when a field is left (not while typing) and clear as soon as it is
+ * fixed. The rules are the API's own (`reservationFields`).
  */
-export function GuestsStep({ guest, party, errors, onGuest, onParty, onBlur }: GuestsStepProps) {
+export function GuestsStep({ guest, register, party, errors, onParty }: GuestsStepProps) {
   const countries = listCountries()
   const [maxBirthday] = useState(latestBirthday)
   const dial = findCountry(guest.phoneCountry)
-  /** The wiring every text control shares: value, change, blur. */
-  const control = (field: Exclude<GuestField, "medicalDeclaration" | "acceptTerms">) => ({
-    id: fieldId(field),
-    name: field,
-    value: guest[field],
-    onChange: (event: { currentTarget: { value: string } }) => onGuest(field, event.currentTarget.value),
-    onBlur: () => onBlur(field),
-  })
-  const text = (field: Exclude<GuestField, "medicalDeclaration" | "acceptTerms">) => ({
-    ...control(field),
-    error: errors[field],
-  })
+  /** What every control shares: its id, RHF's wiring, and its error. */
+  const control = (field: GuestField) => ({ id: fieldId(field), ...register(field), error: errors[field] })
 
   return (
     <div className="flex flex-col gap-14">
@@ -94,9 +86,9 @@ export function GuestsStep({ guest, party, errors, onGuest, onParty, onBlur }: G
         <legend className="mb-6">
           <Label tone="muted">Lead guest</Label>
         </legend>
-        <Field {...text("fullName")} label="Full name" autoComplete="name" required className="sm:col-span-2" />
+        <Field {...control("fullName")} label="Full name" autoComplete="name" required className="sm:col-span-2" />
         <Field
-          {...text("email")}
+          {...control("email")}
           label="Email"
           type="email"
           inputMode="email"
@@ -115,11 +107,8 @@ export function GuestsStep({ guest, party, errors, onGuest, onParty, onBlur }: G
             <span className="relative">
               <Select
                 id={fieldId("phoneCountry")}
-                name="phoneCountry"
+                {...register("phoneCountry")}
                 aria-label="Country code"
-                value={guest.phoneCountry}
-                onChange={(event) => onGuest("phoneCountry", event.currentTarget.value)}
-                onBlur={() => onBlur("phoneCountry")}
                 invalid={Boolean(errors.phoneCountry)}
                 describedBy={errors.phoneCountry ? `${fieldId("phoneCountry")}-error` : undefined}
                 autoComplete="tel-country-code"
@@ -147,7 +136,8 @@ export function GuestsStep({ guest, party, errors, onGuest, onParty, onBlur }: G
               </span>
             </span>
             <input
-              {...control("phoneNumber")}
+              id={fieldId("phoneNumber")}
+              {...register("phoneNumber")}
               type="tel"
               inputMode="tel"
               autoComplete="tel-national"
@@ -168,7 +158,7 @@ export function GuestsStep({ guest, party, errors, onGuest, onParty, onBlur }: G
         </div>
 
         <Field
-          {...text("dateOfBirth")}
+          {...control("dateOfBirth")}
           label="Date of birth"
           type="date"
           autoComplete="bday"
@@ -179,7 +169,7 @@ export function GuestsStep({ guest, party, errors, onGuest, onParty, onBlur }: G
           className="[&_input]:[color-scheme:dark]"
         />
         <SelectField
-          {...text("nationality")}
+          {...control("nationality")}
           label="Nationality"
           required
           hint="As on your passport"
@@ -197,25 +187,11 @@ export function GuestsStep({ guest, party, errors, onGuest, onParty, onBlur }: G
 
       <fieldset className="flex flex-col gap-5 border-t border-hairline pt-8">
         <legend className="sr-only">Declarations</legend>
-        <CheckField
-          id={fieldId("medicalDeclaration")}
-          name="medicalDeclaration"
-          checked={guest.medicalDeclaration}
-          onChange={(event) => onGuest("medicalDeclaration", event.currentTarget.checked)}
-          error={errors.medicalDeclaration}
-          required
-        >
+        <CheckField {...control("medicalDeclaration")} required>
           To my knowledge every guest is in good health, and each will complete medical clearance with our
           flight surgeons before launch. A guest who isn&apos;t cleared is refunded in full.
         </CheckField>
-        <CheckField
-          id={fieldId("acceptTerms")}
-          name="acceptTerms"
-          checked={guest.acceptTerms}
-          onChange={(event) => onGuest("acceptTerms", event.currentTarget.checked)}
-          error={errors.acceptTerms}
-          required
-        >
+        <CheckField {...control("acceptTerms")} required>
           I accept the terms of carriage. Holding a seat is free; the deposit is refundable until 90 days
           before launch.
         </CheckField>
@@ -228,12 +204,9 @@ export function GuestsStep({ guest, party, errors, onGuest, onParty, onBlur }: G
         </label>
         <textarea
           id={fieldId("requests")}
-          name="requests"
+          {...register("requests")}
           rows={3}
           maxLength={900}
-          value={guest.requests}
-          onChange={(event) => onGuest("requests", event.currentTarget.value)}
-          onBlur={() => onBlur("requests")}
           aria-invalid={errors.requests ? true : undefined}
           aria-describedby={describedBy(fieldId("requests"), true, errors.requests)}
           placeholder="Dietary needs, an occasion, a song for launch"
