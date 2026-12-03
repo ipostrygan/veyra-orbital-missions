@@ -58,11 +58,11 @@ src/
   contracts/           Zod schemas + error shape, imported by both server and browser
   server/              Server-only: env, Supabase client, HTTP helpers, rate limit, queries
   proxy.ts             CORS for /api
-  domain/              The booking model every feature shares: the mission (tier, suite, party, season,
-                       experience) and its price, the live manifest hook, the tier stories
+  domain/              The booking model every feature shares, pure (no React): the mission (tier, suite, party,
+                       season, experience) and its price, the API catalogue laid over it, the tier stories
   assets/photos/       NASA photographs (journey, cabins, views, experiences), imported by any feature that shows them
   features/            One folder per chapter of the page. A feature imports from domain/, components/,
-                       hooks/ and lib/, never from another feature (the intro's shared phase store aside)
+                       hooks/ and lib/, never from another feature
     header/            Nav, live UTC clock, T-minus counter
     hero/              Pinned hero chapter: masked headline, scroll-driven Earth
     journey/           Pinned LAUNCH → ORBIT → STATION → RETURN scene: photographs, HUD, one scrubbed timeline
@@ -82,12 +82,16 @@ src/
                        orbit with the station, camera framing on the limb (LIMB_TOP)
     SmoothScroll.tsx   Lenis, synced to the GSAP ticker
     ErrorBoundary.tsx  Keeps a failed enhancement (WebGL) from taking the page down
-  hooks/               useMaskReveal, useWordReveal, useScrollChapter, useInView, useNearView, useNow, usePrefersReducedMotion, useRetained, useHydrated
+  hooks/               useMaskReveal, useWordReveal, useScrollChapter, useInView, useNearView, useNow, usePrefersReducedMotion,
+                       useRetained, useHydrated, useIntroPhase, useManifest (live prices and seats)
   lib/                 Typed API client, GSAP setup, reduced-motion queries, fonts, site constants, number/price/date
                        formatting (format.ts), the UTC clock and countdown (time.ts)
+    intro/             The intro's phase store, asset tracker and timing, read by every chapter that hands off from the loader
 ```
 
 ## Conventions
+- Shared code (`components/`, `hooks/`, `lib/`, `domain/`) never imports from `features/`.
+- Inside a feature: components, content (`data.ts`, `chapters.ts`) and constants (`config.ts`) at the root; hooks in `hooks/`; logic, types and stores in `utils/`; the lazy 3D scene in `scene/`.
 - Animations live in hooks, never inline in components. Every hook goes through `gsap.matchMedia`, so `prefers-reduced-motion: reduce` gets the final state with no motion.
 - Colour, type and easing come only from theme tokens (`bg-surface`, `text-fg-muted`, `font-serif`, `label-mono`, `ease-out-expo`). Tailwind's default palette is switched off.
 - Accent orange is for CTAs, markers and live states only.
