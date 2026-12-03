@@ -1,12 +1,21 @@
-import { defineConfig, globalIgnores } from "eslint/config";
-import nextVitals from "eslint-config-next/core-web-vitals";
-import nextTs from "eslint-config-next/typescript";
+import { defineConfig, globalIgnores } from "eslint/config"
+import nextVitals from "eslint-config-next/core-web-vitals"
+import nextTs from "eslint-config-next/typescript"
+import stylistic from "@stylistic/eslint-plugin"
 
 const eslintConfig = defineConfig([
   ...nextVitals,
   ...nextTs,
   {
+    plugins: { "@stylistic": stylistic },
     rules: {
+      // No semicolons (AGENTS.md); ESLint keeps the ones ASI needs.
+      "@stylistic/semi": ["error", "never"],
+      // Members of TS interfaces and type literals: no `;` either, one per line.
+      "@stylistic/member-delimiter-style": [
+        "error",
+        { multiline: { delimiter: "none" }, singleline: { delimiter: "comma", requireLast: false } },
+      ],
       "@typescript-eslint/no-explicit-any": "error",
       "@typescript-eslint/consistent-type-imports": "error",
       // No `void` before a call to mark a promise as ignored: call it plainly (AGENTS.md).
@@ -29,6 +38,6 @@ const eslintConfig = defineConfig([
     "build/**",
     "next-env.d.ts",
   ]),
-]);
+])
 
-export default eslintConfig;
+export default eslintConfig
