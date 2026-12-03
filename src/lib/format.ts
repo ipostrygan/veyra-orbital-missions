@@ -60,6 +60,10 @@ export const formatUsdCompact = (amount: number): string => usdCompact.format(am
 /** A price that may be on request. */
 export const formatPrice = (amount: number | null): string => (amount === null ? "On request" : usd.format(amount));
 
+/** The same, compact: "$2.4M" or "On request". */
+export const formatPriceCompact = (amount: number | null): string =>
+  amount === null ? "On request" : usdCompact.format(amount);
+
 /** A line added on top of a price: "Included" when it costs nothing. */
 export const formatSupplement = (amount: number): string => (amount === 0 ? "Included" : `+${usd.format(amount)}`);
 

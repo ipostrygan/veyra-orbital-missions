@@ -14,7 +14,7 @@ import {
   tierOf,
   tiers,
 } from "@/domain/mission";
-import { formatArea, formatUsdCompact } from "@/lib/format";
+import { formatArea, formatPriceCompact, formatUsdCompact } from "@/lib/format";
 import type { CatalogIds } from "@/domain/useManifest";
 import { missionStories } from "@/domain/missionStories";
 import { type Picture, suiteSpecs, tierPictures } from "../catalog";
@@ -77,11 +77,11 @@ export function CabinStep({ mission, rates, ids, errors, onChoose }: CabinStepPr
                     <span className="label-mono text-fg-subtle">Includes {includes.join(" + ")}</span>
                   ) : null}
                   <span className="text-lg font-medium tabular-nums sm:hidden">
-                    {price === null ? "On request" : formatUsdCompact(price)}
+                    {formatPriceCompact(price)}
                   </span>
                 </span>
                 <span className="hidden self-center text-right text-xl font-medium tracking-tight tabular-nums sm:block">
-                  {price === null ? "On request" : formatUsdCompact(price)}
+                  {formatPriceCompact(price)}
                 </span>
               </ChoiceCard>
             );
