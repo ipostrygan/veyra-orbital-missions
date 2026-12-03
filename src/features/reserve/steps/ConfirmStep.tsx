@@ -9,7 +9,7 @@ import { capitalize, formatCalendarDate, formatFullDay, formatGuests, formatPric
 import { formatUtcTime } from "@/lib/time";
 import { experienceOf, type Mission, partyOf, type Quote, suiteOf, tierOf } from "@/domain/mission";
 import { findCountry } from "../countries";
-import { type GuestDetails, fullPhone } from "../form";
+import { formatPhone, type GuestDetails } from "../form";
 import { StepLink } from "../StepLink";
 import { formatStepIndex, type StepId, steps } from "../steps";
 import type { HoldStatus } from "../useHoldSeat";
@@ -71,7 +71,7 @@ export function ConfirmStep({
           <Row term="Guests" value={capitalize(formatGuests(guests))} />
           <Row term="Lead guest" value={guest.fullName} />
           <Row term="Email" value={guest.email} />
-          <Row term="Phone" value={fullPhone(guest).replace(/^(\+\d{1,3}?)(\d{3,4})(\d+)$/, "$1 $2 $3")} />
+          <Row term="Phone" value={formatPhone(guest)} />
           <Row
             term="Born"
             value={guest.dateOfBirth ? formatCalendarDate(guest.dateOfBirth) : ""}

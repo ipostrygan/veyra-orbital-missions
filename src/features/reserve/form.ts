@@ -106,6 +106,10 @@ export function fullPhone(guest: Pick<GuestDetails, "phoneCountry" | "phoneNumbe
   return `+${country?.dial ?? ""}${digits}`;
 }
 
+/** The full number spaced for reading back on the confirm step. */
+export const formatPhone = (guest: Pick<GuestDetails, "phoneCountry" | "phoneNumber">): string =>
+  fullPhone(guest).replace(/^(\+\d{1,3}?)(\d{3,4})(\d+)$/, "$1 $2 $3");
+
 /* ------------------------------------------------------------------ */
 /* Validation                                                          */
 /* ------------------------------------------------------------------ */
