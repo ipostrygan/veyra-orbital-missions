@@ -54,7 +54,7 @@ export function ExperienceDetail({ experience, onClose }: ExperienceDetailProps)
             <div className="flex flex-col gap-6">
               <Label>Included in every stay · Photo {shown.credit}</Label>
               <div>
-                <CtaLink href="#booking">Reserve a seat</CtaLink>
+                <CtaLink href="/reserve">Reserve a seat</CtaLink>
               </div>
             </div>
           </div>
