@@ -19,7 +19,7 @@ import {
   type ValidationContext,
   validateField,
 } from "./form";
-import type { Attempt } from "./utils/storage";
+import type { Attempt } from "./storage";
 
 /**
  * The reservation being filled in, as a pure reducer: every change the

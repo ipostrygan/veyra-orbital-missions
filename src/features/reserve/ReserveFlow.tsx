@@ -15,7 +15,7 @@ import { ConfirmStep } from "./steps/ConfirmStep";
 import { DateStep } from "./steps/DateStep";
 import { GuestsStep } from "./steps/GuestsStep";
 import { StepLink } from "./StepLink";
-import { formatStepIndex, type StepId, stepAt, stepIndex, steps } from "./steps";
+import { formatStepIndex, type StepId, stepAt, stepIndex, steps } from "./utils/steps";
 import { HeldReservation } from "./success/HeldReservation";
 import { Success } from "./success/Success";
 import { MobileSummary, SummaryCard } from "./Summary";

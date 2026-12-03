@@ -15,10 +15,10 @@ import {
   noContext,
   type ValidationContext,
   validateStep,
-} from "../form";
-import { draftOf, initialState, type Live, reservationReducer } from "../reservationState";
+} from "../utils/form";
+import { draftOf, initialState, type Live, reservationReducer } from "../utils/reservationState";
 import { type Attempt, clearDraft, loadDraft, saveDraft } from "../utils/storage";
-import { parseStep, STEP_PARAM, type StepId, stepAt, stepHref, stepIndex } from "../steps";
+import { parseStep, STEP_PARAM, type StepId, stepAt, stepHref, stepIndex } from "../utils/steps";
 
 /**
  * The reservation being filled in: the draft, its errors and the current

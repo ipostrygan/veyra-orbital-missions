@@ -9,7 +9,7 @@ import { formatUtcTime } from "@/lib/time";
 import { canBoard, findDeparture, type Season, seasonOfLaunch } from "@/domain/mission";
 import type { ManifestStatus } from "@/domain/useManifest";
 import { FieldMessages } from "../Field";
-import { fieldId } from "../form";
+import { fieldId } from "../utils/form";
 import type { SoldOutNotice } from "../utils/holdOutcome";
 
 type DateStepProps = {

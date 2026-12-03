@@ -7,7 +7,7 @@ import { cn } from "@/lib/cn";
 import { type PartyId, parties } from "@/domain/mission";
 import { findCountry, listCountries } from "../utils/countries";
 import { CheckField, describedBy, Field, FieldMessages, fieldControl, Select, SelectField } from "../Field";
-import { type FieldName, type FormErrors, fieldId, type GuestDetails, type GuestField } from "../form";
+import { type FieldName, type FormErrors, fieldId, type GuestDetails, type GuestField } from "../utils/form";
 
 type GuestsStepProps = {
   readonly guest: GuestDetails;

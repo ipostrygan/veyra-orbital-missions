@@ -9,9 +9,9 @@ import { capitalize, formatCalendarDate, formatFullDay, formatGuests, formatPric
 import { formatUtcTime } from "@/lib/time";
 import { experienceOf, type Mission, partyOf, type Quote, suiteOf, tierOf } from "@/domain/mission";
 import { findCountry } from "../utils/countries";
-import { formatPhone, type GuestDetails } from "../form";
+import { formatPhone, type GuestDetails } from "../utils/form";
 import { StepLink } from "../StepLink";
-import { formatStepIndex, type StepId, steps } from "../steps";
+import { formatStepIndex, type StepId, steps } from "../utils/steps";
 import type { HoldStatus } from "../hooks/useHoldSeat";
 
 type ConfirmStepProps = {

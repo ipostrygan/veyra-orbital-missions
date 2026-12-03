@@ -2,7 +2,7 @@
 
 import type { ReactNode } from "react";
 import { cn } from "@/lib/cn";
-import { formatStepIndex, type StepId, stepIndex, steps } from "./steps";
+import { formatStepIndex, type StepId, stepIndex, steps } from "./utils/steps";
 
 type StepRailProps = {
   readonly current: StepId;

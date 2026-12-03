@@ -1,4 +1,4 @@
-import { steps } from "./steps";
+import { steps } from "./utils/steps";
 
 /**
  * The page as it prerenders, before the flow reads the URL: the rail and

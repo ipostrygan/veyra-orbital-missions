@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { missionQuery, namesMission, parseMission, type SearchParamsLike } from "@/domain/mission";
 import { guessCountry } from "./countries";
-import { type Draft, emptyGuest, type GuestDetails } from "../form";
+import { type Draft, emptyGuest, type GuestDetails } from "./form";
 
 /**
  * The draft lives in sessionStorage: it survives a reload, a trip back to

@@ -2,7 +2,7 @@
 
 import type { AnchorHTMLAttributes, MouseEvent } from "react";
 import type { Mission } from "@/domain/mission";
-import { type StepId, stepHref } from "./steps";
+import { type StepId, stepHref } from "./utils/steps";
 
 type StepLinkProps = Omit<AnchorHTMLAttributes<HTMLAnchorElement>, "href" | "onClick"> & {
   readonly mission: Mission;
