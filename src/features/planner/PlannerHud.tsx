@@ -4,7 +4,7 @@ import { Label, LiveDot } from "@/components/ui/Label";
 import { useNow } from "@/hooks/useNow";
 import { cn } from "@/lib/cn";
 import { formatFixed } from "@/lib/format";
-import { formatCountdown, formatLatLon, nextSunrise, stationState } from "./orbit";
+import { formatCountdown, formatLatLon, nextSunrise, stationState } from "./utils/orbit";
 import type { View } from "./scene/views";
 
 

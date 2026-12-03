@@ -1,5 +1,5 @@
 import { formatFixed } from "@/lib/format";
-import { BEAT } from "./chapters";
+import { BEAT } from "../chapters";
 
 export type Telemetry = {
   /** Kilometres above sea level. */

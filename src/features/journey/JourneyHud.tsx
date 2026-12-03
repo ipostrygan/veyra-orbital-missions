@@ -1,7 +1,7 @@
 import { Label, LiveDot } from "@/components/ui/Label";
 import { cn } from "@/lib/cn";
 import { chapters } from "./chapters";
-import { formatTelemetry, telemetryAt } from "./telemetry";
+import { formatTelemetry, telemetryAt } from "./utils/telemetry";
 
 const pad = (value: number) => String(value).padStart(2, "0");
 const start = formatTelemetry(telemetryAt(0));

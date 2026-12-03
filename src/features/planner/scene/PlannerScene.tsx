@@ -7,7 +7,7 @@ import { ReadySignal } from "@/components/three/ReadySignal";
 import { getSceneQuality } from "@/components/three/earth/quality";
 import { MapLabel } from "../MapLabel";
 import { type SuiteId, suites } from "@/domain/mission";
-import { ALTITUDE_KM, formatLatLon, landingSite, launchSite } from "../orbit";
+import { ALTITUDE_KM, formatLatLon, landingSite, launchSite } from "../utils/orbit";
 import { CameraRig } from "./CameraRig";
 import { Globe } from "./Globe";
 import { LabelProjector } from "./LabelProjector";

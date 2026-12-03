@@ -9,7 +9,7 @@ import { useNearView } from "@/hooks/useNearView";
 import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 import { cn } from "@/lib/cn";
 import { describeMission, type Mission, suiteOf } from "@/domain/mission";
-import { formatLatLon, landingSite, launchSite } from "./orbit";
+import { formatLatLon, landingSite, launchSite } from "./utils/orbit";
 import { OrbitChart } from "./OrbitChart";
 import { PlannerHud } from "./PlannerHud";
 import type { View } from "./scene/views";

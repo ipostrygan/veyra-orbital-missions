@@ -10,7 +10,7 @@ import { canBoard, findDeparture, type Season, seasonOfLaunch } from "@/domain/m
 import type { ManifestStatus } from "@/domain/useManifest";
 import { FieldMessages } from "../Field";
 import { fieldId } from "../form";
-import type { SoldOutNotice } from "../holdOutcome";
+import type { SoldOutNotice } from "../utils/holdOutcome";
 
 type DateStepProps = {
   readonly departures: readonly Departure[] | null;

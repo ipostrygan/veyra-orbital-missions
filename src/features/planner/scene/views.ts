@@ -1,6 +1,6 @@
 import { MathUtils, Vector3 } from "three";
 import type { SuiteId } from "@/domain/mission";
-import { add, landingSite, launchSite, normalize, toVector } from "../orbit";
+import { add, landingSite, launchSite, normalize, toVector } from "../utils/orbit";
 import { suiteModules } from "./station";
 import type { Track } from "./track";
 

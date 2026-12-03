@@ -1,7 +1,7 @@
 "use client";
 
 import { introPlayed } from "./introStore";
-import { COUNTDOWN_SECONDS } from "./readout";
+import { COUNTDOWN_SECONDS } from "./utils/readout";
 import { useIntroPhase } from "./useIntroPhase";
 import { useIntroSequence } from "./useIntroSequence";
 

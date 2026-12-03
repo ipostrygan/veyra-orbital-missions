@@ -6,7 +6,7 @@ import { prefersReducedMotion } from "@/lib/motion";
 import { INTRO } from "./config";
 import { getIntroAssetProgress, trackIntroAsset } from "./introAssets";
 import { getIntroPhase, launchIntro, writeAttribute } from "./introStore";
-import { altitudeAt, countdownAt } from "./readout";
+import { altitudeAt, countdownAt } from "./utils/readout";
 
 /** Share of the remaining gap the shown progress closes each 60fps frame. */
 const CHASE = 0.09;

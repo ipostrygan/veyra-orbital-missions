@@ -3,7 +3,7 @@ import { type Departure, type ReservationInput, reservationFields } from "@/cont
 import { findDeparture, type Mission, partyOf, suiteOf, tierOf } from "@/domain/mission";
 import type { CatalogIds } from "@/domain/useManifest";
 import { formatCount } from "@/lib/format";
-import { findCountry } from "./countries";
+import { findCountry } from "./utils/countries";
 import { type StepId, stepIds } from "./steps";
 
 /**

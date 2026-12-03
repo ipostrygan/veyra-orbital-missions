@@ -17,7 +17,7 @@ import {
   validateStep,
 } from "./form";
 import { draftOf, initialState, type Live, reservationReducer } from "./reservationState";
-import { type Attempt, clearDraft, loadDraft, saveDraft } from "./storage";
+import { type Attempt, clearDraft, loadDraft, saveDraft } from "./utils/storage";
 import { parseStep, STEP_PARAM, type StepId, stepAt, stepHref, stepIndex } from "./steps";
 
 /**

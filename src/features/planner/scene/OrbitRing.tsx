@@ -4,7 +4,7 @@ import { type RefObject, useEffect, useMemo, useRef } from "react";
 import { useFrame } from "@react-three/fiber";
 import { BufferAttribute, BufferGeometry, type Group, type Points, type ShaderMaterial } from "three";
 import { createPointsMaterial, createStationMaterial } from "@/components/three/earth/shaders";
-import { FIRST_PASS_MS, orbitPoint, trackDrift } from "../orbit";
+import { FIRST_PASS_MS, orbitPoint, trackDrift } from "../utils/orbit";
 import type { Track } from "./track";
 
 const DOTS = 320;

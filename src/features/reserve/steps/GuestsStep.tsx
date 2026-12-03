@@ -5,7 +5,7 @@ import { MIN_GUEST_AGE } from "@/contracts";
 import { Label } from "@/components/ui/Label";
 import { cn } from "@/lib/cn";
 import { type PartyId, parties } from "@/domain/mission";
-import { findCountry, listCountries } from "../countries";
+import { findCountry, listCountries } from "../utils/countries";
 import { CheckField, describedBy, Field, FieldMessages, fieldControl, Select, SelectField } from "../Field";
 import { type FieldName, type FormErrors, fieldId, type GuestDetails, type GuestField } from "../form";
 

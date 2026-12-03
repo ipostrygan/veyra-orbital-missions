@@ -1,5 +1,5 @@
 import { Vector3 } from "three";
-import { flightDirection, phaseAt, stationPosition, sunDirection } from "../orbit";
+import { flightDirection, phaseAt, stationPosition, sunDirection } from "../utils/orbit";
 
 /**
  * Where everything is this frame, from the wall clock: the station's

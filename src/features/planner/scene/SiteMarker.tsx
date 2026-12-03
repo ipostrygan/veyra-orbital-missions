@@ -4,7 +4,7 @@ import { useMemo, useRef } from "react";
 import { useFrame } from "@react-three/fiber";
 import { DoubleSide, type Mesh, type MeshBasicMaterial, Quaternion, type RingGeometry, Vector3 } from "three";
 import { ACCENT } from "@/components/three/earth/shaders";
-import { type Site, toVector } from "../orbit";
+import { type Site, toVector } from "../utils/orbit";
 
 /** Seconds per pulse. */
 const PULSE = 2.6;

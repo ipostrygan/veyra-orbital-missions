@@ -3,7 +3,7 @@ import { Label } from "@/components/ui/Label";
 import { SplitWords } from "@/components/ui/SplitWords";
 import { cn } from "@/lib/cn";
 import type { Chapter } from "./chapters";
-import { formatTelemetry, telemetryAt } from "./telemetry";
+import { formatTelemetry, telemetryAt } from "./utils/telemetry";
 
 type JourneyChapterProps = {
   readonly chapter: Chapter;

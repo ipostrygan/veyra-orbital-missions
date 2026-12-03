@@ -3,7 +3,7 @@
 import { type RefObject, useEffect, useMemo, useRef } from "react";
 import { useFrame } from "@react-three/fiber";
 import { BufferAttribute, BufferGeometry, type Points, type ShaderMaterial, Vector3 } from "three";
-import { landingSite, launchSite, toVector } from "../orbit";
+import { landingSite, launchSite, toVector } from "../utils/orbit";
 import { createArcMaterial } from "./materials";
 import type { Track } from "./track";
 

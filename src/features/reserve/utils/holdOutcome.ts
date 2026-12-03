@@ -1,7 +1,7 @@
 import type { ApiErrorDetail, Departure, ReservationInput } from "@/contracts";
 import { findDeparture } from "@/domain/mission";
-import { earliestStep, type FormErrors, fromServerFields } from "./form";
-import type { StepId } from "./steps";
+import { earliestStep, type FormErrors, fromServerFields } from "../form";
+import type { StepId } from "../steps";
 
 /** Shown on step 1 when the flight filled up between choosing it and submitting. */
 export type SoldOutNotice = { readonly headline: string; readonly detail?: string };

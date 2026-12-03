@@ -19,7 +19,7 @@ import {
   stationPosition,
   toVector,
   type Vec3,
-} from "./orbit";
+} from "./utils/orbit";
 
 /*
  * The orbit as a flat chart: an orthographic view of the globe with its

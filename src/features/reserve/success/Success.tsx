@@ -6,7 +6,7 @@ import { CtaButton, CtaLink } from "@/components/ui/CtaLink";
 import { Label, LiveDot } from "@/components/ui/Label";
 import { MaskText } from "@/components/ui/MaskText";
 import { formatDay, formatGuests, formatUsd } from "@/lib/format";
-import { downloadCalendar } from "../ics";
+import { downloadCalendar } from "../utils/ics";
 import { SuccessPlanet } from "./SuccessPlanet";
 
 /**

@@ -3,7 +3,7 @@
 import type { RefObject } from "react";
 import { useFrame } from "@react-three/fiber";
 import { type Camera, Vector3 } from "three";
-import { landingSite, launchSite, toVector } from "../orbit";
+import { landingSite, launchSite, toVector } from "../utils/orbit";
 import type { Track } from "./track";
 
 const LAUNCH = new Vector3(...toVector(launchSite));
