@@ -100,17 +100,17 @@ export function SummaryCard({ mission, departure, departuresLoading, quote, live
   );
 }
 
-/** The total: rolling when it is a figure, "On request" when the tier is quoted by the concierge. */
+/**
+ * The total: rolling when it is a figure, "On request" when the tier is
+ * quoted by the concierge. What is seen is hidden from screen readers,
+ * which get the settled figure once, from the live region.
+ */
 function Total({ quote, className }: { readonly quote: Quote; readonly className?: string }) {
   return (
     <p className={cn("tabular-nums", className)}>
-      {quote.totalUsd === null ? (
-        "On request"
-      ) : (
-        <span aria-hidden className="block">
-          <CountTo value={quote.totalUsd} format={formatUsd} />
-        </span>
-      )}
+      <span aria-hidden className="block">
+        {quote.totalUsd === null ? "On request" : <CountTo value={quote.totalUsd} format={formatUsd} />}
+      </span>
       <span className="sr-only" aria-live="polite">
         {formatPrice(quote.totalUsd)}
       </span>
@@ -130,11 +130,7 @@ export function MobileSummary(props: SummaryProps) {
         <div className="container-page flex h-16 items-center justify-between gap-4">
           <div className="flex min-w-0 flex-col">
             <Label>Estimate · {tierOf(props.mission).name}</Label>
-            <span aria-hidden className="text-lg font-medium tracking-tight tabular-nums">
-              {props.quote.totalUsd === null ? "On request" : (
-                <CountTo value={props.quote.totalUsd} format={formatUsd} />
-              )}
-            </span>
+            <Total quote={props.quote} className="text-lg font-medium tracking-tight" />
           </div>
           <button
             type="button"
