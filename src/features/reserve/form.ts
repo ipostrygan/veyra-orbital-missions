@@ -106,9 +106,18 @@ export function fullPhone(guest: Pick<GuestDetails, "phoneCountry" | "phoneNumbe
   return `+${country?.dial ?? ""}${digits}`;
 }
 
-/** The full number spaced for reading back on the confirm step. */
-export const formatPhone = (guest: Pick<GuestDetails, "phoneCountry" | "phoneNumber">): string =>
-  fullPhone(guest).replace(/^(\+\d{1,3}?)(\d{3,4})(\d+)$/, "$1 $2 $3");
+/**
+ * The full number spaced for reading back: "+44 7946 0958". The country
+ * code is split off by the chosen country's own dialling code; a number
+ * typed with a different "+" code is shown unspaced rather than guessed at.
+ */
+export function formatPhone(guest: Pick<GuestDetails, "phoneCountry" | "phoneNumber">): string {
+  const full = fullPhone(guest);
+  const dial = findCountry(guest.phoneCountry)?.dial;
+  if (!dial || !full.startsWith(`+${dial}`)) return full;
+  const national = full.slice(dial.length + 1).replace(/^(\d{3,4})(\d+)$/, "$1 $2");
+  return `+${dial} ${national}`;
+}
 
 /* ------------------------------------------------------------------ */
 /* Validation                                                          */
