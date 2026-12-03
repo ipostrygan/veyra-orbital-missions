@@ -60,8 +60,18 @@ export function useHoldSeat(
     setNotice(null);
     setStatus({ kind: "sending" });
     sending.current = true;
-    const result = await createReservation(input, current.key);
-    sending.current = false;
+    let result: Awaited<ReturnType<typeof createReservation>>;
+    try {
+      result = await createReservation(input, current.key);
+    } catch {
+      // createReservation answers failures as values; this is only for a bug
+      // that throws. The key is kept, so a retry can't book twice.
+      setStatus({ kind: "failed", message: unavailable.message });
+      return;
+    } finally {
+      // Always released, or the button would stay locked until a reload.
+      sending.current = false;
+    }
 
     if (result.ok) {
       finish();
