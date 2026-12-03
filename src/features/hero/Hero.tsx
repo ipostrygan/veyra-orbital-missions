@@ -60,7 +60,8 @@ export function Hero() {
 
       <div
         data-hero="view"
-        className="relative flex min-h-svh items-center justify-center py-24 motion-safe:absolute motion-safe:inset-0 motion-safe:opacity-0"
+        // Overlays the copy while invisible: never let it take the CTAs' clicks.
+        className="pointer-events-none relative flex min-h-svh items-center justify-center py-24 motion-safe:absolute motion-safe:inset-0 motion-safe:opacity-0"
       >
         {/* Darkens the planet just enough behind the type for AA contrast. */}
         <div
