@@ -1,4 +1,4 @@
-import type { ComponentPropsWithoutRef, ReactNode } from "react"
+import type { ComponentProps, ReactNode } from "react"
 import { cn } from "@/lib/cn"
 
 /** The look of a form control: a single hairline that brightens on hover and focus, orange when invalid. */
@@ -44,7 +44,7 @@ export function FieldMessages({ id, hint, error }: MessagesProps) {
   )
 }
 
-type FieldProps = ComponentPropsWithoutRef<"input"> & {
+type FieldProps = ComponentProps<"input"> & {
   readonly id: string
   readonly label: string
   readonly hint?: ReactNode
@@ -52,7 +52,11 @@ type FieldProps = ComponentPropsWithoutRef<"input"> & {
   readonly className?: string
 }
 
-/** A labelled input on a single hairline. aria-invalid and aria-describedby tie the error to it. */
+/**
+ * A labelled input on a single hairline. aria-invalid and aria-describedby
+ * tie the error to it. Its ref reaches the input, so React Hook Form's
+ * `register` can be spread straight onto it (as onto `SelectField` and `CheckField`).
+ */
 export function Field({ id, label, hint, error, className, ...props }: FieldProps) {
   return (
     <div className={cn("flex flex-col gap-1.5", className)}>
@@ -71,7 +75,7 @@ export function Field({ id, label, hint, error, className, ...props }: FieldProp
   )
 }
 
-type SelectFieldProps = ComponentPropsWithoutRef<"select"> & {
+type SelectFieldProps = ComponentProps<"select"> & {
   readonly id: string
   readonly label: string
   readonly hint?: ReactNode
@@ -94,7 +98,7 @@ export function SelectField({ id, label, hint, error, className, children, ...pr
   )
 }
 
-type SelectProps = Omit<ComponentPropsWithoutRef<"select">, "className"> & {
+type SelectProps = Omit<ComponentProps<"select">, "className"> & {
   readonly invalid?: boolean
   readonly describedBy?: string
   readonly className?: string
@@ -125,7 +129,7 @@ export function Select({ invalid, describedBy: described, className, children, .
   )
 }
 
-type CheckFieldProps = Omit<ComponentPropsWithoutRef<"input">, "type"> & {
+type CheckFieldProps = Omit<ComponentProps<"input">, "type"> & {
   readonly id: string
   readonly children: ReactNode
   readonly error?: string
