@@ -27,7 +27,7 @@ export function ReadySignal({ onReady }: { readonly onReady: () => void }) {
       }
       if (!cancelled) frame = requestAnimationFrame(() => ready());
     };
-    void compile();
+    compile();
     return () => {
       cancelled = true;
       cancelAnimationFrame(frame);

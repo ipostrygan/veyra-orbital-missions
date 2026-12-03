@@ -32,7 +32,7 @@ export function HeldReservation({ reference }: { readonly reference: string }) {
       else if (result.status === 404 || result.status === 422) setState({ kind: "missing" });
       else setState({ kind: "failed", message: result.error.message });
     };
-    void load(parsed.data);
+    load(parsed.data);
     return () => {
       cancelled = true;
     };

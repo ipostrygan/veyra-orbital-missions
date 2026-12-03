@@ -57,7 +57,7 @@ export function useManifest(enabled: boolean): Manifest {
         live: true,
       }));
     };
-    void load();
+    load();
     return () => {
       cancelled = true;
     };

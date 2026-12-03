@@ -24,7 +24,7 @@ export function useCabins(enabled: boolean): { readonly cabins: readonly Cabin[]
       if (result.ok) setLive(result.data);
       else console.warn("Cabins: showing seeded figures,", result.error.message);
     };
-    void load();
+    load();
     return () => {
       cancelled = true;
     };

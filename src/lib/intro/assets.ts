@@ -17,7 +17,7 @@ export function settleIntroAsset(name: string): void {
 /** Registers `task` and settles it when the promise does. */
 export function trackIntroAsset(name: string, task: Promise<unknown>): void {
   registerIntroAsset(name);
-  void settleWhenDone(name, task);
+  settleWhenDone(name, task);
 }
 
 async function settleWhenDone(name: string, task: Promise<unknown>): Promise<void> {

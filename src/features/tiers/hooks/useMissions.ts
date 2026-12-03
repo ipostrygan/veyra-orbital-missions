@@ -22,7 +22,7 @@ export function useMissions(enabled: boolean): { readonly missions: readonly Mis
       if (result.ok) setLive(result.data);
       else console.warn("Missions: showing seeded figures,", result.error.message);
     };
-    void load();
+    load();
     return () => {
       cancelled = true;
     };

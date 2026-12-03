@@ -60,7 +60,7 @@ function Flow() {
   const submit = (event: SubmitEvent<HTMLFormElement>) => {
     event.preventDefault();
     // Enter in a field moves on a step; only the last step holds the seat.
-    if (step === "confirm") void hold.submit();
+    if (step === "confirm") hold.submit();
     else form.next();
   };
 
@@ -108,7 +108,9 @@ function Flow() {
         quote={quote}
         status={hold.status}
         onEdit={form.goTo}
-        onRetry={() => void hold.submit()}
+        onRetry={() => {
+          hold.submit();
+        }}
       />
     ),
   };
