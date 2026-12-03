@@ -1,4 +1,4 @@
-import { steps } from "./utils/steps";
+import { steps } from "./utils/steps"
 
 /**
  * The page as it prerenders, before the flow reads the URL: the rail and
@@ -42,5 +42,5 @@ export function ReserveSkeleton() {
         <span className="skeleton h-96 w-full rounded-md" />
       </div>
     </div>
-  );
+  )
 }

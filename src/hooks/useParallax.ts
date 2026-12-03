@@ -1,7 +1,7 @@
-"use client";
+"use client"
 
-import { useRef } from "react";
-import { gsap, MOTION_OK, useGSAP } from "@/lib/gsap";
+import { useRef } from "react"
+import { gsap, MOTION_OK, useGSAP } from "@/lib/gsap"
 
 /**
  * Drifts the returned ref vertically while its parent scrolls through the
@@ -9,14 +9,14 @@ import { gsap, MOTION_OK, useGSAP } from "@/lib/gsap";
  * background words. Reduced motion: no-op.
  */
 export function useParallax<T extends HTMLElement>(amount = 18) {
-  const ref = useRef<T>(null);
+  const ref = useRef<T>(null)
 
   useGSAP(
     () => {
-      const element = ref.current;
-      const trigger = element?.parentElement;
-      if (!element || !trigger) return;
-      const mm = gsap.matchMedia();
+      const element = ref.current
+      const trigger = element?.parentElement
+      if (!element || !trigger) return
+      const mm = gsap.matchMedia()
       mm.add(MOTION_OK, () => {
         gsap.fromTo(
           element,
@@ -26,12 +26,12 @@ export function useParallax<T extends HTMLElement>(amount = 18) {
             ease: "none",
             scrollTrigger: { trigger, start: "top bottom", end: "bottom top", scrub: true },
           },
-        );
-      });
-      return () => mm.revert();
+        )
+      })
+      return () => mm.revert()
     },
     { dependencies: [amount] },
-  );
+  )
 
-  return ref;
+  return ref
 }

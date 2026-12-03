@@ -1,15 +1,15 @@
-"use client";
+"use client"
 
-import { useRef } from "react";
-import { registerIntroAsset, settleIntroAsset, trackIntroAsset } from "@/lib/intro/assets";
-import { introPlayed, onIntroLaunch } from "@/lib/intro/store";
-import { deferInContext, gsap, MOTION_OK, useGSAP } from "@/lib/gsap";
-import { LIMB_TOP } from "@/components/three/planet/config";
+import { useRef } from "react"
+import { registerIntroAsset, settleIntroAsset, trackIntroAsset } from "@/lib/intro/assets"
+import { introPlayed, onIntroLaunch } from "@/lib/intro/store"
+import { deferInContext, gsap, MOTION_OK, useGSAP } from "@/lib/gsap"
+import { LIMB_TOP } from "@/components/three/planet/config"
 
-const SCENE_CHUNK = "hero-scene-chunk";
-const SCENE_FRAME = "hero-scene-frame";
+const SCENE_CHUNK = "hero-scene-chunk"
+const SCENE_FRAME = "hero-scene-frame"
 
-const RISE = { duration: 2.8, ease: "expo.out" } as const;
+const RISE = { duration: 2.8, ease: "expo.out" } as const
 
 /**
  * The hero's half of the intro hand-off.
@@ -24,69 +24,69 @@ const RISE = { duration: 2.8, ease: "expo.out" } as const;
  * the intro was skipped or motion is reduced: the planet is simply at rest.
  */
 export function useHorizonHandoff<T extends HTMLElement>(loadScene: () => Promise<unknown>) {
-  const ref = useRef<T>(null);
-  const rise = useRef(1);
-  const sceneReady = useRef(false);
-  const startRise = useRef<(() => void) | null>(null);
+  const ref = useRef<T>(null)
+  const rise = useRef(1)
+  const sceneReady = useRef(false)
+  const startRise = useRef<(() => void) | null>(null)
 
   const onSceneReady = () => {
-    settleIntroAsset(SCENE_FRAME);
-    sceneReady.current = true;
-    startRise.current?.();
-  };
+    settleIntroAsset(SCENE_FRAME)
+    sceneReady.current = true
+    startRise.current?.()
+  }
 
   useGSAP(
     () => {
-      const root = ref.current;
-      if (!root) return;
+      const root = ref.current
+      if (!root) return
 
-      registerIntroAsset(SCENE_FRAME);
-      trackIntroAsset(SCENE_CHUNK, loadScene());
+      registerIntroAsset(SCENE_FRAME)
+      trackIntroAsset(SCENE_CHUNK, loadScene())
 
-      const mm = gsap.matchMedia();
+      const mm = gsap.matchMedia()
       mm.add(MOTION_OK, (context) => {
-        if (!introPlayed()) return;
+        if (!introPlayed()) return
 
-        const flare = root.querySelector<HTMLElement>('[data-horizon="flare"]');
-        const bloom = root.querySelector<HTMLElement>('[data-horizon="bloom"]');
+        const flare = root.querySelector<HTMLElement>('[data-horizon="flare"]')
+        const bloom = root.querySelector<HTMLElement>('[data-horizon="bloom"]')
         // From the limb up to the viewport's centre, where the loader's dot is.
-        const toCentre = () => -(LIMB_TOP - 0.5) * (root.offsetParent?.clientHeight ?? window.innerHeight);
-        gsap.set(root, { y: toCentre });
-        gsap.set(flare, { scaleX: 0 });
-        gsap.set(bloom, { opacity: 0 });
-        rise.current = 0;
+        const toCentre = () => -(LIMB_TOP - 0.5) * (root.offsetParent?.clientHeight ?? window.innerHeight)
+        gsap.set(root, { y: toCentre })
+        gsap.set(flare, { scaleX: 0 })
+        gsap.set(bloom, { opacity: 0 })
+        rise.current = 0
 
-        let launched = false;
-        let rising = false;
+        let launched = false
+        let rising = false
         const tryRise = deferInContext(context, () => {
-          if (!launched || !sceneReady.current || rising) return;
-          rising = true;
-          gsap.to(rise, { current: 1, ...RISE });
-          gsap.to(root, { y: 0, ...RISE });
-        });
-        startRise.current = tryRise;
+          if (!launched || !sceneReady.current || rising) return
+          rising = true
+          gsap.to(rise, { current: 1, ...RISE })
+          gsap.to(root, { y: 0, ...RISE })
+        })
+        startRise.current = tryRise
 
         const stopListening = onIntroLaunch(
           deferInContext(context, () => {
-            launched = true;
+            launched = true
             gsap
               .timeline()
               .to(flare, { scaleX: 1, duration: 1.8, ease: "expo.out" }, 0.05)
-              .to(bloom, { opacity: 1, duration: 2.4, ease: "power2.out" }, 0.1);
-            tryRise();
+              .to(bloom, { opacity: 1, duration: 2.4, ease: "power2.out" }, 0.1)
+            tryRise()
           }),
-        );
+        )
 
         return () => {
-          stopListening();
-          startRise.current = null;
-          rise.current = 1;
-        };
-      });
-      return () => mm.revert();
+          stopListening()
+          startRise.current = null
+          rise.current = 1
+        }
+      })
+      return () => mm.revert()
     },
     { scope: ref },
-  );
+  )
 
-  return { ref, rise, onSceneReady };
+  return { ref, rise, onSceneReady }
 }

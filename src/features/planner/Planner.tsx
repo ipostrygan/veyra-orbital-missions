@@ -1,21 +1,21 @@
-"use client";
+"use client"
 
-import Form from "next/form";
-import { useRef, useState } from "react";
-import { BackgroundWord } from "@/components/ui/BackgroundWord";
-import { IndexLabel, Label, LiveDot } from "@/components/ui/Label";
-import { MaskText } from "@/components/ui/MaskText";
-import { useFadeUp } from "@/hooks/useFadeUp";
-import { useNearView } from "@/hooks/useNearView";
-import { defaultMission, type Mission, type Slot, withChoice } from "@/domain/mission";
-import { MissionQuote } from "./MissionQuote";
-import { PlannerVisual } from "./PlannerVisual";
-import type { View } from "./scene/views";
-import { SentenceBuilder } from "./SentenceBuilder";
-import { useManifest } from "@/hooks/useManifest";
+import Form from "next/form"
+import { useRef, useState } from "react"
+import { BackgroundWord } from "@/components/ui/BackgroundWord"
+import { IndexLabel, Label, LiveDot } from "@/components/ui/Label"
+import { MaskText } from "@/components/ui/MaskText"
+import { useFadeUp } from "@/hooks/useFadeUp"
+import { useNearView } from "@/hooks/useNearView"
+import { defaultMission, type Mission, type Slot, withChoice } from "@/domain/mission"
+import { MissionQuote } from "./MissionQuote"
+import { PlannerVisual } from "./PlannerVisual"
+import type { View } from "./scene/views"
+import { SentenceBuilder } from "./SentenceBuilder"
+import { useManifest } from "@/hooks/useManifest"
 
 /** Which slots move the camera: the suite flies to the station, the launch window back to the route. */
-const viewForSlot: Partial<Record<Slot, View>> = { suite: "station", season: "route" };
+const viewForSlot: Partial<Record<Slot, View>> = { suite: "station", season: "route" }
 
 /**
  * "Plan your orbit": the mission in one sentence, priced live, beside a
@@ -23,18 +23,18 @@ const viewForSlot: Partial<Record<Slot, View>> = { suite: "station", season: "ro
  * choices arrive there prefilled, with or without JavaScript.
  */
 export function Planner() {
-  const [mission, setMission] = useState<Mission>(defaultMission);
-  const [view, setView] = useState<View>("route");
-  const reveal = useFadeUp<HTMLFormElement>();
-  const section = useRef<HTMLElement>(null);
-  const near = useNearView(section, "150% 0px");
-  const { rates, departures, live } = useManifest(near);
+  const [mission, setMission] = useState<Mission>(defaultMission)
+  const [view, setView] = useState<View>("route")
+  const reveal = useFadeUp<HTMLFormElement>()
+  const section = useRef<HTMLElement>(null)
+  const near = useNearView(section, "150% 0px")
+  const { rates, departures, live } = useManifest(near)
 
   const choose = (slot: Slot, id: string) => {
-    setMission((current) => withChoice(current, slot, id));
-    const next = viewForSlot[slot];
-    if (next) setView(next);
-  };
+    setMission((current) => withChoice(current, slot, id))
+    const next = viewForSlot[slot]
+    if (next) setView(next)
+  }
 
   return (
     <section
@@ -85,5 +85,5 @@ export function Planner() {
         </Form>
       </div>
     </section>
-  );
+  )
 }

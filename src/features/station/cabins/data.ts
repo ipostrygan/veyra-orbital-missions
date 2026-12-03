@@ -1,25 +1,25 @@
-import type { StaticImageData } from "next/image";
-import type { CabinType, CabinView } from "@/contracts";
+import type { StaticImageData } from "next/image"
+import type { CabinType, CabinView } from "@/contracts"
 // NASA photographs of the ISS Cupola (public domain), baked to greyscale.
-import cupolaPhoto from "@/assets/photos/cabins/cupola.jpg";
-import dawnlinePhoto from "@/assets/photos/cabins/dawnline.jpg";
-import horizonPhoto from "@/assets/photos/cabins/horizon.jpg";
+import cupolaPhoto from "@/assets/photos/cabins/cupola.jpg"
+import dawnlinePhoto from "@/assets/photos/cabins/dawnline.jpg"
+import horizonPhoto from "@/assets/photos/cabins/horizon.jpg"
 
 /** What the page shows about a cabin; the API owns its name and figures. */
-export type CabinSpecs = Pick<CabinType, "slug" | "name" | "sizeM2" | "view" | "maxGuests" | "priceModifierUsd">;
+export type CabinSpecs = Pick<CabinType, "slug" | "name" | "sizeM2" | "view" | "maxGuests" | "priceModifierUsd">
 
 /** The editorial half of a cabin: photograph and words, keyed by the API's slug. */
 export type CabinStory = {
-  readonly slug: string;
-  readonly photo: StaticImageData;
-  readonly alt: string;
-  readonly focus: string;
-  readonly summary: string;
-  readonly features: readonly string[];
-  readonly credit: string;
-};
+  readonly slug: string
+  readonly photo: StaticImageData
+  readonly alt: string
+  readonly focus: string
+  readonly summary: string
+  readonly features: readonly string[]
+  readonly credit: string
+}
 
-export type Cabin = CabinStory & { readonly specs: CabinSpecs };
+export type Cabin = CabinStory & { readonly specs: CabinSpecs }
 
 /** The three cabins the chapter features, smallest to largest. */
 export const cabinStories: readonly CabinStory[] = [
@@ -50,7 +50,7 @@ export const cabinStories: readonly CabinStory[] = [
     features: ["Seven-window observation dome", "Two sleep pods for four guests", "A host on every pass"],
     credit: "NASA · ISS Expedition 43",
   },
-];
+]
 
 /**
  * The same figures as `supabase/seed.sql`. The page renders with these, then
@@ -61,21 +61,21 @@ export const seededSpecs: readonly CabinSpecs[] = [
   { slug: "dawnline-cabin", name: "Dawnline Cabin", sizeM2: 12.5, view: "horizon", maxGuests: 2, priceModifierUsd: 400_000 },
   { slug: "horizon-suite", name: "Horizon Suite", sizeM2: 18, view: "horizon", maxGuests: 2, priceModifierUsd: 1_100_000 },
   { slug: "cupola-residence", name: "Cupola Residence", sizeM2: 24, view: "panoramic", maxGuests: 4, priceModifierUsd: 2_400_000 },
-];
+]
 
 export const viewLabels: Record<CabinView, string> = {
   nadir: "Earth below",
   horizon: "Horizon",
   zenith: "Deep space",
   panoramic: "Panoramic",
-};
+}
 
 /** Joins stories with specs by slug; a slug the API no longer lists keeps its seeded figures. */
 export function joinCabins(specs: readonly CabinSpecs[]): Cabin[] {
   return cabinStories.map((story) => {
     const match =
-      specs.find((spec) => spec.slug === story.slug) ?? seededSpecs.find((spec) => spec.slug === story.slug);
-    if (!match) throw new Error(`No specs for cabin "${story.slug}"`);
-    return { ...story, specs: match };
-  });
+      specs.find((spec) => spec.slug === story.slug) ?? seededSpecs.find((spec) => spec.slug === story.slug)
+    if (!match) throw new Error(`No specs for cabin "${story.slug}"`)
+    return { ...story, specs: match }
+  })
 }

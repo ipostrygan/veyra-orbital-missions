@@ -1,6 +1,6 @@
-"use client";
+"use client"
 
-import { useWordmarkLine } from "./hooks/useWordmarkLine";
+import { useWordmarkLine } from "./hooks/useWordmarkLine"
 
 /**
  * "VEYRA ——— ORBITAL", the loader's opening frame closing the page: the
@@ -8,7 +8,7 @@ import { useWordmarkLine } from "./hooks/useWordmarkLine";
  * growing out of it as the footer scrolls into view. Decorative.
  */
 export function Wordmark() {
-  const ref = useWordmarkLine<HTMLDivElement>();
+  const ref = useWordmarkLine<HTMLDivElement>()
 
   return (
     <div
@@ -26,5 +26,5 @@ export function Wordmark() {
       </div>
       <span className="launch-point absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2" />
     </div>
-  );
+  )
 }

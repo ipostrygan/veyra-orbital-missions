@@ -1,16 +1,16 @@
-"use client";
+"use client"
 
-import { useState } from "react";
-import { IndexLabel, Label } from "@/components/ui/Label";
-import { MaskText } from "@/components/ui/MaskText";
-import { useFadeUp } from "@/hooks/useFadeUp";
-import { cn } from "@/lib/cn";
-import { faqJsonLd, questions } from "./data";
+import { useState } from "react"
+import { IndexLabel, Label } from "@/components/ui/Label"
+import { MaskText } from "@/components/ui/MaskText"
+import { useFadeUp } from "@/hooks/useFadeUp"
+import { cn } from "@/lib/cn"
+import { faqJsonLd, questions } from "./data"
 
-const pad = (value: number) => String(value).padStart(2, "0");
+const pad = (value: number) => String(value).padStart(2, "0")
 
 /** `<` escaped, so the JSON can never close its script tag. */
-const jsonLd = JSON.stringify(faqJsonLd).replace(/</g, "\\u003c");
+const jsonLd = JSON.stringify(faqJsonLd).replace(/</g, "\\u003c")
 
 /**
  * Chapter six, questions: one list of large questions, the open one at
@@ -19,8 +19,8 @@ const jsonLd = JSON.stringify(faqJsonLd).replace(/</g, "\\u003c");
  * Closed answers are inert, so focus never lands in a hidden one.
  */
 export function Faq() {
-  const [open, setOpen] = useState<string | null>(questions[0]?.id ?? null);
-  const reveal = useFadeUp<HTMLOListElement>({ stagger: 0.06 });
+  const [open, setOpen] = useState<string | null>(questions[0]?.id ?? null)
+  const reveal = useFadeUp<HTMLOListElement>({ stagger: 0.06 })
 
   return (
     <section id="faq" aria-labelledby="faq-title" className="border-t border-hairline py-24 md:py-36">
@@ -39,9 +39,9 @@ export function Faq() {
 
         <ol ref={reveal} className="mt-14 border-t border-hairline md:mt-20">
           {questions.map((item, index) => {
-            const isOpen = open === item.id;
-            const buttonId = `faq-q-${item.id}`;
-            const panelId = `faq-a-${item.id}`;
+            const isOpen = open === item.id
+            const buttonId = `faq-q-${item.id}`
+            const panelId = `faq-a-${item.id}`
             return (
               <li key={item.id} data-reveal className="border-b border-hairline">
                 <h3>
@@ -88,12 +88,12 @@ export function Faq() {
                   </div>
                 </div>
               </li>
-            );
+            )
           })}
         </ol>
       </div>
     </section>
-  );
+  )
 }
 
 /** A plus whose vertical stroke folds away into a minus. */
@@ -115,5 +115,5 @@ function PlusMinus({ open }: { readonly open: boolean }) {
         />
       </svg>
     </span>
-  );
+  )
 }

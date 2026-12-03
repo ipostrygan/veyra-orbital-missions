@@ -1,16 +1,16 @@
-import Image from "next/image";
-import { Label } from "@/components/ui/Label";
-import { SplitWords } from "@/components/ui/SplitWords";
-import { cn } from "@/lib/cn";
-import type { Chapter } from "./chapters";
-import { formatTelemetry, telemetryAt } from "./utils/telemetry";
+import Image from "next/image"
+import { Label } from "@/components/ui/Label"
+import { SplitWords } from "@/components/ui/SplitWords"
+import { cn } from "@/lib/cn"
+import type { Chapter } from "./chapters"
+import { formatTelemetry, telemetryAt } from "./utils/telemetry"
 
 type JourneyChapterProps = {
-  readonly chapter: Chapter;
-  readonly index: number;
+  readonly chapter: Chapter
+  readonly index: number
   /** Where this chapter rests on the timeline, for its static telemetry. */
-  readonly restsAt: number;
-};
+  readonly restsAt: number
+}
 
 /**
  * One chapter: its photograph, and its title and quote set inside the
@@ -20,9 +20,9 @@ type JourneyChapterProps = {
  * motion they follow one another as full-height panels.
  */
 export function JourneyChapter({ chapter, index, restsAt }: JourneyChapterProps) {
-  const later = index > 0;
-  const hiddenUntilTimeline = later && "motion-safe:opacity-0";
-  const readout = formatTelemetry(telemetryAt(restsAt));
+  const later = index > 0
+  const hiddenUntilTimeline = later && "motion-safe:opacity-0"
+  const readout = formatTelemetry(telemetryAt(restsAt))
 
   return (
     <li
@@ -97,5 +97,5 @@ export function JourneyChapter({ chapter, index, restsAt }: JourneyChapterProps)
         <Label>Photo · {chapter.credit}</Label>
       </span>
     </li>
-  );
+  )
 }

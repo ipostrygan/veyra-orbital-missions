@@ -1,26 +1,26 @@
-"use client";
+"use client"
 
-import { useRef } from "react";
-import { useScrollChapter } from "@/hooks/useScrollChapter";
-import { BEAT, handoverAt, JOURNEY_LENGTH } from "../chapters";
-import type { JourneyProgress } from "../utils/progress";
-import { formatTelemetry, type TelemetryReadout, telemetryAt } from "../utils/telemetry";
+import { useRef } from "react"
+import { useScrollChapter } from "@/hooks/useScrollChapter"
+import { BEAT, handoverAt, JOURNEY_LENGTH } from "../chapters"
+import type { JourneyProgress } from "../utils/progress"
+import { formatTelemetry, type TelemetryReadout, telemetryAt } from "../utils/telemetry"
 
 /** Pinned for this many viewport heights: a little over one per chapter. */
-const LENGTH = 4.6;
+const LENGTH = 4.6
 
 type ChapterParts = {
-  readonly photo: HTMLElement | null;
-  readonly image: HTMLElement | null;
-  readonly title: HTMLElement | null;
-  readonly mark: HTMLElement | null;
-  readonly credit: HTMLElement | null;
-  readonly quote: HTMLElement | null;
-  readonly words: NodeListOf<HTMLElement>;
-};
+  readonly photo: HTMLElement | null
+  readonly image: HTMLElement | null
+  readonly title: HTMLElement | null
+  readonly mark: HTMLElement | null
+  readonly credit: HTMLElement | null
+  readonly quote: HTMLElement | null
+  readonly words: NodeListOf<HTMLElement>
+}
 
 function chapterParts(element: HTMLElement): ChapterParts {
-  const part = (name: string) => element.querySelector<HTMLElement>(`[data-journey="${name}"]`);
+  const part = (name: string) => element.querySelector<HTMLElement>(`[data-journey="${name}"]`)
   return {
     photo: part("photo"),
     image: element.querySelector<HTMLElement>('[data-journey="photo"] img'),
@@ -29,15 +29,15 @@ function chapterParts(element: HTMLElement): ChapterParts {
     credit: part("credit"),
     quote: part("quote"),
     words: element.querySelectorAll<HTMLElement>('[data-journey="quote"] [data-word]'),
-  };
+  }
 }
 
 /** Words brighten one by one, 30% to full, across the first part of a chapter's rest. */
 function revealWords(timeline: gsap.core.Timeline, words: NodeListOf<HTMLElement>, at: number): void {
-  const span = BEAT.HOLD * 0.6;
-  const each = 0.12;
-  const stagger = words.length > 1 ? (span - each) / (words.length - 1) : 0;
-  timeline.fromTo(words, { opacity: 0.3 }, { opacity: 1, duration: each, stagger, ease: "none" }, at);
+  const span = BEAT.HOLD * 0.6
+  const each = 0.12
+  const stagger = words.length > 1 ? (span - each) / (words.length - 1) : 0
+  timeline.fromTo(words, { opacity: 0.3 }, { opacity: 1, duration: each, stagger, ease: "none" }, at)
 }
 
 /** Writes the readout only when a value changes: scrubbing calls this every tick. */
@@ -45,15 +45,15 @@ function telemetryWriter(root: HTMLElement): (position: number) => void {
   const fields = (["altitude", "velocity", "day"] as const).map((key) => ({
     key,
     element: root.querySelector<HTMLElement>(`[data-telemetry="${key}"]`),
-  }));
-  let last: TelemetryReadout | null = null;
+  }))
+  let last: TelemetryReadout | null = null
   return (position) => {
-    const next = formatTelemetry(telemetryAt(position));
+    const next = formatTelemetry(telemetryAt(position))
     for (const { key, element } of fields) {
-      if (element && next[key] !== last?.[key]) element.textContent = next[key];
+      if (element && next[key] !== last?.[key]) element.textContent = next[key]
     }
-    last = next;
-  };
+    last = next
+  }
 }
 
 /**
@@ -66,36 +66,36 @@ function telemetryWriter(root: HTMLElement): (position: number) => void {
  * playhead throughout.
  */
 function buildJourneyTimeline(timeline: gsap.core.Timeline, root: HTMLElement, progress: JourneyProgress): void {
-  const parts = Array.from(root.querySelectorAll<HTMLElement>("[data-chapter]"), chapterParts);
-  const index = root.querySelector<HTMLElement>('[data-journey="index"]');
-  const steps = root.querySelectorAll<HTMLElement>('[data-journey="step"]');
-  const bar = root.querySelector<HTMLElement>('[data-journey="progress"]');
-  const head = root.querySelector<HTMLElement>('[data-journey="head"]');
-  const { MOVE } = BEAT;
+  const parts = Array.from(root.querySelectorAll<HTMLElement>("[data-chapter]"), chapterParts)
+  const index = root.querySelector<HTMLElement>('[data-journey="index"]')
+  const steps = root.querySelectorAll<HTMLElement>('[data-journey="step"]')
+  const bar = root.querySelector<HTMLElement>('[data-journey="progress"]')
+  const head = root.querySelector<HTMLElement>('[data-journey="head"]')
+  const { MOVE } = BEAT
 
   // Playhead for the scene, and the instruments that follow it.
   timeline
     .fromTo(progress, { position: 0 }, { position: JOURNEY_LENGTH, duration: JOURNEY_LENGTH }, 0)
     .fromTo(bar, { scaleX: 0 }, { scaleX: 1, duration: JOURNEY_LENGTH }, 0)
-    .fromTo(head, { left: "0%" }, { left: "100%", duration: JOURNEY_LENGTH }, 0);
-  const writeTelemetry = telemetryWriter(root);
-  writeTelemetry(0);
-  timeline.eventCallback("onUpdate", () => writeTelemetry(timeline.time()));
+    .fromTo(head, { left: "0%" }, { left: "100%", duration: JOURNEY_LENGTH }, 0)
+  const writeTelemetry = telemetryWriter(root)
+  writeTelemetry(0)
+  timeline.eventCallback("onUpdate", () => writeTelemetry(timeline.time()))
 
   parts.forEach((chapter, i) => {
     // Every photograph zooms slowly across the whole time it is on screen.
-    const shownFrom = i === 0 ? 0 : handoverAt(i - 1);
-    const shownUntil = Math.min(handoverAt(i) + MOVE, JOURNEY_LENGTH);
+    const shownFrom = i === 0 ? 0 : handoverAt(i - 1)
+    const shownUntil = Math.min(handoverAt(i) + MOVE, JOURNEY_LENGTH)
     if (chapter.image) {
-      timeline.fromTo(chapter.image, { scale: 1.04 }, { scale: 1.16, duration: shownUntil - shownFrom }, shownFrom);
+      timeline.fromTo(chapter.image, { scale: 1.04 }, { scale: 1.16, duration: shownUntil - shownFrom }, shownFrom)
     }
-  });
-  revealWords(timeline, parts[0]!.words, 0.04);
+  })
+  revealWords(timeline, parts[0]!.words, 0.04)
 
   for (let i = 0; i < parts.length - 1; i += 1) {
-    const out = parts[i]!;
-    const next = parts[i + 1]!;
-    const at = handoverAt(i);
+    const out = parts[i]!
+    const next = parts[i + 1]!
+    const at = handoverAt(i)
 
     // A value tweened more than once goes through `to`: a `fromTo` would
     // stamp its start value on the page as soon as the timeline is built.
@@ -120,8 +120,8 @@ function buildJourneyTimeline(timeline: gsap.core.Timeline, root: HTMLElement, p
         at + MOVE * 0.5,
       )
       .to(index, { yPercent: (-100 * (i + 1)) / parts.length, duration: MOVE, ease: "power3.inOut" }, at)
-      .to(steps[i + 1] ?? [], { opacity: 1, duration: MOVE * 0.5 }, at + MOVE * 0.5);
-    revealWords(timeline, next.words, at + MOVE * 0.85);
+      .to(steps[i + 1] ?? [], { opacity: 1, duration: MOVE * 0.5 }, at + MOVE * 0.5)
+    revealWords(timeline, next.words, at + MOVE * 0.85)
   }
 }
 
@@ -131,9 +131,9 @@ function buildJourneyTimeline(timeline: gsap.core.Timeline, root: HTMLElement, p
  * no timeline; the chapters follow one another as still panels.
  */
 export function useJourneySequence<T extends HTMLElement>() {
-  const progress = useRef<JourneyProgress>({ chapter: 0, position: 0 });
+  const progress = useRef<JourneyProgress>({ chapter: 0, position: 0 })
   const build = (timeline: gsap.core.Timeline, root: HTMLElement) =>
-    buildJourneyTimeline(timeline, root, progress.current);
-  const ref = useScrollChapter<T>({ length: LENGTH, scrub: 1, pinNarrow: true, fallback: "none", build });
-  return { ref, progress };
+    buildJourneyTimeline(timeline, root, progress.current)
+  const ref = useScrollChapter<T>({ length: LENGTH, scrub: 1, pinNarrow: true, fallback: "none", build })
+  return { ref, progress }
 }

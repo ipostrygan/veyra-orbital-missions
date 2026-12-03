@@ -1,4 +1,4 @@
-import { type NextRequest, NextResponse } from "next/server";
+import { type NextRequest, NextResponse } from "next/server"
 
 /**
  * CORS for /api. The site calls the API same-origin; this lets the origins in
@@ -12,7 +12,7 @@ const allowedOrigins = new Set(
     .split(",")
     .map((origin) => origin.trim().replace(/\/$/, ""))
     .filter(Boolean),
-);
+)
 
 const corsHeaders = {
   "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
@@ -20,30 +20,30 @@ const corsHeaders = {
   "Access-Control-Expose-Headers":
     "Location, Retry-After, RateLimit-Limit, RateLimit-Remaining, RateLimit-Reset, Idempotent-Replayed",
   "Access-Control-Max-Age": "600",
-};
+}
 
 export function proxy(request: NextRequest) {
-  const origin = request.headers.get("origin");
-  const allowed = origin !== null && allowedOrigins.has(origin);
+  const origin = request.headers.get("origin")
+  const allowed = origin !== null && allowedOrigins.has(origin)
 
   if (request.method === "OPTIONS") {
-    const headers = new Headers({ Vary: "Origin" });
+    const headers = new Headers({ Vary: "Origin" })
     if (allowed) {
-      headers.set("Access-Control-Allow-Origin", origin);
-      for (const [name, value] of Object.entries(corsHeaders)) headers.set(name, value);
+      headers.set("Access-Control-Allow-Origin", origin)
+      for (const [name, value] of Object.entries(corsHeaders)) headers.set(name, value)
     }
-    return new NextResponse(null, { status: 204, headers });
+    return new NextResponse(null, { status: 204, headers })
   }
 
-  const response = NextResponse.next();
-  response.headers.append("Vary", "Origin");
+  const response = NextResponse.next()
+  response.headers.append("Vary", "Origin")
   if (allowed) {
-    response.headers.set("Access-Control-Allow-Origin", origin);
-    response.headers.set("Access-Control-Expose-Headers", corsHeaders["Access-Control-Expose-Headers"]);
+    response.headers.set("Access-Control-Allow-Origin", origin)
+    response.headers.set("Access-Control-Expose-Headers", corsHeaders["Access-Control-Expose-Headers"])
   }
-  return response;
+  return response
 }
 
 export const config = {
   matcher: "/api/:path*",
-};
+}

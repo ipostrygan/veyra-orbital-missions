@@ -5,8 +5,8 @@
  * setting changes use the `usePrefersReducedMotion` hook.
  */
 
-export const MOTION_OK = "(prefers-reduced-motion: no-preference)";
-export const MOTION_REDUCED = "(prefers-reduced-motion: reduce)";
+export const MOTION_OK = "(prefers-reduced-motion: no-preference)"
+export const MOTION_REDUCED = "(prefers-reduced-motion: reduce)"
 
 /** Whether the visitor asked for reduced motion, right now. Browser only. */
-export const prefersReducedMotion = (): boolean => window.matchMedia(MOTION_REDUCED).matches;
+export const prefersReducedMotion = (): boolean => window.matchMedia(MOTION_REDUCED).matches

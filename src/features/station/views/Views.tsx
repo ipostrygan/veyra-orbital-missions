@@ -1,11 +1,11 @@
-"use client";
+"use client"
 
-import Image from "next/image";
-import type { CSSProperties } from "react";
-import { Label } from "@/components/ui/Label";
-import { cn } from "@/lib/cn";
-import { type ViewPass, type ViewTag, passes } from "./data";
-import { useViewsSequence } from "./hooks/useViewsSequence";
+import Image from "next/image"
+import type { CSSProperties } from "react"
+import { Label } from "@/components/ui/Label"
+import { cn } from "@/lib/cn"
+import { type ViewPass, type ViewTag, passes } from "./data"
+import { useViewsSequence } from "./hooks/useViewsSequence"
 
 /**
  * Sizes the photograph's frame to cover its figure (a size container) at
@@ -14,20 +14,20 @@ import { useViewsSequence } from "./hooks/useViewsSequence";
  * on their points at any screen shape.
  */
 function coverFrame({ photo, focus }: ViewPass): CSSProperties {
-  const ratio = photo.width / photo.height;
-  const width = `max(100cqw, 100cqh * ${ratio})`;
-  const height = `max(100cqh, 100cqw / ${ratio})`;
+  const ratio = photo.width / photo.height
+  const width = `max(100cqw, 100cqh * ${ratio})`
+  const height = `max(100cqh, 100cqw / ${ratio})`
   return {
     width,
     height,
     left: `clamp(100cqw - ${width}, 50cqw - ${width} * ${focus.x}, 0px)`,
     top: `clamp(100cqh - ${height}, 50cqh - ${height} * ${focus.y}, 0px)`,
     transformOrigin: `${focus.x * 100}% ${focus.y * 100}%`,
-  };
+  }
 }
 
 /** Hidden until the timeline brings it in (motion only). */
-const waiting = "motion-safe:invisible motion-safe:opacity-0";
+const waiting = "motion-safe:invisible motion-safe:opacity-0"
 
 /**
  * Views: the Earth from the observation deck, full bleed, with places
@@ -35,7 +35,7 @@ const waiting = "motion-safe:invisible motion-safe:opacity-0";
  * the night pass.
  */
 export function Views() {
-  const ref = useViewsSequence<HTMLElement>();
+  const ref = useViewsSequence<HTMLElement>()
 
   return (
     <section
@@ -113,12 +113,12 @@ export function Views() {
         </div>
       </div>
     </section>
-  );
+  )
 }
 
 /** A place on the photograph: a pin on the point, a hairline stem, the mono label above. */
 function ViewTagPin({ tag }: { readonly tag: ViewTag }) {
-  const left = tag.side === "left";
+  const left = tag.side === "left"
   return (
     <li
       data-views="tag"
@@ -149,5 +149,5 @@ function ViewTagPin({ tag }: { readonly tag: ViewTag }) {
         <span className="label-mono text-fg-subtle">{tag.detail}</span>
       </span>
     </li>
-  );
+  )
 }

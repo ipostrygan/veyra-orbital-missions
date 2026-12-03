@@ -9,7 +9,7 @@ export const INTRO = {
    * script releases the page itself after this long.
    */
   rescueMs: 7000,
-} as const;
+} as const
 
 /**
  * Values of `data-intro` on <html>. CSS keys off them:
@@ -17,11 +17,11 @@ export const INTRO = {
  * - running: React owns the loader
  * - done / skip: page visible (skip = not played this load)
  */
-export type IntroAttribute = "play" | "running" | "done" | "skip";
+export type IntroAttribute = "play" | "running" | "done" | "skip"
 
 /**
  * Runs synchronously in <head>, before first paint, so a skipped load never
  * flashes the loader and a played load never flashes the page.
  * Plays on every load of the home page, never on other routes or deep links.
  */
-export const introScript = `(function(){var d=document.documentElement,s="skip";try{if(location.pathname==="/"&&!location.hash)s="play"}catch(e){}d.setAttribute("data-intro",s);if(s==="play")setTimeout(function(){if(d.getAttribute("data-intro")==="play")d.setAttribute("data-intro","done")},${INTRO.rescueMs})})()`;
+export const introScript = `(function(){var d=document.documentElement,s="skip";try{if(location.pathname==="/"&&!location.hash)s="play"}catch(e){}d.setAttribute("data-intro",s);if(s==="play")setTimeout(function(){if(d.getAttribute("data-intro")==="play")d.setAttribute("data-intro","done")},${INTRO.rescueMs})})()`

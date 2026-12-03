@@ -1,13 +1,13 @@
-import { CtaLink } from "@/components/ui/CtaLink";
-import { IndexLabel, Label, LiveDot } from "@/components/ui/Label";
-import { cn } from "@/lib/cn";
-import { formatUsdCompact } from "@/lib/format";
-import type { MissionOffer } from "./data";
+import { CtaLink } from "@/components/ui/CtaLink"
+import { IndexLabel, Label, LiveDot } from "@/components/ui/Label"
+import { cn } from "@/lib/cn"
+import { formatUsdCompact } from "@/lib/format"
+import type { MissionOffer } from "./data"
 
 type MissionCardProps = {
-  readonly mission: MissionOffer;
-  readonly index: number;
-};
+  readonly mission: MissionOffer
+  readonly index: number
+}
 
 /**
  * One mission: index, name, what's included, the price per guest and a
@@ -16,8 +16,8 @@ type MissionCardProps = {
  * lighter and carries the one accent CTA.
  */
 export function MissionCard({ mission, index }: MissionCardProps) {
-  const { id, name, summary, features, mostRequested, figures } = mission;
-  const titleId = `mission-${id}`;
+  const { id, name, summary, features, mostRequested, figures } = mission
+  const titleId = `mission-${id}`
 
   return (
     <article
@@ -72,5 +72,5 @@ export function MissionCard({ mission, index }: MissionCardProps) {
         </CtaLink>
       </div>
     </article>
-  );
+  )
 }

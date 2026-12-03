@@ -1,10 +1,10 @@
-import "server-only";
-import { createHash } from "node:crypto";
-import { z } from "zod";
-import { type Reservation, type ReservationPayload, reservationSchema } from "@/contracts";
-import { formatCount } from "@/lib/format";
-import { ApiError } from "./http";
-import { db, unwrap } from "./supabase";
+import "server-only"
+import { createHash } from "node:crypto"
+import { z } from "zod"
+import { type Reservation, type ReservationPayload, reservationSchema } from "@/contracts"
+import { formatCount } from "@/lib/format"
+import { ApiError } from "./http"
+import { db, unwrap } from "./supabase"
 
 /** What `create_reservation` (see supabase/migrations) returns. */
 const outcomeSchema = z.discriminatedUnion("outcome", [
@@ -15,12 +15,12 @@ const outcomeSchema = z.discriminatedUnion("outcome", [
   z.object({ outcome: z.literal("insufficient_seats"), seats_remaining: z.int() }),
   z.object({ outcome: z.literal("departure_closed") }),
   z.object({ outcome: z.literal("key_reused") }),
-]);
+])
 
 /** A fingerprint of the parsed payload, so a reused key with a different body is caught. */
 function requestHash(payload: ReservationPayload): string {
-  const canonical = JSON.stringify(payload, Object.keys(payload).sort());
-  return createHash("sha256").update(canonical).digest("hex");
+  const canonical = JSON.stringify(payload, Object.keys(payload).sort())
+  return createHash("sha256").update(canonical).digest("hex")
 }
 
 /**
@@ -31,7 +31,7 @@ function requestHash(payload: ReservationPayload): string {
 export async function createReservation(
   payload: ReservationPayload,
   idempotencyKey: string,
-): Promise<{ reservation: Reservation; replayed: boolean }> {
+): Promise<{ reservation: Reservation, replayed: boolean }> {
   const data = unwrap(
     await db().rpc("create_reservation", {
       p_departure_id: payload.departureId,
@@ -48,41 +48,41 @@ export async function createReservation(
       p_request_hash: requestHash(payload),
     }),
     "create_reservation",
-  );
-  const result = outcomeSchema.parse(data);
+  )
+  const result = outcomeSchema.parse(data)
 
   switch (result.outcome) {
     case "created":
     case "replayed": {
-      const reservation = await findReservation(result.reference);
-      if (!reservation) throw new Error(`Reservation ${result.reference} vanished after insert`);
-      return { reservation, replayed: result.outcome === "replayed" };
+      const reservation = await findReservation(result.reference)
+      if (!reservation) throw new Error(`Reservation ${result.reference} vanished after insert`)
+      return { reservation, replayed: result.outcome === "replayed" }
     }
     case "invalid":
-      throw new ApiError(422, "VALIDATION_FAILED", "Some details need another look.", result.fields);
+      throw new ApiError(422, "VALIDATION_FAILED", "Some details need another look.", result.fields)
     case "sold_out":
-      throw new ApiError(409, "SOLD_OUT", "This departure is sold out. Choose another date.");
+      throw new ApiError(409, "SOLD_OUT", "This departure is sold out. Choose another date.")
     case "insufficient_seats": {
-      const seats = result.seats_remaining;
-      const message = `Only ${formatCount(seats, "seat remains", "seats remain")} on this departure.`;
-      throw new ApiError(409, "INSUFFICIENT_SEATS", message, { guests: message });
+      const seats = result.seats_remaining
+      const message = `Only ${formatCount(seats, "seat remains", "seats remain")} on this departure.`
+      throw new ApiError(409, "INSUFFICIENT_SEATS", message, { guests: message })
     }
     case "departure_closed":
-      throw new ApiError(409, "DEPARTURE_CLOSED", "This departure is no longer taking reservations.");
+      throw new ApiError(409, "DEPARTURE_CLOSED", "This departure is no longer taking reservations.")
     case "key_reused":
       throw new ApiError(
         422,
         "IDEMPOTENCY_KEY_REUSED",
         "This Idempotency-Key was already used for a different reservation. Send a new key.",
-      );
+      )
   }
 }
 
 /** `ines@example.com` → `i•••@example.com` */
 function maskEmail(email: string): string {
-  const at = email.lastIndexOf("@");
-  if (at < 1) return "•••";
-  return `${email[0]}•••${email.slice(at)}`;
+  const at = email.lastIndexOf("@")
+  if (at < 1) return "•••"
+  return `${email[0]}•••${email.slice(at)}`
 }
 
 const reservationRow = z
@@ -121,7 +121,7 @@ const reservationRow = z
     cabin: row.cabin,
     tier: row.tier,
   }))
-  .pipe(reservationSchema);
+  .pipe(reservationSchema)
 
 export async function findReservation(reference: string): Promise<Reservation | null> {
   const data = unwrap(
@@ -136,6 +136,6 @@ export async function findReservation(reference: string): Promise<Reservation | 
       .eq("reference", reference)
       .maybeSingle(),
     "findReservation",
-  );
-  return data === null ? null : reservationRow.parse(data);
+  )
+  return data === null ? null : reservationRow.parse(data)
 }

@@ -1,10 +1,10 @@
-"use client";
+"use client"
 
-import { useSearchParams } from "next/navigation";
-import { useEffect, useMemo, useReducer, useRef } from "react";
-import type { Slot } from "@/domain/mission";
-import type { Manifest } from "@/hooks/useManifest";
-import { prefersReducedMotion } from "@/lib/motion";
+import { useSearchParams } from "next/navigation"
+import { useEffect, useMemo, useReducer, useRef } from "react"
+import type { Slot } from "@/domain/mission"
+import type { Manifest } from "@/hooks/useManifest"
+import { prefersReducedMotion } from "@/lib/motion"
 import {
   type FieldName,
   type FormErrors,
@@ -15,10 +15,10 @@ import {
   noContext,
   type ValidationContext,
   validateStep,
-} from "../utils/form";
-import { draftOf, initialState, type Live, reservationReducer } from "../utils/reservationState";
-import { type Attempt, clearDraft, loadDraft, saveDraft } from "../utils/storage";
-import { parseStep, STEP_PARAM, type StepId, stepAt, stepHref, stepIndex } from "../utils/steps";
+} from "../utils/form"
+import { draftOf, initialState, type Live, reservationReducer } from "../utils/reservationState"
+import { type Attempt, clearDraft, loadDraft, saveDraft } from "../utils/storage"
+import { parseStep, STEP_PARAM, type StepId, stepAt, stepHref, stepIndex } from "../utils/steps"
 
 /**
  * The reservation being filled in: the draft, its errors and the current
@@ -27,86 +27,86 @@ import { parseStep, STEP_PARAM, type StepId, stepAt, stepHref, stepIndex } from 
  * state itself is `reservationReducer`; the commands here only dispatch.
  */
 export function useReservation(manifest: Manifest) {
-  const params = useSearchParams();
+  const params = useSearchParams()
   const [state, dispatch] = useReducer(reservationReducer, params, (initial) => {
-    const { draft, attempt } = loadDraft(initial);
-    return initialState(draft, attempt);
-  });
-  const { attempt, errors, unavailable, focus } = state;
+    const { draft, attempt } = loadDraft(initial)
+    return initialState(draft, attempt)
+  })
+  const { attempt, errors, unavailable, focus } = state
 
   const live: Live = useMemo(
     () => ({ departures: manifest.departures, ids: manifest.ids }),
     [manifest.departures, manifest.ids],
-  );
-  const draft = useMemo(() => draftOf(state, live.departures), [state, live.departures]);
-  const context: ValidationContext = useMemo(() => ({ ...live, unavailable }), [live, unavailable]);
+  )
+  const draft = useMemo(() => draftOf(state, live.departures), [state, live.departures])
+  const context: ValidationContext = useMemo(() => ({ ...live, unavailable }), [live, unavailable])
 
   // The step asked for, unless an earlier one is incomplete: a deep link to
   // ?step=confirm with an empty draft opens the first step that needs work.
   // Only the shape of the draft is checked here, so live seat counts
   // arriving never move the visitor; those are checked on Continue.
-  const requested = parseStep(params.get(STEP_PARAM));
-  const reachable = firstIncompleteStep(draft, { ...noContext, unavailable });
-  const step = stepIndex(requested) <= stepIndex(reachable) ? requested : reachable;
-  const held = params.has("held");
+  const requested = parseStep(params.get(STEP_PARAM))
+  const reachable = firstIncompleteStep(draft, { ...noContext, unavailable })
+  const step = stepIndex(requested) <= stepIndex(reachable) ? requested : reachable
+  const held = params.has("held")
 
   // Keep the URL true to the step and mission without adding history entries.
   useEffect(() => {
-    if (held) return;
-    const query = stepHref(draft.mission, step);
-    if (window.location.search !== query) window.history.replaceState(null, "", query);
-  }, [draft.mission, step, held]);
+    if (held) return
+    const query = stepHref(draft.mission, step)
+    if (window.location.search !== query) window.history.replaceState(null, "", query)
+  }, [draft.mission, step, held])
 
   // Once the seat is held the draft is cleared, and must not be written back.
-  const finished = useRef(false);
+  const finished = useRef(false)
   useEffect(() => {
-    if (!finished.current) saveDraft(draft, attempt);
-  }, [draft, attempt]);
+    if (!finished.current) saveDraft(draft, attempt)
+  }, [draft, attempt])
 
   /** The seat is held: forget the draft and its key for good. */
   const finish = () => {
-    finished.current = true;
-    clearDraft();
-  };
+    finished.current = true
+    clearDraft()
+  }
 
   // Focus moves after the error has rendered, so it is announced with the
   // field. If the error is on another step, it waits for that step to mount.
-  const focused = useRef<object | null>(null);
+  const focused = useRef<object | null>(null)
   useEffect(() => {
-    if (!focus || focused.current === focus) return;
-    const control = document.getElementById(fieldId(focus.field));
-    if (!control) return;
-    focused.current = focus;
-    control.focus({ preventScroll: true });
-    control.scrollIntoView({ block: "center", behavior: prefersReducedMotion() ? "auto" : "smooth" });
-  }, [focus, step]);
+    if (!focus || focused.current === focus) return
+    const control = document.getElementById(fieldId(focus.field))
+    if (!control) return
+    focused.current = focus
+    control.focus({ preventScroll: true })
+    control.scrollIntoView({ block: "center", behavior: prefersReducedMotion() ? "auto" : "smooth" })
+  }, [focus, step])
 
   const goTo = (target: StepId) => {
-    if (target === step) return;
-    window.history.pushState(null, "", stepHref(draft.mission, target));
-  };
+    if (target === step) return
+    window.history.pushState(null, "", stepHref(draft.mission, target))
+  }
 
-  const chooseSlot = (slot: Slot, id: string) => dispatch({ type: "chooseSlot", slot, id, live });
-  const chooseDeparture = (id: string) => dispatch({ type: "chooseDeparture", id, live });
+  const chooseSlot = (slot: Slot, id: string) => dispatch({ type: "chooseSlot", slot, id, live })
+  const chooseDeparture = (id: string) => dispatch({ type: "chooseDeparture", id, live })
   const setGuest = <K extends GuestField>(field: K, value: GuestDetails[K]) =>
-    dispatch({ type: "setGuest", field, value, live });
+    dispatch({ type: "setGuest", field, value, live })
   /** On blur: a field the visitor has typed into (or that already shows an error) is checked. */
-  const blur = (field: FieldName) => dispatch({ type: "blur", field, live });
+  const blur = (field: FieldName) => dispatch({ type: "blur", field, live })
   /** Shows errors and focuses the first. */
-  const reveal = (found: FormErrors) => dispatch({ type: "reveal", errors: found });
+  const reveal = (found: FormErrors) => dispatch({ type: "reveal", errors: found })
   /** A flight the API turned down: marked on step 1 and deselected. */
-  const markUnavailable = (id: string, reason: string) => dispatch({ type: "markUnavailable", id, reason });
-  const setAttempt = (next: Attempt | null) => dispatch({ type: "setAttempt", attempt: next });
+  const markUnavailable = (id: string, reason: string) => dispatch({ type: "markUnavailable", id, reason })
+  const setAttempt = (next: Attempt | null) => dispatch({ type: "setAttempt", attempt: next })
 
   /** Validates the step; moves on if it's complete, otherwise shows its errors. */
   const next = () => {
-    const found = validateStep(step, draft, context);
+    const found = validateStep(step, draft, context)
     if (Object.keys(found).length > 0) {
-      reveal(found);
-      return;
+      reveal(found)
+      return
     }
-    goTo(stepAt(stepIndex(step) + 1).id);
-  };
+    goTo(stepAt(stepIndex(step) + 1).id)
+  }
 
   return {
     draft,
@@ -125,7 +125,7 @@ export function useReservation(manifest: Manifest) {
     reveal,
     markUnavailable,
     finish,
-  } as const;
+  } as const
 }
 
-export type ReservationForm = ReturnType<typeof useReservation>;
+export type ReservationForm = ReturnType<typeof useReservation>

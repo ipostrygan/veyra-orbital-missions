@@ -1,5 +1,5 @@
-import type { Ref } from "react";
-import { LIMB_TOP } from "@/components/three/planet/config";
+import type { Ref } from "react"
+import { LIMB_TOP } from "@/components/three/planet/config"
 
 /**
  * Sunrise on the planet's limb: the sun sits just behind it in the first
@@ -20,5 +20,5 @@ export function HorizonLight({ ref }: { readonly ref?: Ref<HTMLDivElement> }) {
       />
       <span className="launch-point absolute top-0 left-0 -translate-x-1/2 -translate-y-1/2" />
     </div>
-  );
+  )
 }

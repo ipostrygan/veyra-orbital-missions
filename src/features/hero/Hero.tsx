@@ -1,11 +1,11 @@
-"use client";
+"use client"
 
-import { CtaLink } from "@/components/ui/CtaLink";
-import { IndexLabel, Label } from "@/components/ui/Label";
-import { MaskText } from "@/components/ui/MaskText";
-import { SplitWords } from "@/components/ui/SplitWords";
-import { HeroVisual } from "./HeroVisual";
-import { useHeroSequence } from "./hooks/useHeroSequence";
+import { CtaLink } from "@/components/ui/CtaLink"
+import { IndexLabel, Label } from "@/components/ui/Label"
+import { MaskText } from "@/components/ui/MaskText"
+import { SplitWords } from "@/components/ui/SplitWords"
+import { HeroVisual } from "./HeroVisual"
+import { useHeroSequence } from "./hooks/useHeroSequence"
 
 /**
  * Chapter one. First screen: the headline over the top of the planet.
@@ -14,7 +14,7 @@ import { useHeroSequence } from "./hooks/useHeroSequence";
  * simply follows the first screen.
  */
 export function Hero() {
-  const { ref, progress } = useHeroSequence<HTMLElement>();
+  const { ref, progress } = useHeroSequence<HTMLElement>()
 
   return (
     <section ref={ref} id="top" aria-labelledby="hero-title" className="relative isolate overflow-clip">
@@ -78,5 +78,5 @@ export function Hero() {
         </div>
       </div>
     </section>
-  );
+  )
 }

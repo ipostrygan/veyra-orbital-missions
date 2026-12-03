@@ -1,5 +1,5 @@
-import { Vector3 } from "three";
-import { flightDirection, phaseAt, stationPosition, sunDirection } from "../utils/orbit";
+import { Vector3 } from "three"
+import { flightDirection, phaseAt, stationPosition, sunDirection } from "../utils/orbit"
 
 /**
  * Where everything is this frame, from the wall clock: the station's
@@ -7,17 +7,17 @@ import { flightDirection, phaseAt, stationPosition, sunDirection } from "../util
  * frame by `TrackClock`, read by every part of the scene.
  */
 export type Track = {
-  readonly position: Vector3;
+  readonly position: Vector3
   /** Direction of flight. */
-  readonly forward: Vector3;
+  readonly forward: Vector3
   /** Away from Earth (zenith). */
-  readonly up: Vector3;
+  readonly up: Vector3
   /** forward × up: completes the station's frame. */
-  readonly side: Vector3;
-  readonly sun: Vector3;
-  phase: number;
-  time: number;
-};
+  readonly side: Vector3
+  readonly sun: Vector3
+  phase: number
+  time: number
+}
 
 export function createTrack(): Track {
   return {
@@ -28,15 +28,15 @@ export function createTrack(): Track {
     sun: new Vector3(0, 0, 1),
     phase: 0,
     time: 0,
-  };
+  }
 }
 
 export function updateTrack(track: Track, ms: number): void {
-  track.time = ms;
-  track.phase = phaseAt(ms);
-  track.position.set(...stationPosition(ms));
-  track.up.copy(track.position).normalize();
-  track.forward.set(...flightDirection(ms));
-  track.side.crossVectors(track.forward, track.up).normalize();
-  track.sun.set(...sunDirection(ms));
+  track.time = ms
+  track.phase = phaseAt(ms)
+  track.position.set(...stationPosition(ms))
+  track.up.copy(track.position).normalize()
+  track.forward.set(...flightDirection(ms))
+  track.side.crossVectors(track.forward, track.up).normalize()
+  track.sun.set(...sunDirection(ms))
 }

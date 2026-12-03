@@ -1,5 +1,5 @@
-import type { Ref } from "react";
-import { cn } from "@/lib/cn";
+import type { Ref } from "react"
+import { cn } from "@/lib/cn"
 
 /**
  * Giant, faint word behind a chapter. Purely decorative. A long word can
@@ -10,10 +10,10 @@ export function BackgroundWord({
   className,
   ref,
 }: {
-  readonly children: string;
-  readonly className?: string;
+  readonly children: string
+  readonly className?: string
   /** For a scroll effect such as `useParallax`. */
-  readonly ref?: Ref<HTMLSpanElement>;
+  readonly ref?: Ref<HTMLSpanElement>
 }) {
   return (
     <span
@@ -27,5 +27,5 @@ export function BackgroundWord({
     >
       {children}
     </span>
-  );
+  )
 }

@@ -1,16 +1,16 @@
-"use client";
+"use client"
 
-import { Fragment, type ReactNode } from "react";
-import { cn } from "@/lib/cn";
-import { experiences, type Mission, parties, seasons, type Slot, suites } from "@/domain/mission";
+import { Fragment, type ReactNode } from "react"
+import { cn } from "@/lib/cn"
+import { experiences, type Mission, parties, seasons, type Slot, suites } from "@/domain/mission"
 
-type Option = { readonly id: string; readonly phrase: string };
+type Option = { readonly id: string, readonly phrase: string }
 
 type SentenceBuilderProps = {
-  readonly mission: Mission;
-  readonly onChange: (slot: Slot, id: string) => void;
-  readonly className?: string;
-};
+  readonly mission: Mission
+  readonly onChange: (slot: Slot, id: string) => void
+  readonly className?: string
+}
 
 /**
  * "I'd like [a dome suite | a window suite | the top deck] for [one | two]
@@ -26,7 +26,7 @@ type SentenceBuilderProps = {
 export function SentenceBuilder({ mission, onChange, className }: SentenceBuilderProps) {
   const slot = (name: Slot, label: string, options: readonly Option[]): ReactNode => (
     <Choice name={name} label={label} options={options} value={mission[name]} onChange={onChange} />
-  );
+  )
 
   return (
     <p
@@ -38,16 +38,16 @@ export function SentenceBuilder({ mission, onChange, className }: SentenceBuilde
       I’d like {slot("suite", "Suite", suites)} for {slot("party", "Guests", parties)} in{" "}
       {slot("season", "Launch window", seasons)}, with {slot("experience", "Experience", experiences)}.
     </p>
-  );
+  )
 }
 
 type ChoiceProps = {
-  readonly name: Slot;
-  readonly label: string;
-  readonly options: readonly Option[];
-  readonly value: string;
-  readonly onChange: (slot: Slot, id: string) => void;
-};
+  readonly name: Slot
+  readonly label: string
+  readonly options: readonly Option[]
+  readonly value: string
+  readonly onChange: (slot: Slot, id: string) => void
+}
 
 function Choice({ name, label, options, value, onChange }: ChoiceProps) {
   return (
@@ -88,5 +88,5 @@ function Choice({ name, label, options, value, onChange }: ChoiceProps) {
         </Fragment>
       ))}
     </span>
-  );
+  )
 }

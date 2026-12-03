@@ -1,13 +1,13 @@
-"use client";
+"use client"
 
-import { useEffect, useRef, useState } from "react";
-import type { Reservation } from "@/contracts";
-import { CtaButton, CtaLink } from "@/components/ui/CtaLink";
-import { Label, LiveDot } from "@/components/ui/Label";
-import { MaskText } from "@/components/ui/MaskText";
-import { formatDay, formatGuests, formatUsd } from "@/lib/format";
-import { downloadCalendar } from "../utils/ics";
-import { SuccessPlanet } from "./SuccessPlanet";
+import { useEffect, useRef, useState } from "react"
+import type { Reservation } from "@/contracts"
+import { CtaButton, CtaLink } from "@/components/ui/CtaLink"
+import { Label, LiveDot } from "@/components/ui/Label"
+import { MaskText } from "@/components/ui/MaskText"
+import { formatDay, formatGuests, formatUsd } from "@/lib/format"
+import { downloadCalendar } from "../utils/ics"
+import { SuccessPlanet } from "./SuccessPlanet"
 
 /**
  * The seat is held: the planet rises again with the station's orange dot,
@@ -15,28 +15,28 @@ import { SuccessPlanet } from "./SuccessPlanet";
  * moves to the heading so screen readers announce the outcome.
  */
 export function Success({ reservation }: { readonly reservation: Reservation }) {
-  const heading = useRef<HTMLHeadingElement>(null);
-  const [copied, setCopied] = useState(false);
-  useEffect(() => heading.current?.focus({ preventScroll: true }), []);
+  const heading = useRef<HTMLHeadingElement>(null)
+  const [copied, setCopied] = useState(false)
+  useEffect(() => heading.current?.focus({ preventScroll: true }), [])
 
   const copy = async () => {
     try {
-      await navigator.clipboard.writeText(reservation.reference);
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 2000);
+      await navigator.clipboard.writeText(reservation.reference)
+      setCopied(true)
+      window.setTimeout(() => setCopied(false), 2000)
     } catch {
       // Clipboard refused: the reference is on screen to copy by hand.
     }
-  };
+  }
 
-  const { departure, cabin, tier, guests } = reservation;
+  const { departure, cabin, tier, guests } = reservation
   const rows = [
     { term: "Flight", value: `${departure.code} · ${formatDay(departure.launchDate)}` },
     { term: "From", value: departure.launchSite },
     { term: "Mission", value: `${tier.name} · ${tier.nights} nights` },
     { term: "Suite", value: `${cabin.name} · ${formatGuests(guests)}` },
     { term: "Stay", value: reservation.totalPriceUsd === null ? "Quoted by the concierge" : formatUsd(reservation.totalPriceUsd) },
-  ];
+  ]
 
   return (
     // Not positioned: the planet anchors to <main>, the full page, and the padding below keeps the
@@ -95,5 +95,5 @@ export function Success({ reservation }: { readonly reservation: Reservation }) 
         </div>
       </div>
     </section>
-  );
+  )
 }

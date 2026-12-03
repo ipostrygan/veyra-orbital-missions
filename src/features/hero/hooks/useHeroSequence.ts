@@ -1,13 +1,13 @@
-"use client";
+"use client"
 
-import { type RefObject, useRef } from "react";
-import { type ChapterMedia, useScrollChapter } from "@/hooks/useScrollChapter";
+import { type RefObject, useRef } from "react"
+import { type ChapterMedia, useScrollChapter } from "@/hooks/useScrollChapter"
 
 /** Pinned for this many viewport heights of scroll. */
-const LENGTH = 3;
+const LENGTH = 3
 
 function part(root: HTMLElement, name: string): HTMLElement | null {
-  return root.querySelector<HTMLElement>(`[data-hero="${name}"]`);
+  return root.querySelector<HTMLElement>(`[data-hero="${name}"]`)
 }
 
 /**
@@ -25,7 +25,7 @@ function buildHeroTimeline(
   progress: RefObject<number>,
   { wide }: ChapterMedia,
 ): void {
-  const words = root.querySelectorAll<HTMLElement>('[data-hero="statement"] [data-word]');
+  const words = root.querySelectorAll<HTMLElement>('[data-hero="statement"] [data-word]')
 
   timeline
     .fromTo(
@@ -52,7 +52,7 @@ function buildHeroTimeline(
       { y: 0, opacity: 1, duration: 1.2, ease: "power2.out" },
       ">-0.1",
     )
-    .to({}, { duration: 1.2 });
+    .to({}, { duration: 1.2 })
 }
 
 /**
@@ -61,9 +61,9 @@ function buildHeroTimeline(
  * timeline; the hero is a still frame followed by the statement.
  */
 export function useHeroSequence<T extends HTMLElement>() {
-  const progress = useRef(0);
+  const progress = useRef(0)
   const build = (timeline: gsap.core.Timeline, root: HTMLElement, media: ChapterMedia) =>
-    buildHeroTimeline(timeline, root, progress, media);
-  const ref = useScrollChapter<T>({ length: LENGTH, scrub: 1, pinNarrow: true, fallback: "none", build });
-  return { ref, progress };
+    buildHeroTimeline(timeline, root, progress, media)
+  const ref = useScrollChapter<T>({ length: LENGTH, scrub: 1, pinNarrow: true, fallback: "none", build })
+  return { ref, progress }
 }

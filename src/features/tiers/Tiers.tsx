@@ -1,15 +1,15 @@
-"use client";
+"use client"
 
-import { useRef } from "react";
-import { BackgroundWord } from "@/components/ui/BackgroundWord";
-import { IndexLabel, Label, LiveDot } from "@/components/ui/Label";
-import { MaskText } from "@/components/ui/MaskText";
-import { useFadeUp } from "@/hooks/useFadeUp";
-import { useNearView } from "@/hooks/useNearView";
-import { useParallax } from "@/hooks/useParallax";
-import { usePointerLight } from "@/hooks/usePointerLight";
-import { MissionCard } from "./MissionCard";
-import { useMissions } from "./hooks/useMissions";
+import { useRef } from "react"
+import { BackgroundWord } from "@/components/ui/BackgroundWord"
+import { IndexLabel, Label, LiveDot } from "@/components/ui/Label"
+import { MaskText } from "@/components/ui/MaskText"
+import { useFadeUp } from "@/hooks/useFadeUp"
+import { useNearView } from "@/hooks/useNearView"
+import { useParallax } from "@/hooks/useParallax"
+import { usePointerLight } from "@/hooks/usePointerLight"
+import { MissionCard } from "./MissionCard"
+import { useMissions } from "./hooks/useMissions"
 
 /**
  * Chapter four, the missions: Orbit, Apogee and Zenith as three cards over
@@ -17,12 +17,12 @@ import { useMissions } from "./hooks/useMissions";
  * section is near; each card opens /reserve on its tier.
  */
 export function Tiers() {
-  const section = useRef<HTMLElement>(null);
-  const near = useNearView(section, "150% 0px");
-  const { missions, live } = useMissions(near);
-  const word = useParallax<HTMLSpanElement>();
-  const reveal = useFadeUp<HTMLDivElement>();
-  const lights = usePointerLight<HTMLDivElement>();
+  const section = useRef<HTMLElement>(null)
+  const near = useNearView(section, "150% 0px")
+  const { missions, live } = useMissions(near)
+  const word = useParallax<HTMLSpanElement>()
+  const reveal = useFadeUp<HTMLDivElement>()
+  const lights = usePointerLight<HTMLDivElement>()
 
   return (
     <section
@@ -75,5 +75,5 @@ export function Tiers() {
         </Label>
       </div>
     </section>
-  );
+  )
 }

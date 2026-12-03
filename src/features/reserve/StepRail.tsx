@@ -1,16 +1,16 @@
-"use client";
+"use client"
 
-import type { ReactNode } from "react";
-import { cn } from "@/lib/cn";
-import { formatStepIndex, type StepId, stepIndex, steps } from "./utils/steps";
+import type { ReactNode } from "react"
+import { cn } from "@/lib/cn"
+import { formatStepIndex, type StepId, stepIndex, steps } from "./utils/steps"
 
 type StepRailProps = {
-  readonly current: StepId;
+  readonly current: StepId
   /** The furthest step the visitor can open: everything before it is complete. */
-  readonly reachable: StepId;
-  readonly onSelect: (step: StepId) => void;
-  readonly className?: string;
-};
+  readonly reachable: StepId
+  readonly onSelect: (step: StepId) => void
+  readonly className?: string
+}
 
 /**
  * The four steps as large serif-italic titles with mono indexes, on a thin
@@ -19,10 +19,10 @@ type StepRailProps = {
  * collapses to the current step and a horizontal line.
  */
 export function StepRail({ current, reachable, onSelect, className }: StepRailProps) {
-  const at = stepIndex(current);
-  const furthest = stepIndex(reachable);
+  const at = stepIndex(current)
+  const furthest = stepIndex(reachable)
   // Share of the line that is lit: up to the current step's marker.
-  const progress = at / (steps.length - 1);
+  const progress = at / (steps.length - 1)
 
   return (
     <nav aria-label="Reservation steps" className={className}>
@@ -65,7 +65,7 @@ export function StepRail({ current, reachable, onSelect, className }: StepRailPr
         />
         <ol className="flex flex-col gap-7 xl:gap-9">
           {steps.map((step, index) => {
-            const state = index === at ? "current" : index <= furthest ? "open" : "locked";
+            const state = index === at ? "current" : index <= furthest ? "open" : "locked"
             return (
               <li key={step.id} className="relative">
                 {/* The marker on the line: a ring, filled once passed, orange when current. */}
@@ -86,21 +86,21 @@ export function StepRail({ current, reachable, onSelect, className }: StepRailPr
                   <span className="label-mono text-fg-subtle">{step.summary}</span>
                 </StepButton>
               </li>
-            );
+            )
           })}
         </ol>
       </div>
     </nav>
-  );
+  )
 }
 
 type StepButtonProps = {
-  readonly step: StepId;
-  readonly state: "current" | "open" | "locked";
-  readonly onSelect: (step: StepId) => void;
-  readonly className?: string;
-  readonly children: ReactNode;
-};
+  readonly step: StepId
+  readonly state: "current" | "open" | "locked"
+  readonly onSelect: (step: StepId) => void
+  readonly className?: string
+  readonly children: ReactNode
+}
 
 /** A step as a button: current is marked with aria-current, locked ones are disabled. */
 function StepButton({ step, state, onSelect, className, children }: StepButtonProps) {
@@ -120,5 +120,5 @@ function StepButton({ step, state, onSelect, className, children }: StepButtonPr
     >
       {children}
     </button>
-  );
+  )
 }

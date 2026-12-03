@@ -1,8 +1,8 @@
-import { BackgroundWord } from "@/components/ui/BackgroundWord";
-import { RevealWords } from "@/components/ui/RevealWords";
-import { Cabins } from "./cabins/Cabins";
-import { Experiences } from "./experiences/Experiences";
-import { Views } from "./views/Views";
+import { BackgroundWord } from "@/components/ui/BackgroundWord"
+import { RevealWords } from "@/components/ui/RevealWords"
+import { Cabins } from "./cabins/Cabins"
+import { Experiences } from "./experiences/Experiences"
+import { Views } from "./views/Views"
 
 /**
  * Chapter three, the station: the suites as one pinned stage, a statement
@@ -27,5 +27,5 @@ export function Station() {
       <Views />
       <Experiences />
     </section>
-  );
+  )
 }

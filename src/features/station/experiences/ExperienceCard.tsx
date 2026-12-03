@@ -1,14 +1,14 @@
-import Image from "next/image";
-import { cn } from "@/lib/cn";
-import type { Experience } from "./data";
+import Image from "next/image"
+import { cn } from "@/lib/cn"
+import type { Experience } from "./data"
 
-const pad = (value: number) => String(value).padStart(2, "0");
+const pad = (value: number) => String(value).padStart(2, "0")
 
 type ExperienceCardProps = {
-  readonly experience: Experience;
-  readonly index: number;
-  readonly onOpen: () => void;
-};
+  readonly experience: Experience
+  readonly index: number
+  readonly onOpen: () => void
+}
 
 /** One experience as a portrait card; opens its detail sheet. */
 export function ExperienceCard({ experience, index, onOpen }: ExperienceCardProps) {
@@ -59,5 +59,5 @@ export function ExperienceCard({ experience, index, onOpen }: ExperienceCardProp
         </span>
       </span>
     </button>
-  );
+  )
 }

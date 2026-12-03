@@ -1,9 +1,9 @@
-"use client";
+"use client"
 
-import Image from "next/image";
-import type { ReactNode } from "react";
-import { Label } from "@/components/ui/Label";
-import { cn } from "@/lib/cn";
+import Image from "next/image"
+import type { ReactNode } from "react"
+import { Label } from "@/components/ui/Label"
+import { cn } from "@/lib/cn"
 import {
   experiences,
   type Mission,
@@ -13,21 +13,21 @@ import {
   suites,
   tierOf,
   tiers,
-} from "@/domain/mission";
-import { formatArea, formatPriceCompact, formatUsdCompact } from "@/lib/format";
-import type { CatalogIds } from "@/domain/manifest";
-import { missionStories } from "@/domain/missionStories";
-import { type Picture, suiteSpecs, tierPictures } from "../data";
-import { FieldMessages } from "../Field";
-import { type FormErrors, fieldId } from "../utils/form";
+} from "@/domain/mission"
+import { formatArea, formatPriceCompact, formatUsdCompact } from "@/lib/format"
+import type { CatalogIds } from "@/domain/manifest"
+import { missionStories } from "@/domain/missionStories"
+import { type Picture, suiteSpecs, tierPictures } from "../data"
+import { FieldMessages } from "../Field"
+import { type FormErrors, fieldId } from "../utils/form"
 
 type CabinStepProps = {
-  readonly mission: Mission;
-  readonly rates: Rates;
-  readonly ids: CatalogIds | null;
-  readonly errors: FormErrors;
-  readonly onChoose: (slot: Slot, id: string) => void;
-};
+  readonly mission: Mission
+  readonly rates: Rates
+  readonly ids: CatalogIds | null
+  readonly errors: FormErrors
+  readonly onChoose: (slot: Slot, id: string) => void
+}
 
 /**
  * Step 2: the mission tier, the suite and an experience, each a radio
@@ -36,8 +36,8 @@ type CabinStepProps = {
  * "Included" and costs nothing extra for it, as the API charges.
  */
 export function CabinStep({ mission, rates, ids, errors, onChoose }: CabinStepProps) {
-  const tier = tierOf(mission);
-  const { guests } = partyOf(mission);
+  const tier = tierOf(mission)
+  const { guests } = partyOf(mission)
 
   return (
     <div className="flex flex-col gap-14">
@@ -48,13 +48,13 @@ export function CabinStep({ mission, rates, ids, errors, onChoose }: CabinStepPr
         </legend>
         <div className="flex flex-col gap-3">
           {tiers.map((option, index) => {
-            const story = missionStories.find((candidate) => candidate.id === option.id);
-            const picture = tierPictures[option.id];
-            const price = rates.tierPerGuestUsd[option.id];
+            const story = missionStories.find((candidate) => candidate.id === option.id)
+            const picture = tierPictures[option.id]
+            const price = rates.tierPerGuestUsd[option.id]
             const includes = [
               option.suite ? suites.find((suite) => suite.id === option.suite)?.name : null,
               option.experience ? experiences.find((experience) => experience.id === option.experience)?.name : null,
-            ].filter(Boolean);
+            ].filter(Boolean)
             return (
               <ChoiceCard
                 key={option.id}
@@ -84,7 +84,7 @@ export function CabinStep({ mission, rates, ids, errors, onChoose }: CabinStepPr
                   {formatPriceCompact(price)}
                 </span>
               </ChoiceCard>
-            );
+            )
           })}
         </div>
         <FieldMessages id={fieldId("tier")} error={errors.tier} />
@@ -97,10 +97,10 @@ export function CabinStep({ mission, rates, ids, errors, onChoose }: CabinStepPr
         </legend>
         <div className="grid gap-3 sm:grid-cols-3">
           {suites.map((suite, index) => {
-            const specs = suiteSpecs[suite.id];
-            const sleeps = ids?.maxGuests[suite.cabinSlug] ?? specs.maxGuests;
-            const included = tier.suite === suite.id;
-            const supplement = rates.suiteSupplementUsd[suite.cabinSlug];
+            const specs = suiteSpecs[suite.id]
+            const sleeps = ids?.maxGuests[suite.cabinSlug] ?? specs.maxGuests
+            const included = tier.suite === suite.id
+            const supplement = rates.suiteSupplementUsd[suite.cabinSlug]
             return (
               <ChoiceCard
                 key={suite.id}
@@ -130,7 +130,7 @@ export function CabinStep({ mission, rates, ids, errors, onChoose }: CabinStepPr
                   ) : null}
                 </span>
               </ChoiceCard>
-            );
+            )
           })}
         </div>
         <FieldMessages id={fieldId("suite")} error={errors.suite} />
@@ -142,10 +142,10 @@ export function CabinStep({ mission, rates, ids, errors, onChoose }: CabinStepPr
         </legend>
         <div className="flex flex-wrap gap-2">
           {experiences.map((experience) => {
-            const included = tier.experience === experience.id;
+            const included = tier.experience === experience.id
             const price = included || experience.priceUsd === 0
               ? "Included"
-              : `+${formatUsdCompact(experience.priceUsd)}${experience.perGuest ? " pp" : ""}`;
+              : `+${formatUsdCompact(experience.priceUsd)}${experience.perGuest ? " pp" : ""}`
             return (
               <label key={experience.id} className="cursor-pointer">
                 <input
@@ -169,25 +169,25 @@ export function CabinStep({ mission, rates, ids, errors, onChoose }: CabinStepPr
                   <span className="label-mono text-fg-subtle">{price}</span>
                 </span>
               </label>
-            );
+            )
           })}
         </div>
         <p className="label-mono text-fg-subtle">Arranged by the concierge, settled after confirmation</p>
       </fieldset>
     </div>
-  );
+  )
 }
 
 type ChoiceCardProps = {
-  readonly name: string;
-  readonly value: string;
-  readonly checked: boolean;
-  readonly onChange: () => void;
-  readonly controlId?: string;
-  readonly invalid?: boolean;
-  readonly className?: string;
-  readonly children: ReactNode;
-};
+  readonly name: string
+  readonly value: string
+  readonly checked: boolean
+  readonly onChange: () => void
+  readonly controlId?: string
+  readonly invalid?: boolean
+  readonly className?: string
+  readonly children: ReactNode
+}
 
 /**
  * A card that is one option of a radio group: the native radio is hidden
@@ -231,7 +231,7 @@ function ChoiceCard({ name, value, checked, onChange, controlId, invalid, classN
         />
       </span>
     </label>
-  );
+  )
 }
 
 function Photo({
@@ -239,9 +239,9 @@ function Photo({
   sizes,
   className,
 }: {
-  readonly picture: Picture;
-  readonly sizes: string;
-  readonly className?: string;
+  readonly picture: Picture
+  readonly sizes: string
+  readonly className?: string
 }) {
   return (
     <span className={cn("relative block overflow-hidden rounded-sm bg-surface-2", className)}>
@@ -255,5 +255,5 @@ function Photo({
         style={{ objectPosition: picture.focus }}
       />
     </span>
-  );
+  )
 }

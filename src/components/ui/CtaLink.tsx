@@ -1,22 +1,22 @@
-import type { ComponentPropsWithoutRef, ReactNode } from "react";
-import { cn } from "@/lib/cn";
+import type { ComponentPropsWithoutRef, ReactNode } from "react"
+import { cn } from "@/lib/cn"
 
 type CtaStyle = {
-  readonly variant?: "accent" | "ghost";
-  readonly size?: "md" | "sm";
+  readonly variant?: "accent" | "ghost"
+  readonly size?: "md" | "sm"
   /** The square arrow button. Off for a quiet secondary link. */
-  readonly arrow?: boolean;
-};
+  readonly arrow?: boolean
+}
 
-type CtaLinkProps = ComponentPropsWithoutRef<"a"> & CtaStyle;
-type CtaButtonProps = ComponentPropsWithoutRef<"button"> & CtaStyle;
+type CtaLinkProps = ComponentPropsWithoutRef<"a"> & CtaStyle
+type CtaButtonProps = ComponentPropsWithoutRef<"button"> & CtaStyle
 
 const sizes = {
   md: { pill: "h-12 px-6 text-sm", square: "size-12" },
   sm: { pill: "h-9 px-4 text-[0.8125rem]", square: "size-9" },
-} as const;
+} as const
 
-const root = "group inline-flex items-stretch gap-1 rounded-full outline-offset-4 select-none";
+const root = "group inline-flex items-stretch gap-1 rounded-full outline-offset-4 select-none"
 
 /**
  * Pill CTA with its square arrow button. One link, one focus target:
@@ -29,7 +29,7 @@ export function CtaLink({ variant, size, arrow, className, children, ...props }:
         {children}
       </CtaFace>
     </a>
-  );
+  )
 }
 
 /** The same CTA as a button, for submitting a form. */
@@ -40,7 +40,7 @@ export function CtaButton({ variant, size, arrow, className, children, type = "b
         {children}
       </CtaFace>
     </button>
-  );
+  )
 }
 
 function CtaFace({
@@ -49,8 +49,8 @@ function CtaFace({
   arrow = true,
   children,
 }: CtaStyle & { readonly children: ReactNode }) {
-  const accent = variant === "accent";
-  const dims = sizes[size];
+  const accent = variant === "accent"
+  const dims = sizes[size]
   return (
     <>
       <span
@@ -83,7 +83,7 @@ function CtaFace({
         </span>
       ) : null}
     </>
-  );
+  )
 }
 
 function ArrowIcon() {
@@ -107,5 +107,5 @@ function ArrowIcon() {
         </svg>
       ))}
     </span>
-  );
+  )
 }

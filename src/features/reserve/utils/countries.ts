@@ -12,47 +12,47 @@ JP 81|KE 254|KG 996|KH 855|KR 82|KW 965|KZ 7|LA 856|LB 961|LI 423|LK 94|LT 370|L
 MD 373|ME 382|MG 261|MK 389|MN 976|MO 853|MT 356|MU 230|MV 960|MX 52|MY 60|MZ 258|NA 264|NG 234|NI 505|NL 31|
 NO 47|NP 977|NZ 64|OM 968|PA 507|PE 51|PH 63|PK 92|PL 48|PR 1|PT 351|PY 595|QA 974|RO 40|RS 381|RW 250|SA 966|
 SC 248|SE 46|SG 65|SI 386|SK 421|SM 378|SN 221|SV 503|TH 66|TN 216|TR 90|TT 1|TW 886|TZ 255|UA 380|UG 256|US 1|
-UY 598|UZ 998|VA 39|VE 58|VN 84|ZA 27|ZM 260|ZW 263`;
+UY 598|UZ 998|VA 39|VE 58|VN 84|ZA 27|ZM 260|ZW 263`
 
 export type Country = {
   /** ISO 3166-1 alpha-2, e.g. "GB". */
-  readonly code: string;
+  readonly code: string
   /** Without the plus, e.g. "44". */
-  readonly dial: string;
-  readonly name: string;
-};
+  readonly dial: string
+  readonly name: string
+}
 
-let cached: readonly Country[] | null = null;
+let cached: readonly Country[] | null = null
 
 /** Every country, sorted by its English name. Built once, on first use. */
 export function listCountries(): readonly Country[] {
-  if (cached) return cached;
-  const names = new Intl.DisplayNames(["en"], { type: "region" });
+  if (cached) return cached
+  const names = new Intl.DisplayNames(["en"], { type: "region" })
   cached = table
     .split(/[|\n]/)
     .map((entry) => entry.trim())
     .filter(Boolean)
     .map((entry) => {
-      const [code = "", dial = ""] = entry.split(" ");
-      return { code, dial, name: names.of(code) ?? code };
+      const [code = "", dial = ""] = entry.split(" ")
+      return { code, dial, name: names.of(code) ?? code }
     })
-    .sort((a, b) => a.name.localeCompare(b.name, "en"));
-  return cached;
+    .sort((a, b) => a.name.localeCompare(b.name, "en"))
+  return cached
 }
 
 export const findCountry = (code: string): Country | undefined =>
-  listCountries().find((country) => country.code === code);
+  listCountries().find((country) => country.code === code)
 
 /** The visitor's country from their browser language ("en-GB" → "GB"), if we list it. */
 export function guessCountry(): string {
-  if (typeof navigator === "undefined") return "";
+  if (typeof navigator === "undefined") return ""
   for (const tag of navigator.languages ?? [navigator.language]) {
     try {
-      const region = new Intl.Locale(tag).maximize().region;
-      if (region && findCountry(region)) return region;
+      const region = new Intl.Locale(tag).maximize().region
+      if (region && findCountry(region)) return region
     } catch {
       // An invalid language tag: try the next one.
     }
   }
-  return "";
+  return ""
 }

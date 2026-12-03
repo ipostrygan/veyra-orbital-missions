@@ -1,56 +1,56 @@
-"use client";
+"use client"
 
-import type { Departure } from "@/contracts";
-import { CtaButton } from "@/components/ui/CtaLink";
-import { Label, LiveDot } from "@/components/ui/Label";
-import { cn } from "@/lib/cn";
-import { formatDay, formatShortDay, formatWeekday } from "@/lib/format";
-import { formatUtcTime } from "@/lib/time";
-import { canBoard, findDeparture, type Season, seasonOfLaunch } from "@/domain/mission";
-import type { ManifestStatus } from "@/hooks/useManifest";
-import { FieldMessages } from "../Field";
-import { fieldId } from "../utils/form";
-import type { SoldOutNotice } from "../utils/holdOutcome";
+import type { Departure } from "@/contracts"
+import { CtaButton } from "@/components/ui/CtaLink"
+import { Label, LiveDot } from "@/components/ui/Label"
+import { cn } from "@/lib/cn"
+import { formatDay, formatShortDay, formatWeekday } from "@/lib/format"
+import { formatUtcTime } from "@/lib/time"
+import { canBoard, findDeparture, type Season, seasonOfLaunch } from "@/domain/mission"
+import type { ManifestStatus } from "@/hooks/useManifest"
+import { FieldMessages } from "../Field"
+import { fieldId } from "../utils/form"
+import type { SoldOutNotice } from "../utils/holdOutcome"
 
 type DateStepProps = {
-  readonly departures: readonly Departure[] | null;
-  readonly status: ManifestStatus;
-  readonly onRetry: () => void;
-  readonly value: string | null;
-  readonly onChange: (id: string) => void;
-  readonly error?: string;
+  readonly departures: readonly Departure[] | null
+  readonly status: ManifestStatus
+  readonly onRetry: () => void
+  readonly value: string | null
+  readonly onChange: (id: string) => void
+  readonly error?: string
   /** Flights the API refused while booking, with the reason. */
-  readonly unavailable: Readonly<Record<string, string>>;
-  readonly guests: number;
+  readonly unavailable: Readonly<Record<string, string>>
+  readonly guests: number
   /** The season the visitor planned, listed first. */
-  readonly season: Season;
-  readonly notice: SoldOutNotice | null;
-};
+  readonly season: Season
+  readonly notice: SoldOutNotice | null
+}
 
-type Group = { readonly id: string; readonly label: string; readonly departures: readonly Departure[] };
+type Group = { readonly id: string, readonly label: string, readonly departures: readonly Departure[] }
 
 /**
  * Flights by launch window: the planned window first, then the rest in
  * date order. Flights outside every window are grouped by year.
  */
 function groupBySeason(departures: readonly Departure[], planned: Season): Group[] {
-  const groups = new Map<string, { label: string; departures: Departure[] }>();
+  const groups = new Map<string, { label: string, departures: Departure[] }>()
   for (const departure of departures) {
-    const season = seasonOfLaunch(departure.launchDate);
-    const year = new Date(departure.launchDate).getUTCFullYear();
-    const id = season?.id ?? `other-${year}`;
-    const group = groups.get(id) ?? { label: season?.window ?? `Other dates · ${year}`, departures: [] };
-    group.departures.push(departure);
-    groups.set(id, group);
+    const season = seasonOfLaunch(departure.launchDate)
+    const year = new Date(departure.launchDate).getUTCFullYear()
+    const id = season?.id ?? `other-${year}`
+    const group = groups.get(id) ?? { label: season?.window ?? `Other dates · ${year}`, departures: [] }
+    group.departures.push(departure)
+    groups.set(id, group)
   }
-  const first = (group: Group) => Date.parse(group.departures[0]?.launchDate ?? "");
+  const first = (group: Group) => Date.parse(group.departures[0]?.launchDate ?? "")
   return [...groups.entries()]
     .map(([id, group]) => ({
       id,
       label: group.label,
       departures: [...group.departures].sort((a, b) => Date.parse(a.launchDate) - Date.parse(b.launchDate)),
     }))
-    .sort((a, b) => (a.id === planned.id ? -1 : b.id === planned.id ? 1 : first(a) - first(b)));
+    .sort((a, b) => (a.id === planned.id ? -1 : b.id === planned.id ? 1 : first(a) - first(b)))
 }
 
 /**
@@ -72,12 +72,12 @@ export function DateStep({
   season,
   notice,
 }: DateStepProps) {
-  const groups = departures ? groupBySeason(departures, season) : [];
+  const groups = departures ? groupBySeason(departures, season) : []
   // A row can be chosen while it has any seat at all; whether it fits the party is checked on Continue.
-  const bookable = (departure: Departure) => canBoard(departure) && !unavailable[departure.id];
+  const bookable = (departure: Departure) => canBoard(departure) && !unavailable[departure.id]
   // The control that takes focus for an error: the chosen row, or the first that can be chosen.
-  const chosen = findDeparture(departures, value);
-  const focusId = (chosen && bookable(chosen) ? chosen : departures?.find(bookable))?.id;
+  const chosen = findDeparture(departures, value)
+  const focusId = (chosen && bookable(chosen) ? chosen : departures?.find(bookable))?.id
 
   return (
     <div className="flex flex-col gap-8">
@@ -141,28 +141,28 @@ export function DateStep({
       )}
       <FieldMessages id={fieldId("departureId")} error={error} />
     </div>
-  );
+  )
 }
 
 type DepartureRowProps = {
-  readonly departure: Departure;
-  readonly checked: boolean;
-  readonly disabled: boolean;
-  readonly refused?: string;
-  readonly guests: number;
-  readonly controlId?: string;
-  readonly invalid: boolean;
-  readonly onChange: (id: string) => void;
-};
+  readonly departure: Departure
+  readonly checked: boolean
+  readonly disabled: boolean
+  readonly refused?: string
+  readonly guests: number
+  readonly controlId?: string
+  readonly invalid: boolean
+  readonly onChange: (id: string) => void
+}
 
 function DepartureRow({ departure, checked, disabled, refused, guests, controlId, invalid, onChange }: DepartureRowProps) {
-  const { seatsRemaining: left, totalSeats: total } = departure;
-  const soldOut = departure.status === "sold_out" || left === 0;
-  const closed = departure.status === "closed";
-  const share = disabled ? 0 : left / total;
-  const low = !disabled && left <= 2;
-  const tooFew = !disabled && left < guests;
-  const launch = new Date(departure.launchDate);
+  const { seatsRemaining: left, totalSeats: total } = departure
+  const soldOut = departure.status === "sold_out" || left === 0
+  const closed = departure.status === "closed"
+  const share = disabled ? 0 : left / total
+  const low = !disabled && left <= 2
+  const tooFew = !disabled && left < guests
+  const launch = new Date(departure.launchDate)
 
   const seats = refused
     ? "Just sold out"
@@ -170,7 +170,7 @@ function DepartureRow({ departure, checked, disabled, refused, guests, controlId
       ? "Closed"
       : soldOut
         ? "Sold out"
-        : `${left} of ${total} left`;
+        : `${left} of ${total} left`
 
   return (
     <li className="border-b border-hairline">
@@ -257,7 +257,7 @@ function DepartureRow({ departure, checked, disabled, refused, guests, controlId
         </span>
       </label>
     </li>
-  );
+  )
 }
 
 /** Rows the shape of the real ones while seats load. */
@@ -291,5 +291,5 @@ function DepartureSkeleton() {
         ))}
       </ul>
     </div>
-  );
+  )
 }

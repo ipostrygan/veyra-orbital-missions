@@ -1,15 +1,15 @@
-import type { CSSProperties, Ref } from "react";
-import { cn } from "@/lib/cn";
+import type { CSSProperties, Ref } from "react"
+import { cn } from "@/lib/cn"
 
 type MapLabelProps = {
-  readonly title: string;
-  readonly detail: string;
-  readonly ref?: Ref<HTMLDivElement>;
+  readonly title: string
+  readonly detail: string
+  readonly ref?: Ref<HTMLDivElement>
   /** Which side of its point the tag sits on; neighbours take opposite sides. */
-  readonly side?: "left" | "right" | "below";
-  readonly style?: CSSProperties;
-  readonly className?: string;
-};
+  readonly side?: "left" | "right" | "below"
+  readonly style?: CSSProperties
+  readonly className?: string
+}
 
 /**
  * A mono tag beside a point on the globe: "LAUNCH · MOJAVE" over its
@@ -33,5 +33,5 @@ export function MapLabel({ title, detail, side = "right", ref, style, className 
       <span className="text-fg">{title}</span>
       <span className="text-fg-subtle tabular-nums">{detail}</span>
     </div>
-  );
+  )
 }

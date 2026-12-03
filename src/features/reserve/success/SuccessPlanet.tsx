@@ -1,20 +1,20 @@
-"use client";
+"use client"
 
-import dynamic from "next/dynamic";
-import { Suspense, useEffect, useRef, useState } from "react";
-import { ErrorBoundary } from "@/components/ErrorBoundary";
-import { useInView } from "@/hooks/useInView";
-import { useLowEndDevice } from "@/hooks/useLowEndDevice";
-import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
-import { cn } from "@/lib/cn";
-import { gsap } from "@/lib/gsap";
-import { LIMB_TOP } from "@/components/three/planet/config";
+import dynamic from "next/dynamic"
+import { Suspense, useEffect, useRef, useState } from "react"
+import { ErrorBoundary } from "@/components/ErrorBoundary"
+import { useInView } from "@/hooks/useInView"
+import { useLowEndDevice } from "@/hooks/useLowEndDevice"
+import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion"
+import { cn } from "@/lib/cn"
+import { gsap } from "@/lib/gsap"
+import { LIMB_TOP } from "@/components/three/planet/config"
 
 // The hero's own scene: the same Earth, atmosphere, stars and orbit with its orange station.
-const PlanetScene = dynamic(() => import("@/components/three/planet/PlanetScene"), { ssr: false, loading: () => null });
+const PlanetScene = dynamic(() => import("@/components/three/planet/PlanetScene"), { ssr: false, loading: () => null })
 
 /** Seconds for the planet to climb back to the horizon. */
-const RISE = 2.8;
+const RISE = 2.8
 
 /**
  * The planet from the hero, rising again under "Your seat is held.", with
@@ -28,39 +28,39 @@ const RISE = 2.8;
  * Place it in a positioned, isolated ancestor that spans the page.
  */
 export function SuccessPlanet() {
-  const reducedMotion = usePrefersReducedMotion();
-  const lowEnd = useLowEndDevice();
-  const frame = useRef<HTMLDivElement>(null);
-  const horizon = useRef<HTMLDivElement>(null);
-  const inView = useInView(frame);
-  const rise = useRef(reducedMotion ? 1 : 0);
-  const progress = useRef(0);
-  const [ready, setReady] = useState(false);
+  const reducedMotion = usePrefersReducedMotion()
+  const lowEnd = useLowEndDevice()
+  const frame = useRef<HTMLDivElement>(null)
+  const horizon = useRef<HTMLDivElement>(null)
+  const inView = useInView(frame)
+  const rise = useRef(reducedMotion ? 1 : 0)
+  const progress = useRef(0)
+  const [ready, setReady] = useState(false)
 
-  const handleReady = () => setReady(true);
+  const handleReady = () => setReady(true)
 
   useEffect(() => {
-    const target = horizon.current;
-    if (!ready || !target) return;
+    const target = horizon.current
+    if (!ready || !target) return
     if (reducedMotion) {
-      rise.current = 1;
-      return;
+      rise.current = 1
+      return
     }
-    let tween: gsap.core.Tween | null = null;
+    let tween: gsap.core.Tween | null = null
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (!entry?.isIntersecting || tween) return;
-        tween = gsap.to(rise, { current: 1, duration: RISE, ease: "expo.out", delay: 0.2 });
-        observer.disconnect();
+        if (!entry?.isIntersecting || tween) return
+        tween = gsap.to(rise, { current: 1, duration: RISE, ease: "expo.out", delay: 0.2 })
+        observer.disconnect()
       },
       { threshold: 0.4 },
-    );
-    observer.observe(target);
+    )
+    observer.observe(target)
     return () => {
-      observer.disconnect();
-      tween?.kill();
-    };
-  }, [ready, reducedMotion]);
+      observer.disconnect()
+      tween?.kill()
+    }
+  }, [ready, reducedMotion])
 
   return (
     <div
@@ -87,5 +87,5 @@ export function SuccessPlanet() {
         </div>
       )}
     </div>
-  );
+  )
 }

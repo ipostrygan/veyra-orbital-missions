@@ -1,25 +1,25 @@
-import type { StaticImageData } from "next/image";
+import type { StaticImageData } from "next/image"
 // Imported, not served from /public, so next/image can size and hash them.
 // NASA photographs (public domain), baked to greyscale.
-import launchPhoto from "@/assets/photos/journey/launch.jpg";
-import orbitPhoto from "@/assets/photos/journey/orbit.jpg";
-import returnPhoto from "@/assets/photos/journey/return.jpg";
-import stationPhoto from "@/assets/photos/journey/station.jpg";
+import launchPhoto from "@/assets/photos/journey/launch.jpg"
+import orbitPhoto from "@/assets/photos/journey/orbit.jpg"
+import returnPhoto from "@/assets/photos/journey/return.jpg"
+import stationPhoto from "@/assets/photos/journey/station.jpg"
 
-export type ChapterId = "launch" | "orbit" | "station" | "return";
+export type ChapterId = "launch" | "orbit" | "station" | "return"
 
 export type Chapter = {
-  readonly id: ChapterId;
+  readonly id: ChapterId
   /** Italic serif title, shown inside the sphere. */
-  readonly title: string;
-  readonly quote: string;
+  readonly title: string
+  readonly quote: string
   /** Mono label above the title. */
-  readonly mark: string;
-  readonly photo: StaticImageData;
+  readonly mark: string
+  readonly photo: StaticImageData
   /** Keeps the subject clear of the sphere where the crop allows. */
-  readonly focus: string;
-  readonly credit: string;
-};
+  readonly focus: string
+  readonly credit: string
+}
 
 export const chapters: readonly Chapter[] = [
   {
@@ -58,16 +58,16 @@ export const chapters: readonly Chapter[] = [
     focus: "50% 50%",
     credit: "NASA · Mercury MA-9, 1963",
   },
-];
+]
 
 /**
  * Timeline beats, in chapters: each one rests for HOLD, then the next takes
  * over during MOVE. Chapter `i` is fully on screen from `i` to `i + HOLD`.
  */
-export const BEAT = { HOLD: 0.62, MOVE: 0.38 } as const;
+export const BEAT = { HOLD: 0.62, MOVE: 0.38 } as const
 
 /** Where chapter `index` starts handing over to the next one. */
-export const handoverAt = (index: number): number => index + BEAT.HOLD;
+export const handoverAt = (index: number): number => index + BEAT.HOLD
 
 /** The timeline's full length: every hand-over plus the last chapter's rest. */
-export const JOURNEY_LENGTH = chapters.length - 1 + BEAT.HOLD;
+export const JOURNEY_LENGTH = chapters.length - 1 + BEAT.HOLD

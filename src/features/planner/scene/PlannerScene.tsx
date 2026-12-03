@@ -1,38 +1,38 @@
-"use client";
+"use client"
 
-import { type RefObject, useRef, useState } from "react";
-import { Canvas, useFrame } from "@react-three/fiber";
-import type { DirectionalLight } from "three";
-import { ReadySignal } from "@/components/three/ReadySignal";
-import { getSceneQuality } from "@/components/three/earth/quality";
-import { MapLabel } from "../MapLabel";
-import { type SuiteId, suites } from "@/domain/mission";
-import { ALTITUDE_KM, formatLatLon, landingSite, launchSite } from "../utils/orbit";
-import { CameraRig } from "./CameraRig";
-import { Globe } from "./Globe";
-import { LabelProjector } from "./LabelProjector";
-import { OrbitRing } from "./OrbitRing";
-import { RouteArcs } from "./RouteArcs";
-import { SiteMarker } from "./SiteMarker";
-import { StationModel } from "./StationModel";
-import { createTrack, type Track, updateTrack } from "./track";
-import { FOV, type View } from "./views";
+import { type RefObject, useRef, useState } from "react"
+import { Canvas, useFrame } from "@react-three/fiber"
+import type { DirectionalLight } from "three"
+import { ReadySignal } from "@/components/three/ReadySignal"
+import { getSceneQuality } from "@/components/three/earth/quality"
+import { MapLabel } from "../MapLabel"
+import { type SuiteId, suites } from "@/domain/mission"
+import { ALTITUDE_KM, formatLatLon, landingSite, launchSite } from "../utils/orbit"
+import { CameraRig } from "./CameraRig"
+import { Globe } from "./Globe"
+import { LabelProjector } from "./LabelProjector"
+import { OrbitRing } from "./OrbitRing"
+import { RouteArcs } from "./RouteArcs"
+import { SiteMarker } from "./SiteMarker"
+import { StationModel } from "./StationModel"
+import { createTrack, type Track, updateTrack } from "./track"
+import { FOV, type View } from "./views"
 
 /** --color-bg: the canvas is opaque (see PlanetScene on why). */
-const PAGE = "#050507";
+const PAGE = "#050507"
 
 export type PlannerSceneProps = {
-  readonly suite: SuiteId;
-  readonly view: View;
+  readonly suite: SuiteId
+  readonly view: View
   /** False while off screen: the frame loop stops. */
-  readonly active: boolean;
-  readonly onReady: () => void;
-};
+  readonly active: boolean
+  readonly onReady: () => void
+}
 
 /** Moves the station and the sun to the wall clock. Mounted first, so every later frame callback reads this frame's values. */
 function TrackClock({ track }: { readonly track: RefObject<Track> }) {
-  useFrame(() => updateTrack(track.current, Date.now()));
-  return null;
+  useFrame(() => updateTrack(track.current, Date.now()))
+  return null
 }
 
 /**
@@ -42,12 +42,12 @@ function TrackClock({ track }: { readonly track: RefObject<Track> }) {
  * first frame is drawn.
  */
 export default function PlannerScene({ suite, view, active, onReady }: PlannerSceneProps) {
-  const [quality] = useState(getSceneQuality);
-  const track = useRef<Track>(createTrack());
-  const launchLabel = useRef<HTMLDivElement>(null);
-  const landingLabel = useRef<HTMLDivElement>(null);
-  const stationLabel = useRef<HTMLDivElement>(null);
-  const chosen = suites.find((candidate) => candidate.id === suite) ?? suites[0];
+  const [quality] = useState(getSceneQuality)
+  const track = useRef<Track>(createTrack())
+  const launchLabel = useRef<HTMLDivElement>(null)
+  const landingLabel = useRef<HTMLDivElement>(null)
+  const stationLabel = useRef<HTMLDivElement>(null)
+  const chosen = suites.find((candidate) => candidate.id === suite) ?? suites[0]
 
   return (
     <div className="absolute inset-0">
@@ -96,14 +96,14 @@ export default function PlannerScene({ suite, view, active, onReady }: PlannerSc
         />
       </div>
     </div>
-  );
+  )
 }
 
 /** Sunlight for the station's metal: a directional light from the real sun. */
 function SunLight({ track }: { readonly track: RefObject<Track> }) {
-  const light = useRef<DirectionalLight>(null);
+  const light = useRef<DirectionalLight>(null)
   useFrame(() => {
-    light.current?.position.copy(track.current.sun).multiplyScalar(10);
-  });
-  return <directionalLight ref={light} intensity={2.4} />;
+    light.current?.position.copy(track.current.sun).multiplyScalar(10)
+  })
+  return <directionalLight ref={light} intensity={2.4} />
 }

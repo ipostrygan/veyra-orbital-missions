@@ -1,16 +1,16 @@
-"use client";
+"use client"
 
-import { type CSSProperties, useState } from "react";
-import { Label } from "@/components/ui/Label";
-import { useMaskReveal } from "@/hooks/useMaskReveal";
-import { cn } from "@/lib/cn";
-import { ExperienceCard } from "./ExperienceCard";
-import { ExperienceDetail } from "./ExperienceDetail";
-import { experiences } from "./data";
-import { FIELD_PERSPECTIVE, useMicrogravity } from "./hooks/useMicrogravity";
+import { type CSSProperties, useState } from "react"
+import { Label } from "@/components/ui/Label"
+import { useMaskReveal } from "@/hooks/useMaskReveal"
+import { cn } from "@/lib/cn"
+import { ExperienceCard } from "./ExperienceCard"
+import { ExperienceDetail } from "./ExperienceDetail"
+import { experiences } from "./data"
+import { FIELD_PERSPECTIVE, useMicrogravity } from "./hooks/useMicrogravity"
 
 /** The field is a size container, so the cards' resting places are fractions of it. */
-const fieldStyle = { perspective: `${FIELD_PERSPECTIVE}px` } as CSSProperties;
+const fieldStyle = { perspective: `${FIELD_PERSPECTIVE}px` } as CSSProperties
 
 /**
  * "Weightless, by design": six experience cards floating around a centred
@@ -19,9 +19,9 @@ const fieldStyle = { perspective: `${FIELD_PERSPECTIVE}px` } as CSSProperties;
  * row; with reduced motion they hold still in their places.
  */
 export function Experiences() {
-  const [focused, setFocused] = useState<number | null>(null);
-  const field = useMicrogravity<HTMLDivElement>(focused);
-  const headline = useMaskReveal<HTMLHeadingElement>();
+  const [focused, setFocused] = useState<number | null>(null)
+  const field = useMicrogravity<HTMLDivElement>(focused)
+  const headline = useMaskReveal<HTMLHeadingElement>()
 
   return (
     <section aria-labelledby="experiences-title" className="relative isolate overflow-clip bg-bg py-24 md:py-0">
@@ -91,5 +91,5 @@ export function Experiences() {
         onClose={() => setFocused(null)}
       />
     </section>
-  );
+  )
 }

@@ -1,10 +1,10 @@
 export type Question = {
-  readonly id: string;
-  readonly question: string;
-  readonly answer: string;
+  readonly id: string
+  readonly question: string
+  readonly answer: string
   /** One mono line of facts beside the answer. */
-  readonly facts: string;
-};
+  readonly facts: string
+}
 
 export const questions: readonly Question[] = [
   {
@@ -63,7 +63,7 @@ export const questions: readonly Question[] = [
       "Every guest must be 18 or older on launch day. There is no upper limit: medical clearance, not age, decides who flies.",
     facts: "18+ · no upper limit",
   },
-];
+]
 
 /** FAQPage structured data, from the same copy. */
 export const faqJsonLd = {
@@ -74,4 +74,4 @@ export const faqJsonLd = {
     name: item.question,
     acceptedAnswer: { "@type": "Answer", text: item.answer },
   })),
-} as const;
+} as const

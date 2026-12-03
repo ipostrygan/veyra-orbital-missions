@@ -1,15 +1,15 @@
-"use client";
+"use client"
 
-import Image from "next/image";
-import { useState } from "react";
-import { IndexLabel, Label } from "@/components/ui/Label";
-import { useMaskReveal } from "@/hooks/useMaskReveal";
-import { useNearView } from "@/hooks/useNearView";
-import { cn } from "@/lib/cn";
-import { CabinCaption } from "./CabinCaption";
-import { CabinDetail } from "./CabinDetail";
-import { useCabins } from "./hooks/useCabins";
-import { useCabinSequence } from "./hooks/useCabinSequence";
+import Image from "next/image"
+import { useState } from "react"
+import { IndexLabel, Label } from "@/components/ui/Label"
+import { useMaskReveal } from "@/hooks/useMaskReveal"
+import { useNearView } from "@/hooks/useNearView"
+import { cn } from "@/lib/cn"
+import { CabinCaption } from "./CabinCaption"
+import { CabinDetail } from "./CabinDetail"
+import { useCabins } from "./hooks/useCabins"
+import { useCabinSequence } from "./hooks/useCabinSequence"
 
 /*
  * The stage's three slots. Each class string places one empty slot box, and
@@ -25,10 +25,10 @@ const slots = {
     "motion-safe:absolute motion-safe:top-[6%] motion-safe:left-[29%] motion-safe:w-[42%] motion-safe:aspect-[3/4] lg:motion-safe:top-auto lg:motion-safe:bottom-0 lg:motion-safe:left-[48%] lg:motion-safe:w-[18%]",
   thumb:
     "motion-safe:absolute motion-safe:right-0 motion-safe:bottom-0 motion-safe:w-[20%] motion-safe:aspect-[3/4] lg:motion-safe:w-[7.5%]",
-} as const;
+} as const
 
 const caption =
-  "motion-safe:absolute motion-safe:inset-x-0 motion-safe:bottom-0 motion-safe:right-[24%] motion-safe:top-[64%] lg:motion-safe:top-auto lg:motion-safe:right-auto lg:motion-safe:w-[23%]";
+  "motion-safe:absolute motion-safe:inset-x-0 motion-safe:bottom-0 motion-safe:right-[24%] motion-safe:top-[64%] lg:motion-safe:top-auto lg:motion-safe:right-auto lg:motion-safe:w-[23%]"
 
 /**
  * "Nowhere to go but up": the cabins as one pinned stage. A huge headline
@@ -37,12 +37,12 @@ const caption =
  * Figures come from GET /api/cabins.
  */
 export function Cabins() {
-  const stage = useCabinSequence<HTMLDivElement>();
-  const headline = useMaskReveal<HTMLHeadingElement>();
-  const near = useNearView(stage, "200% 0px");
-  const { cabins, source } = useCabins(near);
-  const [openSlug, setOpenSlug] = useState<string | null>(null);
-  const openCabin = cabins.find((cabin) => cabin.slug === openSlug) ?? null;
+  const stage = useCabinSequence<HTMLDivElement>()
+  const headline = useMaskReveal<HTMLHeadingElement>()
+  const near = useNearView(stage, "200% 0px")
+  const { cabins, source } = useCabins(near)
+  const [openSlug, setOpenSlug] = useState<string | null>(null)
+  const openCabin = cabins.find((cabin) => cabin.slug === openSlug) ?? null
 
   return (
     <div
@@ -130,5 +130,5 @@ export function Cabins() {
 
       <CabinDetail cabin={openCabin} onClose={() => setOpenSlug(null)} />
     </div>
-  );
+  )
 }

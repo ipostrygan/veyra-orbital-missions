@@ -1,32 +1,32 @@
-import { z } from "zod";
-import { cabinTypeSchema, dataEnvelope, departureSchema, tierSchema } from "./catalog";
+import { z } from "zod"
+import { cabinTypeSchema, dataEnvelope, departureSchema, tierSchema } from "./catalog"
 
 /** Guests must be adults on the day they book. */
-export const MIN_GUEST_AGE = 18;
-export const MAX_GUESTS_PER_RESERVATION = 4;
+export const MIN_GUEST_AGE = 18
+export const MAX_GUESTS_PER_RESERVATION = 4
 
 /** `VO-31-7KQ2`: launch year, then four characters without look-alikes (no I, O, 0, 1). */
-export const REFERENCE_PATTERN = /^VO-\d{2}-[A-HJ-NP-Z2-9]{4}$/;
+export const REFERENCE_PATTERN = /^VO-\d{2}-[A-HJ-NP-Z2-9]{4}$/
 
-export const IDEMPOTENCY_HEADER = "Idempotency-Key";
+export const IDEMPOTENCY_HEADER = "Idempotency-Key"
 
 export const referenceSchema = z
   .string()
   .trim()
   .toUpperCase()
-  .regex(REFERENCE_PATTERN, { error: "References look like VO-31-7KQ2." });
+  .regex(REFERENCE_PATTERN, { error: "References look like VO-31-7KQ2." })
 
 export const idempotencyKeySchema = z
   .string()
-  .regex(/^[A-Za-z0-9_:-]{16,128}$/, { error: "Send a unique key of 16–128 characters, e.g. a UUID." });
+  .regex(/^[A-Za-z0-9_:-]{16,128}$/, { error: "Send a unique key of 16–128 characters, e.g. a UUID." })
 
 function ageOn(dateOfBirth: string, on: Date): number {
-  const dob = new Date(`${dateOfBirth}T00:00:00Z`);
-  const age = on.getUTCFullYear() - dob.getUTCFullYear();
+  const dob = new Date(`${dateOfBirth}T00:00:00Z`)
+  const age = on.getUTCFullYear() - dob.getUTCFullYear()
   const birthdayPassed =
     on.getUTCMonth() > dob.getUTCMonth() ||
-    (on.getUTCMonth() === dob.getUTCMonth() && on.getUTCDate() >= dob.getUTCDate());
-  return birthdayPassed ? age : age - 1;
+    (on.getUTCMonth() === dob.getUTCMonth() && on.getUTCDate() >= dob.getUTCDate())
+  return birthdayPassed ? age : age - 1
 }
 
 const optionalText = (max: number, tooLong: string) =>
@@ -35,7 +35,7 @@ const optionalText = (max: number, tooLong: string) =>
     .trim()
     .max(max, { error: tooLong })
     .nullish()
-    .transform((value) => (value ? value : null));
+    .transform((value) => (value ? value : null))
 
 /**
  * One schema per field, so a form can validate a single field (on blur) or
@@ -87,17 +87,17 @@ export const reservationFields = {
   medicalDeclaration: z.literal(true, { error: "Confirm the medical declaration to continue." }),
   acceptTerms: z.literal(true, { error: "Accept the terms of carriage to continue." }),
   requests: optionalText(1000, "Keep requests under 1,000 characters."),
-} as const;
+} as const
 
-export const reservationInputSchema = z.object(reservationFields);
+export const reservationInputSchema = z.object(reservationFields)
 /** What a form sends. */
-export type ReservationInput = z.input<typeof reservationInputSchema>;
+export type ReservationInput = z.input<typeof reservationInputSchema>
 /** What the server works with after parsing and normalising. */
-export type ReservationPayload = z.output<typeof reservationInputSchema>;
+export type ReservationPayload = z.output<typeof reservationInputSchema>
 
-export const reservationStatuses = ["pending", "confirmed", "cancelled"] as const;
-export const reservationStatusSchema = z.enum(reservationStatuses);
-export type ReservationStatus = z.infer<typeof reservationStatusSchema>;
+export const reservationStatuses = ["pending", "confirmed", "cancelled"] as const
+export const reservationStatusSchema = z.enum(reservationStatuses)
+export type ReservationStatus = z.infer<typeof reservationStatusSchema>
 
 /**
  * The public view of a reservation. A reference alone is enough to look one up,
@@ -124,7 +124,7 @@ export const reservationSchema = z.object({
   }),
   cabin: cabinTypeSchema.pick({ id: true, slug: true, name: true }),
   tier: tierSchema.pick({ id: true, slug: true, name: true, nights: true }),
-});
-export type Reservation = z.infer<typeof reservationSchema>;
+})
+export type Reservation = z.infer<typeof reservationSchema>
 
-export const reservationEnvelopeSchema = dataEnvelope(reservationSchema);
+export const reservationEnvelopeSchema = dataEnvelope(reservationSchema)

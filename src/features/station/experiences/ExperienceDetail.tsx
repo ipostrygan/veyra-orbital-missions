@@ -1,21 +1,21 @@
-"use client";
+"use client"
 
-import Image from "next/image";
-import { CtaLink } from "@/components/ui/CtaLink";
-import { Label } from "@/components/ui/Label";
-import { Sheet } from "@/components/ui/Sheet";
-import { useRetained } from "@/hooks/useRetained";
-import type { Experience } from "./data";
+import Image from "next/image"
+import { CtaLink } from "@/components/ui/CtaLink"
+import { Label } from "@/components/ui/Label"
+import { Sheet } from "@/components/ui/Sheet"
+import { useRetained } from "@/hooks/useRetained"
+import type { Experience } from "./data"
 
 type ExperienceDetailProps = {
-  readonly experience: Experience | null;
-  readonly onClose: () => void;
-};
+  readonly experience: Experience | null
+  readonly onClose: () => void
+}
 
 /** The focused experience's sheet: what it is, when, for how long, with whom. */
 export function ExperienceDetail({ experience, onClose }: ExperienceDetailProps) {
-  const shown = useRetained(experience);
-  const titleId = "experience-detail-title";
+  const shown = useRetained(experience)
+  const titleId = "experience-detail-title"
 
   return (
     <Sheet open={experience !== null} onClose={onClose} labelledBy={titleId} seeThrough>
@@ -61,5 +61,5 @@ export function ExperienceDetail({ experience, onClose }: ExperienceDetailProps)
         </article>
       ) : null}
     </Sheet>
-  );
+  )
 }

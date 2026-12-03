@@ -3,7 +3,7 @@
  * Spaces stay inside the spans, so the text wraps and reads as normal.
  */
 export function SplitWords({ text }: { readonly text: string }) {
-  const words = text.split(/\s+/);
+  const words = text.split(/\s+/)
   return (
     <>
       {words.map((word, index) => (
@@ -13,5 +13,5 @@ export function SplitWords({ text }: { readonly text: string }) {
         </span>
       ))}
     </>
-  );
+  )
 }

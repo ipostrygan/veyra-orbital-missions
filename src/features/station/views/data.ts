@@ -1,31 +1,31 @@
-import type { StaticImageData } from "next/image";
+import type { StaticImageData } from "next/image"
 // NASA photographs (public domain), colour pulled back to 42%.
-import dayPhoto from "@/assets/photos/views/day.jpg";
-import nightPhoto from "@/assets/photos/views/night.jpg";
+import dayPhoto from "@/assets/photos/views/day.jpg"
+import nightPhoto from "@/assets/photos/views/night.jpg"
 
 /** A place pinned to a point on the photograph, in fractions of its width and height. */
 export type ViewTag = {
-  readonly name: string;
+  readonly name: string
   /** Mono detail under the name: a time, coordinates. */
-  readonly detail: string;
-  readonly x: number;
-  readonly y: number;
+  readonly detail: string
+  readonly x: number
+  readonly y: number
   /** Which side of the pin the label sits on; "left" for pins near the right edge. */
-  readonly side?: "left" | "right";
+  readonly side?: "left" | "right"
   /** Pins this far from the focus fall outside a phone's crop; they stay in the list for screen readers. */
-  readonly wideOnly?: boolean;
-};
+  readonly wideOnly?: boolean
+}
 
 export type ViewPass = {
-  readonly id: "day" | "night";
-  readonly label: string;
-  readonly photo: StaticImageData;
-  readonly alt: string;
+  readonly id: "day" | "night"
+  readonly label: string
+  readonly photo: StaticImageData
+  readonly alt: string
   /** The point kept on screen when the photograph is cropped, in fractions. */
-  readonly focus: { readonly x: number; readonly y: number };
-  readonly tags: readonly ViewTag[];
-  readonly credit: string;
-};
+  readonly focus: { readonly x: number, readonly y: number }
+  readonly tags: readonly ViewTag[]
+  readonly credit: string
+}
 
 /**
  * Two passes about forty-five minutes apart: the day side over the Sahara,
@@ -58,4 +58,4 @@ export const passes: readonly ViewPass[] = [
     ],
     credit: "NASA · ISS Expedition 65",
   },
-];
+]

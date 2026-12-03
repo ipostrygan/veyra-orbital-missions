@@ -1,6 +1,6 @@
-import "server-only";
-import { cacheLife, cacheTag } from "next/cache";
-import { z } from "zod";
+import "server-only"
+import { cacheLife, cacheTag } from "next/cache"
+import { z } from "zod"
 import {
   type CabinType,
   type Departure,
@@ -8,9 +8,9 @@ import {
   cabinTypeSchema,
   departureSchema,
   tierSchema,
-} from "@/contracts";
-import { getSupabaseEnv } from "./env";
-import { db, unwrap } from "./supabase";
+} from "@/contracts"
+import { getSupabaseEnv } from "./env"
+import { db, unwrap } from "./supabase"
 
 // Database rows are snake_case; each schema maps a row to the camelCase
 // contract type, and the `.pipe` re-checks the result against the contract.
@@ -32,7 +32,7 @@ const tierRow = z
     priceFromUsd: row.price_from_usd,
     features: row.features,
   }))
-  .pipe(tierSchema);
+  .pipe(tierSchema)
 
 const cabinRow = z
   .object({
@@ -53,7 +53,7 @@ const cabinRow = z
     maxGuests: row.max_guests,
     priceModifierUsd: row.price_modifier_usd,
   }))
-  .pipe(cabinTypeSchema);
+  .pipe(cabinTypeSchema)
 
 const departureRow = z
   .object({
@@ -76,49 +76,49 @@ const departureRow = z
     seatsRemaining: row.seats_remaining,
     status: row.status,
   }))
-  .pipe(departureSchema);
+  .pipe(departureSchema)
 
 // Errors lose their class crossing a `use cache` boundary, so configuration is
 // checked outside it: a missing secret must still answer 503, not 500.
 
 /** Tiers change only when we edit them, so they are cached for hours. */
 export async function listTiers(): Promise<Tier[]> {
-  getSupabaseEnv();
-  return cachedTiers();
+  getSupabaseEnv()
+  return cachedTiers()
 }
 
 async function cachedTiers(): Promise<Tier[]> {
-  "use cache";
-  cacheLife("hours");
-  cacheTag("catalog");
+  "use cache"
+  cacheLife("hours")
+  cacheTag("catalog")
   const data = unwrap(
     await db()
       .from("tiers")
       .select("id, slug, name, nights, price_from_usd, features")
       .order("sort_order"),
     "listTiers",
-  );
-  return z.array(tierRow).parse(data);
+  )
+  return z.array(tierRow).parse(data)
 }
 
 /** Cabins change only when we edit them, so they are cached for hours. */
 export async function listCabinTypes(): Promise<CabinType[]> {
-  getSupabaseEnv();
-  return cachedCabinTypes();
+  getSupabaseEnv()
+  return cachedCabinTypes()
 }
 
 async function cachedCabinTypes(): Promise<CabinType[]> {
-  "use cache";
-  cacheLife("hours");
-  cacheTag("catalog");
+  "use cache"
+  cacheLife("hours")
+  cacheTag("catalog")
   const data = unwrap(
     await db()
       .from("cabin_types")
       .select("id, slug, name, size_m2, view, max_guests, price_modifier_usd")
       .order("sort_order"),
     "listCabinTypes",
-  );
-  return z.array(cabinRow).parse(data);
+  )
+  return z.array(cabinRow).parse(data)
 }
 
 /** Upcoming departures with live seat counts. Never cached. */
@@ -130,6 +130,6 @@ export async function listDepartures(): Promise<Departure[]> {
       .gt("launch_date", new Date().toISOString())
       .order("launch_date"),
     "listDepartures",
-  );
-  return z.array(departureRow).parse(data);
+  )
+  return z.array(departureRow).parse(data)
 }

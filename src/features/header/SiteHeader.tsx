@@ -1,5 +1,5 @@
-import { navItems, site } from "@/lib/site";
-import { LiveTelemetry } from "./LiveTelemetry";
+import { navItems, site } from "@/lib/site"
+import { LiveTelemetry } from "./LiveTelemetry"
 
 /** Logo left, navigation centred on the page, live telemetry right. */
 export function SiteHeader() {
@@ -42,5 +42,5 @@ export function SiteHeader() {
         </div>
       </header>
     </>
-  );
+  )
 }

@@ -1,8 +1,8 @@
-"use client";
+"use client"
 
-import { type RefObject, useEffect, useRef } from "react";
-import { gsap } from "@/lib/gsap";
-import { prefersReducedMotion } from "@/lib/motion";
+import { type RefObject, useEffect, useRef } from "react"
+import { gsap } from "@/lib/gsap"
+import { prefersReducedMotion } from "@/lib/motion"
 
 /**
  * Rolls the element's text to each new value (expo.out, 1s) instead of
@@ -16,32 +16,32 @@ export function useCountTo(
   value: number,
   format: (value: number) => string,
 ): void {
-  const shown = useRef(value);
+  const shown = useRef(value)
 
   useEffect(() => {
-    const element = ref.current;
-    if (!element || shown.current === value) return;
+    const element = ref.current
+    if (!element || shown.current === value) return
     if (prefersReducedMotion()) {
-      shown.current = value;
-      element.textContent = format(value);
-      return;
+      shown.current = value
+      element.textContent = format(value)
+      return
     }
-    const state = { value: shown.current };
+    const state = { value: shown.current }
     const tween = gsap.to(state, {
       value,
       duration: 1,
       ease: "expo.out",
       onUpdate: () => {
-        shown.current = state.value;
-        element.textContent = format(state.value);
+        shown.current = state.value
+        element.textContent = format(state.value)
       },
       onComplete: () => {
-        shown.current = value;
-        element.textContent = format(value);
+        shown.current = value
+        element.textContent = format(value)
       },
-    });
+    })
     return () => {
-      tween.kill();
-    };
-  }, [ref, value, format]);
+      tween.kill()
+    }
+  }, [ref, value, format])
 }

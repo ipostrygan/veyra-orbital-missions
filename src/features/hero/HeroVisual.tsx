@@ -1,18 +1,18 @@
-"use client";
+"use client"
 
-import dynamic from "next/dynamic";
-import { type RefObject, Suspense, useEffect, useRef, useState } from "react";
-import { ErrorBoundary } from "@/components/ErrorBoundary";
-import { useInView } from "@/hooks/useInView";
-import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
-import { cn } from "@/lib/cn";
-import { HorizonLight } from "./HorizonLight";
-import { useHorizonHandoff } from "./hooks/useHorizonHandoff";
+import dynamic from "next/dynamic"
+import { type RefObject, Suspense, useEffect, useRef, useState } from "react"
+import { ErrorBoundary } from "@/components/ErrorBoundary"
+import { useInView } from "@/hooks/useInView"
+import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion"
+import { cn } from "@/lib/cn"
+import { HorizonLight } from "./HorizonLight"
+import { useHorizonHandoff } from "./hooks/useHorizonHandoff"
 
 /** One loader, shared by next/dynamic and the intro's progress tracking. */
-const loadPlanetScene = () => import("@/components/three/planet/PlanetScene");
+const loadPlanetScene = () => import("@/components/three/planet/PlanetScene")
 
-const PlanetScene = dynamic(loadPlanetScene, { ssr: false, loading: () => null });
+const PlanetScene = dynamic(loadPlanetScene, { ssr: false, loading: () => null })
 
 /**
  * Static atmosphere glow along the limb: shown during SSR and while three.js
@@ -27,13 +27,13 @@ function Glow({ hidden = false }: { readonly hidden?: boolean }) {
         hidden && "opacity-0",
       )}
     />
-  );
+  )
 }
 
 /** If the scene fails (no WebGL), settle the hand-off anyway: the light still lands on the glow. */
 function SceneUnavailable({ onSettle }: { readonly onSettle: () => void }) {
-  useEffect(onSettle, [onSettle]);
-  return null;
+  useEffect(onSettle, [onSettle])
+  return null
 }
 
 /**
@@ -42,16 +42,16 @@ function SceneUnavailable({ onSettle }: { readonly onSettle: () => void }) {
  * The canvas fades in over the glow once its first frame is drawn.
  */
 export function HeroVisual({ progress }: { readonly progress: RefObject<number> }) {
-  const reducedMotion = usePrefersReducedMotion();
-  const frame = useRef<HTMLDivElement>(null);
-  const inView = useInView(frame);
-  const [ready, setReady] = useState(false);
-  const { ref, rise, onSceneReady } = useHorizonHandoff<HTMLDivElement>(loadPlanetScene);
+  const reducedMotion = usePrefersReducedMotion()
+  const frame = useRef<HTMLDivElement>(null)
+  const inView = useInView(frame)
+  const [ready, setReady] = useState(false)
+  const { ref, rise, onSceneReady } = useHorizonHandoff<HTMLDivElement>(loadPlanetScene)
 
   const handleReady = () => {
-    setReady(true);
-    onSceneReady();
-  };
+    setReady(true)
+    onSceneReady()
+  }
 
   return (
     <div ref={frame} aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-svh">
@@ -76,5 +76,5 @@ export function HeroVisual({ progress }: { readonly progress: RefObject<number> 
       </div>
       <HorizonLight ref={ref} />
     </div>
-  );
+  )
 }

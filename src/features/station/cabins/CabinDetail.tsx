@@ -1,36 +1,36 @@
-"use client";
+"use client"
 
-import Image from "next/image";
-import { CtaLink } from "@/components/ui/CtaLink";
-import { Label } from "@/components/ui/Label";
-import { Sheet } from "@/components/ui/Sheet";
-import { useRetained } from "@/hooks/useRetained";
-import { formatArea, formatCount, formatSupplement } from "@/lib/format";
-import { type Cabin, viewLabels } from "./data";
+import Image from "next/image"
+import { CtaLink } from "@/components/ui/CtaLink"
+import { Label } from "@/components/ui/Label"
+import { Sheet } from "@/components/ui/Sheet"
+import { useRetained } from "@/hooks/useRetained"
+import { formatArea, formatCount, formatSupplement } from "@/lib/format"
+import { type Cabin, viewLabels } from "./data"
 
 /**
  * A cabin's sheet. Keeps showing the last cabin while it closes, so the
  * exit slides out with its content rather than an empty panel.
  */
-export function CabinDetail({ cabin, onClose }: { readonly cabin: Cabin | null; readonly onClose: () => void }) {
-  const shown = useRetained(cabin);
+export function CabinDetail({ cabin, onClose }: { readonly cabin: Cabin | null, readonly onClose: () => void }) {
+  const shown = useRetained(cabin)
 
-  const titleId = "cabin-detail-title";
+  const titleId = "cabin-detail-title"
   return (
     <Sheet open={cabin !== null} onClose={onClose} labelledBy={titleId}>
       {shown ? <CabinDetailBody cabin={shown} titleId={titleId} /> : null}
     </Sheet>
-  );
+  )
 }
 
-function CabinDetailBody({ cabin, titleId }: { readonly cabin: Cabin; readonly titleId: string }) {
-  const { specs } = cabin;
+function CabinDetailBody({ cabin, titleId }: { readonly cabin: Cabin, readonly titleId: string }) {
+  const { specs } = cabin
   const figures = [
     { term: "Area", value: formatArea(specs.sizeM2) },
     { term: "View", value: viewLabels[specs.view] },
     { term: "Sleeps", value: formatCount(specs.maxGuests, "guest", "guests") },
     { term: "Suite supplement", value: formatSupplement(specs.priceModifierUsd) },
-  ];
+  ]
 
   return (
     <article className="flex min-h-full flex-col">
@@ -81,5 +81,5 @@ function CabinDetailBody({ cabin, titleId }: { readonly cabin: Cabin; readonly t
         </div>
       </div>
     </article>
-  );
+  )
 }

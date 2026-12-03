@@ -1,29 +1,29 @@
-"use client";
+"use client"
 
-import type { ReactNode } from "react";
-import type { Departure } from "@/contracts";
-import { CtaButton } from "@/components/ui/CtaLink";
-import { Label } from "@/components/ui/Label";
-import { cn } from "@/lib/cn";
-import { capitalize, formatCalendarDate, formatFullDay, formatGuests, formatPrice } from "@/lib/format";
-import { formatUtcTime } from "@/lib/time";
-import { experienceOf, type Mission, partyOf, type Quote, suiteOf, tierOf } from "@/domain/mission";
-import { findCountry } from "../utils/countries";
-import { formatPhone, type GuestDetails } from "../utils/form";
-import { StepLink } from "../StepLink";
-import { formatStepIndex, type StepId, steps } from "../utils/steps";
-import type { HoldStatus } from "../hooks/useHoldSeat";
+import type { ReactNode } from "react"
+import type { Departure } from "@/contracts"
+import { CtaButton } from "@/components/ui/CtaLink"
+import { Label } from "@/components/ui/Label"
+import { cn } from "@/lib/cn"
+import { capitalize, formatCalendarDate, formatFullDay, formatGuests, formatPrice } from "@/lib/format"
+import { formatUtcTime } from "@/lib/time"
+import { experienceOf, type Mission, partyOf, type Quote, suiteOf, tierOf } from "@/domain/mission"
+import { findCountry } from "../utils/countries"
+import { formatPhone, type GuestDetails } from "../utils/form"
+import { StepLink } from "../StepLink"
+import { formatStepIndex, type StepId, steps } from "../utils/steps"
+import type { HoldStatus } from "../hooks/useHoldSeat"
 
 type ConfirmStepProps = {
-  readonly mission: Mission;
-  readonly departure: Departure | null;
-  readonly departuresLoading: boolean;
-  readonly guest: GuestDetails;
-  readonly quote: Quote;
-  readonly status: HoldStatus;
-  readonly onEdit: (step: StepId) => void;
-  readonly onRetry: () => void;
-};
+  readonly mission: Mission
+  readonly departure: Departure | null
+  readonly departuresLoading: boolean
+  readonly guest: GuestDetails
+  readonly quote: Quote
+  readonly status: HoldStatus
+  readonly onEdit: (step: StepId) => void
+  readonly onRetry: () => void
+}
 
 /**
  * Step 4: everything once more, grouped by the step it came from, each
@@ -42,9 +42,9 @@ export function ConfirmStep({
   onEdit,
   onRetry,
 }: ConfirmStepProps) {
-  const tier = tierOf(mission);
-  const { guests } = partyOf(mission);
-  const sending = status.kind === "sending";
+  const tier = tierOf(mission)
+  const { guests } = partyOf(mission)
+  const sending = status.kind === "sending"
 
   return (
     <div className="flex flex-col gap-12">
@@ -129,7 +129,7 @@ export function ConfirmStep({
         </div>
       </div>
     </div>
-  );
+  )
 }
 
 function Ellipsis() {
@@ -143,19 +143,19 @@ function Ellipsis() {
         />
       ))}
     </span>
-  );
+  )
 }
 
 type ReviewProps = {
-  readonly step: StepId;
-  readonly mission: Mission;
-  readonly onEdit: (step: StepId) => void;
-  readonly children: ReactNode;
-};
+  readonly step: StepId
+  readonly mission: Mission
+  readonly onEdit: (step: StepId) => void
+  readonly children: ReactNode
+}
 
 /** One step's answers, with an Edit link that is a real link (so it opens in a new tab too). */
 function Review({ step, mission, onEdit, children }: ReviewProps) {
-  const title = steps.find((candidate) => candidate.id === step)?.title ?? step;
+  const title = steps.find((candidate) => candidate.id === step)?.title ?? step
   return (
     <section aria-labelledby={`review-${step}`} className="grid gap-x-8 gap-y-4 border-t border-hairline py-7 sm:grid-cols-[9rem_minmax(0,1fr)]">
       <div className="flex items-baseline justify-between gap-4 sm:flex-col sm:justify-start sm:gap-2">
@@ -174,14 +174,14 @@ function Review({ step, mission, onEdit, children }: ReviewProps) {
       </div>
       <dl className="grid grid-cols-[minmax(0,7rem)_minmax(0,1fr)] gap-x-6 gap-y-2.5">{children}</dl>
     </section>
-  );
+  )
 }
 
-function Row({ term, value }: { readonly term: string; readonly value: ReactNode }) {
+function Row({ term, value }: { readonly term: string, readonly value: ReactNode }) {
   return (
     <>
       <dt className="label-mono pt-1 text-fg-subtle">{term}</dt>
       <dd className="min-w-0 break-words text-[0.9375rem] text-fg">{value}</dd>
     </>
-  );
+  )
 }

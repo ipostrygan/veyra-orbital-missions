@@ -1,9 +1,9 @@
-"use client";
+"use client"
 
-import { Label, LiveDot } from "@/components/ui/Label";
-import { useNow } from "@/hooks/useNow";
-import { site } from "@/lib/site";
-import { daysUntil, formatDaysToGo, formatUtcTime } from "@/lib/time";
+import { Label, LiveDot } from "@/components/ui/Label"
+import { useNow } from "@/hooks/useNow"
+import { site } from "@/lib/site"
+import { daysUntil, formatDaysToGo, formatUtcTime } from "@/lib/time"
 
 /**
  * "UTC 19:45 · T-1,486 DAYS": live UTC clock and days to first launch.
@@ -12,9 +12,9 @@ import { daysUntil, formatDaysToGo, formatUtcTime } from "@/lib/time";
  * of the same width (tabular figures), so nothing shifts.
  */
 export function LiveTelemetry() {
-  const now = useNow();
-  const clock = now ? formatUtcTime(now) : "--:--";
-  const countdown = now ? formatDaysToGo(daysUntil(now, site.firstLaunch)) : "T-–,––– days";
+  const now = useNow()
+  const clock = now ? formatUtcTime(now) : "--:--"
+  const countdown = now ? formatDaysToGo(daysUntil(now, site.firstLaunch)) : "T-–,––– days"
 
   return (
     <Label
@@ -30,5 +30,5 @@ export function LiveTelemetry() {
       </span>
       <span aria-hidden>{countdown}</span>
     </Label>
-  );
+  )
 }

@@ -1,20 +1,20 @@
-"use client";
+"use client"
 
-import type { CSSProperties } from "react";
-import { IndexLabel, Label } from "@/components/ui/Label";
-import { chapters, handoverAt } from "./chapters";
-import { JourneyChapter } from "./JourneyChapter";
-import { JourneyHud } from "./JourneyHud";
-import { JourneyVisual } from "./JourneyVisual";
-import { SPHERE_CSS } from "./config";
-import { useJourneySequence } from "./hooks/useJourneySequence";
+import type { CSSProperties } from "react"
+import { IndexLabel, Label } from "@/components/ui/Label"
+import { chapters, handoverAt } from "./chapters"
+import { JourneyChapter } from "./JourneyChapter"
+import { JourneyHud } from "./JourneyHud"
+import { JourneyVisual } from "./JourneyVisual"
+import { SPHERE_CSS } from "./config"
+import { useJourneySequence } from "./hooks/useJourneySequence"
 
 /** Type sizes follow the sphere, so the copy always fits inside it. */
 const sizing = {
   "--sphere": SPHERE_CSS,
   "--journey-title": "calc(var(--sphere) * 0.19)",
   "--journey-quote": "max(0.9375rem, calc(var(--sphere) * 0.05))",
-} as CSSProperties;
+} as CSSProperties
 
 /**
  * Chapter two: LAUNCH → ORBIT → STATION → RETURN in one pinned scene. Back
@@ -23,7 +23,7 @@ const sizing = {
  * and the instruments along the bottom.
  */
 export function Journey() {
-  const { ref, progress } = useJourneySequence<HTMLElement>();
+  const { ref, progress } = useJourneySequence<HTMLElement>()
 
   return (
     <section
@@ -65,5 +65,5 @@ export function Journey() {
         </div>
       </header>
     </section>
-  );
+  )
 }

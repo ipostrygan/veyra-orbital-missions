@@ -1,9 +1,9 @@
-"use client";
+"use client"
 
-import { useIntroPhase } from "@/hooks/useIntroPhase";
-import { introPlayed } from "@/lib/intro/store";
-import { useIntroSequence } from "./hooks/useIntroSequence";
-import { COUNTDOWN_SECONDS } from "./utils/readout";
+import { useIntroPhase } from "@/hooks/useIntroPhase"
+import { introPlayed } from "@/lib/intro/store"
+import { useIntroSequence } from "./hooks/useIntroSequence"
+import { COUNTDOWN_SECONDS } from "./utils/readout"
 
 /**
  * Black screen, "VEYRA" and "ORBITAL" at the edges, a 1px line growing
@@ -15,10 +15,10 @@ import { COUNTDOWN_SECONDS } from "./utils/readout";
  * Decorative: hidden from assistive tech, the page beneath stays readable.
  */
 export function IntroLoader() {
-  const phase = useIntroPhase();
-  const { ref, finished } = useIntroSequence<HTMLDivElement>();
+  const phase = useIntroPhase()
+  const { ref, finished } = useIntroSequence<HTMLDivElement>()
 
-  if (finished || (phase === "done" && !introPlayed())) return null;
+  if (finished || (phase === "done" && !introPlayed())) return null
 
   return (
     <div ref={ref} aria-hidden className="intro-loader fixed inset-0 z-100 bg-bg select-none">
@@ -57,5 +57,5 @@ export function IntroLoader() {
         </p>
       </div>
     </div>
-  );
+  )
 }

@@ -1,10 +1,10 @@
-import { Color, ShaderMaterial, Vector3 } from "three";
-import { noise } from "./noise";
+import { Color, ShaderMaterial, Vector3 } from "three"
+import { noise } from "./noise"
 
 /** Re-entry orange: the cracks, the re-entry edge between looks. */
-const ACCENT = new Color("#FF5A1F");
+const ACCENT = new Color("#FF5A1F")
 /** Atmosphere blue: only ever inside 3D glow. */
-const ATMOSPHERE = new Color("#7FA8FF");
+const ATMOSPHERE = new Color("#7FA8FF")
 
 const vertexShader = /* glsl */ `
   varying vec3 vObject;
@@ -18,7 +18,7 @@ const vertexShader = /* glsl */ `
     vPosition = world.xyz;
     gl_Position = projectionMatrix * viewMatrix * world;
   }
-`;
+`
 
 const fragmentShader = /* glsl */ `
   uniform float uMorph;
@@ -162,7 +162,7 @@ const fragmentShader = /* glsl */ `
     #include <tonemapping_fragment>
     #include <colorspace_fragment>
   }
-`;
+`
 
 /**
  * One material, four looks: molten rock, a blue planet, brushed metal with
@@ -181,5 +181,5 @@ export function createMorphSphereMaterial(octaves: number): ShaderMaterial {
     },
     vertexShader,
     fragmentShader,
-  });
+  })
 }

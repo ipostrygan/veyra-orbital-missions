@@ -1,11 +1,11 @@
-"use client";
+"use client"
 
-import { useState } from "react";
-import type { Departure } from "@/contracts";
-import { CountTo } from "@/components/ui/CountTo";
-import { Label, LiveDot } from "@/components/ui/Label";
-import { Sheet } from "@/components/ui/Sheet";
-import { cn } from "@/lib/cn";
+import { useState } from "react"
+import type { Departure } from "@/contracts"
+import { CountTo } from "@/components/ui/CountTo"
+import { Label, LiveDot } from "@/components/ui/Label"
+import { Sheet } from "@/components/ui/Sheet"
+import { cn } from "@/lib/cn"
 import {
   experienceOf,
   type Mission,
@@ -13,17 +13,17 @@ import {
   type Quote,
   suiteOf,
   tierOf,
-} from "@/domain/mission";
-import { formatDay, formatGuests, formatPrice, formatSupplement, formatUsd } from "@/lib/format";
+} from "@/domain/mission"
+import { formatDay, formatGuests, formatPrice, formatSupplement, formatUsd } from "@/lib/format"
 
 type SummaryProps = {
-  readonly mission: Mission;
-  readonly departure: Departure | null;
-  readonly departuresLoading: boolean;
-  readonly quote: Quote;
+  readonly mission: Mission
+  readonly departure: Departure | null
+  readonly departuresLoading: boolean
+  readonly quote: Quote
   /** True once the figures came from the API. */
-  readonly live: boolean;
-};
+  readonly live: boolean
+}
 
 /**
  * The reservation so far and its live price. The total rolls to each new
@@ -31,10 +31,10 @@ type SummaryProps = {
  * than every frame of the roll.
  */
 export function SummaryCard({ mission, departure, departuresLoading, quote, live, titleId }: SummaryProps & { readonly titleId: string }) {
-  const tier = tierOf(mission);
-  const suite = suiteOf(mission);
-  const experience = experienceOf(mission);
-  const { guests } = partyOf(mission);
+  const tier = tierOf(mission)
+  const suite = suiteOf(mission)
+  const experience = experienceOf(mission)
+  const { guests } = partyOf(mission)
 
   return (
     <div className="flex flex-col gap-7">
@@ -97,7 +97,7 @@ export function SummaryCard({ mission, departure, departuresLoading, quote, live
         </p>
       </div>
     </div>
-  );
+  )
 }
 
 /**
@@ -105,7 +105,7 @@ export function SummaryCard({ mission, departure, departuresLoading, quote, live
  * quoted by the concierge. What is seen is hidden from screen readers,
  * which get the settled figure once, from the live region.
  */
-function Total({ quote, className }: { readonly quote: Quote; readonly className?: string }) {
+function Total({ quote, className }: { readonly quote: Quote, readonly className?: string }) {
   return (
     <p className={cn("tabular-nums", className)}>
       <span aria-hidden className="block">
@@ -115,7 +115,7 @@ function Total({ quote, className }: { readonly quote: Quote; readonly className
         {formatPrice(quote.totalUsd)}
       </span>
     </p>
-  );
+  )
 }
 
 /**
@@ -123,7 +123,7 @@ function Total({ quote, className }: { readonly quote: Quote; readonly className
  * and the whole summary in a bottom sheet behind it.
  */
 export function MobileSummary(props: SummaryProps) {
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(false)
   return (
     <div className="lg:hidden">
       <div className="fixed inset-x-0 bottom-0 z-30 border-t border-hairline bg-bg/85 pb-[env(safe-area-inset-bottom)] backdrop-blur-md">
@@ -155,5 +155,5 @@ export function MobileSummary(props: SummaryProps) {
         </div>
       </Sheet>
     </div>
-  );
+  )
 }

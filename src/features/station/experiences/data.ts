@@ -1,29 +1,29 @@
-import type { StaticImageData } from "next/image";
+import type { StaticImageData } from "next/image"
 // NASA photographs (public domain), cropped and baked to greyscale.
-import diningPhoto from "@/assets/photos/experiences/dining.jpg";
-import observationPhoto from "@/assets/photos/experiences/observation.jpg";
-import spacewalkPhoto from "@/assets/photos/experiences/spacewalk.jpg";
-import stargazingPhoto from "@/assets/photos/experiences/stargazing.jpg";
-import sunrisePhoto from "@/assets/photos/experiences/sunrise.jpg";
-import yogaPhoto from "@/assets/photos/experiences/yoga.jpg";
+import diningPhoto from "@/assets/photos/experiences/dining.jpg"
+import observationPhoto from "@/assets/photos/experiences/observation.jpg"
+import spacewalkPhoto from "@/assets/photos/experiences/spacewalk.jpg"
+import stargazingPhoto from "@/assets/photos/experiences/stargazing.jpg"
+import sunrisePhoto from "@/assets/photos/experiences/sunrise.jpg"
+import yogaPhoto from "@/assets/photos/experiences/yoga.jpg"
 
 /** A card's resting place in the field: x and y in fractions of the field from its centre, z in px. */
-export type Orbit = { readonly x: number; readonly y: number; readonly z: number };
+export type Orbit = { readonly x: number, readonly y: number, readonly z: number }
 
 export type Experience = {
-  readonly id: string;
-  readonly title: string;
+  readonly id: string
+  readonly title: string
   /** When on the week it happens. */
-  readonly when: string;
-  readonly duration: string;
-  readonly host: string;
-  readonly summary: string;
-  readonly detail: string;
-  readonly photo: StaticImageData;
-  readonly alt: string;
-  readonly credit: string;
-  readonly orbit: Orbit;
-};
+  readonly when: string
+  readonly duration: string
+  readonly host: string
+  readonly summary: string
+  readonly detail: string
+  readonly photo: StaticImageData
+  readonly alt: string
+  readonly credit: string
+  readonly orbit: Orbit
+}
 
 /**
  * Six experiences, three either side of the headline at different depths,
@@ -114,4 +114,4 @@ export const experiences: readonly Experience[] = [
     credit: "NASA · ISS Expedition 66",
     orbit: { x: -0.28, y: 0.3, z: -30 },
   },
-];
+]

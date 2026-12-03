@@ -1,16 +1,16 @@
-import type { Metadata } from "next";
-import Link from "next/link";
-import { Suspense } from "react";
-import { BackgroundWord } from "@/components/ui/BackgroundWord";
-import { LiveTelemetry } from "@/features/header/LiveTelemetry";
-import { ReserveFlow } from "@/features/reserve/ReserveFlow";
-import { ReserveSkeleton } from "@/features/reserve/ReserveSkeleton";
-import { site } from "@/lib/site";
+import type { Metadata } from "next"
+import Link from "next/link"
+import { Suspense } from "react"
+import { BackgroundWord } from "@/components/ui/BackgroundWord"
+import { LiveTelemetry } from "@/features/header/LiveTelemetry"
+import { ReserveFlow } from "@/features/reserve/ReserveFlow"
+import { ReserveSkeleton } from "@/features/reserve/ReserveSkeleton"
+import { site } from "@/lib/site"
 
 export const metadata: Metadata = {
   title: `Reserve your seat · ${site.name}`,
   description: "Choose your flight, your suite and who is flying, and hold your seat. Nothing is charged today.",
-};
+}
 
 /**
  * /reserve?tier=…&suite=…&party=…&season=…&experience=…&step=…, opened
@@ -51,5 +51,5 @@ export default function ReservePage() {
         </Suspense>
       </main>
     </>
-  );
+  )
 }

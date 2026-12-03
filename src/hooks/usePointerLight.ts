@@ -1,6 +1,6 @@
-"use client";
+"use client"
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef } from "react"
 
 /**
  * Linear-style light: as a mouse or pen moves over the returned ref, every
@@ -9,37 +9,37 @@ import { useEffect, useRef } from "react";
  * (see `.pointer-light` in globals.css). Touch is ignored. One write per frame.
  */
 export function usePointerLight<T extends HTMLElement>() {
-  const ref = useRef<T>(null);
+  const ref = useRef<T>(null)
 
   useEffect(() => {
-    const root = ref.current;
-    if (!root) return;
-    let frame = 0;
-    let x = 0;
-    let y = 0;
+    const root = ref.current
+    if (!root) return
+    let frame = 0
+    let x = 0
+    let y = 0
 
     const paint = () => {
-      frame = 0;
+      frame = 0
       root.querySelectorAll<HTMLElement>(".pointer-light").forEach((element) => {
-        const box = element.getBoundingClientRect();
-        element.style.setProperty("--pointer-x", `${x - box.left}px`);
-        element.style.setProperty("--pointer-y", `${y - box.top}px`);
-      });
-    };
+        const box = element.getBoundingClientRect()
+        element.style.setProperty("--pointer-x", `${x - box.left}px`)
+        element.style.setProperty("--pointer-y", `${y - box.top}px`)
+      })
+    }
 
     const move = (event: PointerEvent) => {
-      if (event.pointerType === "touch") return;
-      x = event.clientX;
-      y = event.clientY;
-      frame ||= requestAnimationFrame(paint);
-    };
+      if (event.pointerType === "touch") return
+      x = event.clientX
+      y = event.clientY
+      frame ||= requestAnimationFrame(paint)
+    }
 
-    root.addEventListener("pointermove", move, { passive: true });
+    root.addEventListener("pointermove", move, { passive: true })
     return () => {
-      root.removeEventListener("pointermove", move);
-      cancelAnimationFrame(frame);
-    };
-  }, []);
+      root.removeEventListener("pointermove", move)
+      cancelAnimationFrame(frame)
+    }
+  }, [])
 
-  return ref;
+  return ref
 }

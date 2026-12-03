@@ -1,15 +1,15 @@
-"use client";
+"use client"
 
-import dynamic from "next/dynamic";
-import { type RefObject, Suspense, useRef, useState } from "react";
-import { ErrorBoundary } from "@/components/ErrorBoundary";
-import { useInView } from "@/hooks/useInView";
-import { useNearView } from "@/hooks/useNearView";
-import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
-import { cn } from "@/lib/cn";
-import type { JourneyProgress } from "./utils/progress";
+import dynamic from "next/dynamic"
+import { type RefObject, Suspense, useRef, useState } from "react"
+import { ErrorBoundary } from "@/components/ErrorBoundary"
+import { useInView } from "@/hooks/useInView"
+import { useNearView } from "@/hooks/useNearView"
+import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion"
+import { cn } from "@/lib/cn"
+import type { JourneyProgress } from "./utils/progress"
 
-const JourneyScene = dynamic(() => import("./scene/JourneyScene"), { ssr: false, loading: () => null });
+const JourneyScene = dynamic(() => import("./scene/JourneyScene"), { ssr: false, loading: () => null })
 
 /**
  * The sphere and its rings, over the photographs and under the copy.
@@ -20,12 +20,12 @@ const JourneyScene = dynamic(() => import("./scene/JourneyScene"), { ssr: false,
  * copy carry the chapter on their own.
  */
 export function JourneyVisual({ progress }: { readonly progress: RefObject<JourneyProgress> }) {
-  const reducedMotion = usePrefersReducedMotion();
-  const frame = useRef<HTMLDivElement>(null);
-  const near = useNearView(frame, "150% 0px");
-  const inView = useInView(frame);
-  const [ready, setReady] = useState(false);
-  const handleReady = () => setReady(true);
+  const reducedMotion = usePrefersReducedMotion()
+  const frame = useRef<HTMLDivElement>(null)
+  const near = useNearView(frame, "150% 0px")
+  const inView = useInView(frame)
+  const [ready, setReady] = useState(false)
+  const handleReady = () => setReady(true)
 
   return (
     <div
@@ -44,5 +44,5 @@ export function JourneyVisual({ progress }: { readonly progress: RefObject<Journ
         </ErrorBoundary>
       ) : null}
     </div>
-  );
+  )
 }

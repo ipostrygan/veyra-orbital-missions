@@ -1,28 +1,28 @@
-import { Label, LiveDot } from "@/components/ui/Label";
-import { cn } from "@/lib/cn";
-import { formatArea, formatCount } from "@/lib/format";
-import { type Cabin, viewLabels } from "./data";
+import { Label, LiveDot } from "@/components/ui/Label"
+import { cn } from "@/lib/cn"
+import { formatArea, formatCount } from "@/lib/format"
+import { type Cabin, viewLabels } from "./data"
 
 type CabinCaptionProps = {
-  readonly cabin: Cabin;
-  readonly index: number;
-  readonly total: number;
+  readonly cabin: Cabin
+  readonly index: number
+  readonly total: number
   /** The figures came from the API rather than the seeded copy. */
-  readonly live: boolean;
-  readonly onExplore: () => void;
-  readonly className?: string;
-};
+  readonly live: boolean
+  readonly onExplore: () => void
+  readonly className?: string
+}
 
-const pad = (value: number) => String(value).padStart(2, "0");
+const pad = (value: number) => String(value).padStart(2, "0")
 
 /** Name, mono figures and the "Explore the suite" link that opens the cabin's sheet. */
 export function CabinCaption({ cabin, index, total, live, onExplore, className }: CabinCaptionProps) {
-  const { specs } = cabin;
+  const { specs } = cabin
   const figures = [
     { term: "Area", value: formatArea(specs.sizeM2) },
     { term: "View", value: viewLabels[specs.view] },
     { term: "Sleeps", value: formatCount(specs.maxGuests, "guest", "guests") },
-  ];
+  ]
 
   return (
     <div data-cabin-part="caption" className={cn("flex flex-col gap-4 md:gap-6", className)}>
@@ -80,5 +80,5 @@ export function CabinCaption({ cabin, index, total, live, onExplore, className }
         <span className="sr-only">: {specs.name}</span>
       </button>
     </div>
-  );
+  )
 }

@@ -1,24 +1,24 @@
-"use client";
+"use client"
 
-import { useRef, useState } from "react";
-import { gsap, useGSAP } from "@/lib/gsap";
-import { prefersReducedMotion } from "@/lib/motion";
-import { INTRO } from "@/lib/intro/config";
-import { getIntroAssetProgress, trackIntroAsset } from "@/lib/intro/assets";
-import { getIntroPhase, launchIntro, writeAttribute } from "@/lib/intro/store";
-import { altitudeAt, countdownAt } from "../utils/readout";
+import { useRef, useState } from "react"
+import { gsap, useGSAP } from "@/lib/gsap"
+import { prefersReducedMotion } from "@/lib/motion"
+import { INTRO } from "@/lib/intro/config"
+import { getIntroAssetProgress, trackIntroAsset } from "@/lib/intro/assets"
+import { getIntroPhase, launchIntro, writeAttribute } from "@/lib/intro/store"
+import { altitudeAt, countdownAt } from "../utils/readout"
 
 /** Share of the remaining gap the shown progress closes each 60fps frame. */
-const CHASE = 0.09;
+const CHASE = 0.09
 /** From the end of loading to the hand-off. */
-const EXIT_MS = { full: 1300, reduced: 0 } as const;
+const EXIT_MS = { full: 1300, reduced: 0 } as const
 /** Time the chase needs to run the line out to 100 once forced. */
-const RUN_OUT_MS = 300;
+const RUN_OUT_MS = 300
 
 function part(root: HTMLElement, name: string): HTMLElement {
-  const element = root.querySelector<HTMLElement>(`[data-intro-part="${name}"]`);
-  if (!element) throw new Error(`Intro loader is missing [data-intro-part="${name}"]`);
-  return element;
+  const element = root.querySelector<HTMLElement>(`[data-intro-part="${name}"]`)
+  if (!element) throw new Error(`Intro loader is missing [data-intro-part="${name}"]`)
+  return element
 }
 
 /**
@@ -34,57 +34,57 @@ function part(root: HTMLElement, name: string): HTMLElement {
  * `finished` turns true once the loader is gone and can be unmounted.
  */
 export function useIntroSequence<T extends HTMLElement>() {
-  const ref = useRef<T>(null);
-  const [finished, setFinished] = useState(false);
+  const ref = useRef<T>(null)
+  const [finished, setFinished] = useState(false)
 
   useGSAP(
     () => {
-      const root = ref.current;
-      if (!root || getIntroPhase() !== "playing") return;
+      const root = ref.current
+      if (!root || getIntroPhase() !== "playing") return
 
-      writeAttribute("running");
-      window.scrollTo(0, 0);
-      trackIntroAsset("fonts", document.fonts.ready);
+      writeAttribute("running")
+      window.scrollTo(0, 0)
+      trackIntroAsset("fonts", document.fonts.ready)
 
-      const segments = root.querySelectorAll<HTMLElement>('[data-intro-part="segment"]');
-      const words = [part(root, "word-start"), part(root, "word-end")] as const;
-      const dot = part(root, "dot");
-      const readout = part(root, "readout");
-      const countdown = part(root, "countdown");
-      const altitude = part(root, "altitude");
+      const segments = root.querySelectorAll<HTMLElement>('[data-intro-part="segment"]')
+      const words = [part(root, "word-start"), part(root, "word-end")] as const
+      const dot = part(root, "dot")
+      const readout = part(root, "readout")
+      const countdown = part(root, "countdown")
+      const altitude = part(root, "altitude")
 
-      const reduced = prefersReducedMotion();
-      const accent = getComputedStyle(root).getPropertyValue("--color-accent").trim();
-      const exitMs = reduced ? EXIT_MS.reduced : EXIT_MS.full;
-      const hardStopMs = INTRO.maxMs - exitMs;
-      const forceAtMs = hardStopMs - RUN_OUT_MS;
-      let shown = 0;
+      const reduced = prefersReducedMotion()
+      const accent = getComputedStyle(root).getPropertyValue("--color-accent").trim()
+      const exitMs = reduced ? EXIT_MS.reduced : EXIT_MS.full
+      const hardStopMs = INTRO.maxMs - exitMs
+      const forceAtMs = hardStopMs - RUN_OUT_MS
+      let shown = 0
 
       const render = (progress: number) => {
-        gsap.set(segments, { scaleX: progress });
-        const nextCountdown = countdownAt(progress);
-        const nextAltitude = altitudeAt(progress);
-        if (countdown.textContent !== nextCountdown) countdown.textContent = nextCountdown;
-        if (altitude.textContent !== nextAltitude) altitude.textContent = nextAltitude;
-      };
+        gsap.set(segments, { scaleX: progress })
+        const nextCountdown = countdownAt(progress)
+        const nextAltitude = altitudeAt(progress)
+        if (countdown.textContent !== nextCountdown) countdown.textContent = nextCountdown
+        if (altitude.textContent !== nextAltitude) altitude.textContent = nextAltitude
+      }
 
       const handOff = () => {
-        launchIntro();
-        setFinished(true);
-      };
+        launchIntro()
+        setFinished(true)
+      }
 
       const exit = () => {
         if (reduced) {
           // Keep the loader painted over the now-final page while it fades.
-          gsap.set(root, { display: "block" });
-          launchIntro();
+          gsap.set(root, { display: "block" })
+          launchIntro()
           gsap.to(root, {
             opacity: 0,
             duration: 0.3,
             ease: "power1.out",
             onComplete: () => setFinished(true),
-          });
-          return;
+          })
+          return
         }
 
         gsap
@@ -100,36 +100,36 @@ export function useIntroSequence<T extends HTMLElement>() {
             { scale: 1, opacity: 1, duration: 0.45, ease: "expo.out" },
             0.95,
           )
-          .call(handOff, undefined, exitMs / 1000);
-      };
+          .call(handOff, undefined, exitMs / 1000)
+      }
 
       const tick = () => {
-        const elapsed = performance.now();
-        const pacing = Math.min(elapsed / INTRO.minMs, 1);
-        const target = elapsed >= forceAtMs ? 1 : Math.min(getIntroAssetProgress(), pacing);
+        const elapsed = performance.now()
+        const pacing = Math.min(elapsed / INTRO.minMs, 1)
+        const target = elapsed >= forceAtMs ? 1 : Math.min(getIntroAssetProgress(), pacing)
 
         if (reduced) {
-          shown = Math.max(shown, target);
+          shown = Math.max(shown, target)
         } else {
-          const step = 1 - Math.pow(1 - CHASE, gsap.ticker.deltaRatio(60));
-          shown = Math.max(shown, shown + (target - shown) * step);
+          const step = 1 - Math.pow(1 - CHASE, gsap.ticker.deltaRatio(60))
+          shown = Math.max(shown, shown + (target - shown) * step)
         }
-        const complete = (target === 1 && 1 - shown < 0.004) || elapsed >= hardStopMs;
-        if (complete) shown = 1;
-        render(shown);
+        const complete = (target === 1 && 1 - shown < 0.004) || elapsed >= hardStopMs
+        if (complete) shown = 1
+        render(shown)
 
         if (complete) {
-          gsap.ticker.remove(tick);
-          exit();
+          gsap.ticker.remove(tick)
+          exit()
         }
-      };
+      }
 
-      render(0);
-      gsap.ticker.add(tick);
-      return () => gsap.ticker.remove(tick);
+      render(0)
+      gsap.ticker.add(tick)
+      return () => gsap.ticker.remove(tick)
     },
     { scope: ref },
-  );
+  )
 
-  return { ref, finished };
+  return { ref, finished }
 }

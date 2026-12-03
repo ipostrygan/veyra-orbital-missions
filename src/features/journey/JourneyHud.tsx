@@ -1,16 +1,16 @@
-import { Label, LiveDot } from "@/components/ui/Label";
-import { cn } from "@/lib/cn";
-import { chapters } from "./chapters";
-import { formatTelemetry, telemetryAt } from "./utils/telemetry";
+import { Label, LiveDot } from "@/components/ui/Label"
+import { cn } from "@/lib/cn"
+import { chapters } from "./chapters"
+import { formatTelemetry, telemetryAt } from "./utils/telemetry"
 
-const pad = (value: number) => String(value).padStart(2, "0");
-const start = formatTelemetry(telemetryAt(0));
+const pad = (value: number) => String(value).padStart(2, "0")
+const start = formatTelemetry(telemetryAt(0))
 
 const readouts = [
   { key: "altitude", label: "Alt", value: start.altitude },
   { key: "velocity", label: "Vel", value: start.velocity },
   { key: "day", label: "Met", value: start.day },
-] as const;
+] as const
 
 /**
  * The instrument strip along the bottom of the pinned journey: chapter
@@ -81,5 +81,5 @@ export function JourneyHud() {
         </div>
       </div>
     </div>
-  );
+  )
 }

@@ -1,8 +1,8 @@
-"use client";
+"use client"
 
-import { useSyncExternalStore } from "react";
+import { useSyncExternalStore } from "react"
 
-const never = (): (() => void) => () => {};
+const never = (): (() => void) => () => {}
 
 /**
  * False on the server and during hydration, true from the first client
@@ -15,5 +15,5 @@ export function useHydrated(): boolean {
     never,
     () => true,
     () => false,
-  );
+  )
 }

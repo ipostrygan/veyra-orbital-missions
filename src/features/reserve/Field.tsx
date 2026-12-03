@@ -1,5 +1,5 @@
-import type { ComponentPropsWithoutRef, ReactNode } from "react";
-import { cn } from "@/lib/cn";
+import type { ComponentPropsWithoutRef, ReactNode } from "react"
+import { cn } from "@/lib/cn"
 
 /** The look of a form control: a single hairline that brightens on hover and focus, orange when invalid. */
 export const fieldControl = cn(
@@ -7,17 +7,17 @@ export const fieldControl = cn(
   "placeholder:text-fg-subtle transition-colors duration-500 ease-out-expo",
   "hover:border-fg-subtle focus:border-fg focus:outline-none focus-visible:outline-none",
   "aria-invalid:border-accent",
-);
+)
 
 type MessagesProps = {
-  readonly id: string;
-  readonly hint?: ReactNode;
-  readonly error?: string;
-};
+  readonly id: string
+  readonly hint?: ReactNode
+  readonly error?: string
+}
 
 /** Ids for a control's hint and error, joined for aria-describedby. */
 export const describedBy = (id: string, hint: unknown, error: unknown): string | undefined =>
-  [hint && !error ? `${id}-hint` : null, error ? `${id}-error` : null].filter(Boolean).join(" ") || undefined;
+  [hint && !error ? `${id}-hint` : null, error ? `${id}-error` : null].filter(Boolean).join(" ") || undefined
 
 /**
  * The hint, or the error in its place. The error sits in a polite live
@@ -41,16 +41,16 @@ export function FieldMessages({ id, hint, error }: MessagesProps) {
         ) : null}
       </div>
     </>
-  );
+  )
 }
 
 type FieldProps = ComponentPropsWithoutRef<"input"> & {
-  readonly id: string;
-  readonly label: string;
-  readonly hint?: ReactNode;
-  readonly error?: string;
-  readonly className?: string;
-};
+  readonly id: string
+  readonly label: string
+  readonly hint?: ReactNode
+  readonly error?: string
+  readonly className?: string
+}
 
 /** A labelled input on a single hairline. aria-invalid and aria-describedby tie the error to it. */
 export function Field({ id, label, hint, error, className, ...props }: FieldProps) {
@@ -68,16 +68,16 @@ export function Field({ id, label, hint, error, className, ...props }: FieldProp
       />
       <FieldMessages id={id} hint={hint} error={error} />
     </div>
-  );
+  )
 }
 
 type SelectFieldProps = ComponentPropsWithoutRef<"select"> & {
-  readonly id: string;
-  readonly label: string;
-  readonly hint?: ReactNode;
-  readonly error?: string;
-  readonly className?: string;
-};
+  readonly id: string
+  readonly label: string
+  readonly hint?: ReactNode
+  readonly error?: string
+  readonly className?: string
+}
 
 /** A native select with the same hairline and a mono chevron. Native, so it is right on every phone. */
 export function SelectField({ id, label, hint, error, className, children, ...props }: SelectFieldProps) {
@@ -91,14 +91,14 @@ export function SelectField({ id, label, hint, error, className, children, ...pr
       </Select>
       <FieldMessages id={id} hint={hint} error={error} />
     </div>
-  );
+  )
 }
 
 type SelectProps = Omit<ComponentPropsWithoutRef<"select">, "className"> & {
-  readonly invalid?: boolean;
-  readonly describedBy?: string;
-  readonly className?: string;
-};
+  readonly invalid?: boolean
+  readonly describedBy?: string
+  readonly className?: string
+}
 
 export function Select({ invalid, describedBy: described, className, children, ...props }: SelectProps) {
   return (
@@ -122,14 +122,14 @@ export function Select({ invalid, describedBy: described, className, children, .
         <path d="m4 6 4 4 4-4" />
       </svg>
     </span>
-  );
+  )
 }
 
 type CheckFieldProps = Omit<ComponentPropsWithoutRef<"input">, "type"> & {
-  readonly id: string;
-  readonly children: ReactNode;
-  readonly error?: string;
-};
+  readonly id: string
+  readonly children: ReactNode
+  readonly error?: string
+}
 
 /**
  * A declaration to tick: a square box that fills with orange, the
@@ -171,5 +171,5 @@ export function CheckField({ id, children, error, ...props }: CheckFieldProps) {
         <FieldMessages id={id} error={error} />
       </div>
     </div>
-  );
+  )
 }

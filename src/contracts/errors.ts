@@ -1,4 +1,4 @@
-import { z } from "zod";
+import { z } from "zod"
 
 /**
  * Every non-2xx API response has exactly this shape:
@@ -18,13 +18,13 @@ export const errorCodes = [
   "RATE_LIMITED",
   "INTERNAL",
   "UNAVAILABLE",
-] as const;
+] as const
 
-export const errorCodeSchema = z.enum(errorCodes);
-export type ErrorCode = z.infer<typeof errorCodeSchema>;
+export const errorCodeSchema = z.enum(errorCodes)
+export type ErrorCode = z.infer<typeof errorCodeSchema>
 
-export const fieldErrorsSchema = z.record(z.string(), z.string());
-export type FieldErrors = z.infer<typeof fieldErrorsSchema>;
+export const fieldErrorsSchema = z.record(z.string(), z.string())
+export type FieldErrors = z.infer<typeof fieldErrorsSchema>
 
 export const apiErrorBodySchema = z.object({
   error: z.object({
@@ -32,16 +32,16 @@ export const apiErrorBodySchema = z.object({
     message: z.string(),
     fields: fieldErrorsSchema.optional(),
   }),
-});
-export type ApiErrorBody = z.infer<typeof apiErrorBodySchema>;
-export type ApiErrorDetail = ApiErrorBody["error"];
+})
+export type ApiErrorBody = z.infer<typeof apiErrorBodySchema>
+export type ApiErrorDetail = ApiErrorBody["error"]
 
 /** Flattens Zod issues to one message per field, keeping the first issue for each path. */
 export function toFieldErrors(error: z.ZodError): FieldErrors {
-  const fields: FieldErrors = {};
+  const fields: FieldErrors = {}
   for (const issue of error.issues) {
-    const key = issue.path.map(String).join(".") || "_root";
-    fields[key] ??= issue.message;
+    const key = issue.path.map(String).join(".") || "_root"
+    fields[key] ??= issue.message
   }
-  return fields;
+  return fields
 }

@@ -1,17 +1,17 @@
-import type { TierId } from "./mission";
+import type { TierId } from "./mission"
 
 /**
  * The editorial half of a mission, keyed by the API's tier slug: the words
  * the tier cards and the /reserve cabin step both tell about each tier.
  */
 export type MissionStory = {
-  readonly id: TierId;
-  readonly name: string;
+  readonly id: TierId
+  readonly name: string
   /** One line under the name. */
-  readonly summary: string;
-  readonly features: readonly string[];
-  readonly mostRequested: boolean;
-};
+  readonly summary: string
+  readonly features: readonly string[]
+  readonly mostRequested: boolean
+}
 
 export const missionStories: readonly MissionStory[] = [
   {
@@ -50,4 +50,4 @@ export const missionStories: readonly MissionStory[] = [
     ],
     mostRequested: false,
   },
-];
+]

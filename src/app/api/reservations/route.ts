@@ -1,7 +1,7 @@
-import { IDEMPOTENCY_HEADER, idempotencyKeySchema, reservationInputSchema } from "@/contracts";
-import { ApiError, parseInput, readJson, route } from "@/server/http";
-import { enforceRateLimit, rateLimits } from "@/server/rate-limit";
-import { createReservation } from "@/server/reservations";
+import { IDEMPOTENCY_HEADER, idempotencyKeySchema, reservationInputSchema } from "@/contracts"
+import { ApiError, parseInput, readJson, route } from "@/server/http"
+import { enforceRateLimit, rateLimits } from "@/server/rate-limit"
+import { createReservation } from "@/server/reservations"
 
 /**
  * POST /api/reservations
@@ -13,21 +13,21 @@ import { createReservation } from "@/server/reservations";
  * 413 too large · 422 field errors or key reused · 429 rate limited
  */
 export const POST = route(async (request: Request) => {
-  const key = idempotencyKeySchema.safeParse(request.headers.get(IDEMPOTENCY_HEADER));
+  const key = idempotencyKeySchema.safeParse(request.headers.get(IDEMPOTENCY_HEADER))
   if (!key.success) {
     throw new ApiError(
       400,
       "IDEMPOTENCY_KEY_REQUIRED",
       `Send an ${IDEMPOTENCY_HEADER} header: a unique string of 16–128 characters, e.g. a UUID.`,
-    );
+    )
   }
 
-  const headers = await enforceRateLimit(request, rateLimits.createReservation);
-  const payload = parseInput(reservationInputSchema, await readJson(request));
-  const { reservation, replayed } = await createReservation(payload, key.data);
+  const headers = await enforceRateLimit(request, rateLimits.createReservation)
+  const payload = parseInput(reservationInputSchema, await readJson(request))
+  const { reservation, replayed } = await createReservation(payload, key.data)
 
-  headers.set("Location", `/api/reservations/${reservation.reference}`);
-  headers.set("Cache-Control", "no-store");
-  if (replayed) headers.set("Idempotent-Replayed", "true");
-  return Response.json({ data: reservation }, { status: 201, headers });
-});
+  headers.set("Location", `/api/reservations/${reservation.reference}`)
+  headers.set("Cache-Control", "no-store")
+  if (replayed) headers.set("Idempotent-Replayed", "true")
+  return Response.json({ data: reservation }, { status: 201, headers })
+})

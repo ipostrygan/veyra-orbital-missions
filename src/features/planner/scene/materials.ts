@@ -1,6 +1,6 @@
-import { AdditiveBlending, ShaderMaterial, Vector3 } from "three";
-import { ACCENT } from "@/components/three/earth/shaders";
-import { ARC_LIFT } from "../utils/orbit";
+import { AdditiveBlending, ShaderMaterial, Vector3 } from "three"
+import { ACCENT } from "@/components/three/earth/shaders"
+import { ARC_LIFT } from "../utils/orbit"
 
 /**
  * A dotted arc between two points, bent on the GPU: each dot carries only
@@ -67,5 +67,5 @@ export function createArcMaterial(shape: 0 | 1): ShaderMaterial {
     blending: AdditiveBlending,
     transparent: true,
     depthWrite: false,
-  });
+  })
 }

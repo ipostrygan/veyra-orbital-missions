@@ -5,13 +5,13 @@ import {
   ShaderMaterial,
   type Texture,
   Vector3,
-} from "three";
+} from "three"
 
 /** Atmosphere blue: only ever inside 3D glow. */
-export const ATMOSPHERE = new Color("#7FA8FF");
+export const ATMOSPHERE = new Color("#7FA8FF")
 /** Re-entry orange, for the station marker. */
-export const ACCENT = new Color("#FF5A1F");
-const STARLIGHT = new Color("#EDEDEA");
+export const ACCENT = new Color("#FF5A1F")
+const STARLIGHT = new Color("#EDEDEA")
 
 /** World-space normal and position, for lighting against a world-space sun. */
 const worldVertex = /* glsl */ `
@@ -25,13 +25,13 @@ const worldVertex = /* glsl */ `
     vPosition = world.xyz;
     gl_Position = projectionMatrix * viewMatrix * world;
   }
-`;
+`
 
 export type EarthTextures = {
-  readonly day: Texture;
-  readonly night: Texture;
-  readonly clouds: Texture;
-};
+  readonly day: Texture
+  readonly night: Texture
+  readonly clouds: Texture
+}
 
 /**
  * The planet's surface in one pass: day map lit by the sun, a soft
@@ -101,7 +101,7 @@ export function createEarthMaterial({ day, night, clouds }: EarthTextures): Shad
         #include <colorspace_fragment>
       }
     `,
-  });
+  })
 }
 
 /**
@@ -146,7 +146,7 @@ export function createAtmosphereMaterial(scale: number): ShaderMaterial {
     blending: AdditiveBlending,
     transparent: true,
     depthWrite: false,
-  });
+  })
 }
 
 /**
@@ -198,7 +198,7 @@ export function createPointsMaterial(color: Color = STARLIGHT): ShaderMaterial {
     blending: AdditiveBlending,
     transparent: true,
     depthWrite: false,
-  });
+  })
 }
 
 /** The station: a white-hot core in an orange halo. */
@@ -234,5 +234,5 @@ export function createStationMaterial(): ShaderMaterial {
     blending: AdditiveBlending,
     transparent: true,
     depthWrite: false,
-  });
+  })
 }

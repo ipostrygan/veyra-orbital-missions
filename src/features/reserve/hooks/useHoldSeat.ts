@@ -1,25 +1,25 @@
-"use client";
+"use client"
 
-import { useRef, useState } from "react";
-import type { Reservation } from "@/contracts";
-import type { Manifest } from "@/hooks/useManifest";
-import { createReservation, unavailable } from "@/lib/api";
-import { earliestStep, toReservationInput, validateStep } from "../utils/form";
-import { outcomeFor, type SoldOutNotice } from "../utils/holdOutcome";
-import type { ReservationForm } from "./useReservation";
+import { useRef, useState } from "react"
+import type { Reservation } from "@/contracts"
+import type { Manifest } from "@/hooks/useManifest"
+import { createReservation, unavailable } from "@/lib/api"
+import { earliestStep, toReservationInput, validateStep } from "../utils/form"
+import { outcomeFor, type SoldOutNotice } from "../utils/holdOutcome"
+import type { ReservationForm } from "./useReservation"
 
 export type HoldStatus =
   | { readonly kind: "idle" }
   | { readonly kind: "sending" }
   /** Nothing was lost: the draft and the idempotency key are kept, so a retry can't book twice. */
-  | { readonly kind: "failed"; readonly message: string }
-  | { readonly kind: "held"; readonly reservation: Reservation };
+  | { readonly kind: "failed", readonly message: string }
+  | { readonly kind: "held", readonly reservation: Reservation }
 
 /** What holding a seat reads from the form, and the commands it may give it. */
 export type HoldForm = Pick<
   ReservationForm,
   "draft" | "context" | "attempt" | "setAttempt" | "reveal" | "goTo" | "markUnavailable" | "finish"
->;
+>
 
 /**
  * Submits the reservation. One idempotency key per body: a retry of the
@@ -33,76 +33,76 @@ export function useHoldSeat(
   { draft, context, attempt, setAttempt, reveal, goTo, markUnavailable, finish }: HoldForm,
   { ids, reload }: Pick<Manifest, "ids" | "reload">,
 ) {
-  const [status, setStatus] = useState<HoldStatus>({ kind: "idle" });
-  const [notice, setNotice] = useState<SoldOutNotice | null>(null);
-  const sending = useRef(false);
+  const [status, setStatus] = useState<HoldStatus>({ kind: "idle" })
+  const [notice, setNotice] = useState<SoldOutNotice | null>(null)
+  const sending = useRef(false)
 
   const submit = async () => {
-    if (sending.current) return;
+    if (sending.current) return
 
-    const found = validateStep("confirm", draft, context);
-    const step = earliestStep(found);
+    const found = validateStep("confirm", draft, context)
+    const step = earliestStep(found)
     if (step) {
-      goTo(step);
-      reveal(found);
-      return;
+      goTo(step)
+      reveal(found)
+      return
     }
-    const input = toReservationInput(draft, ids);
+    const input = toReservationInput(draft, ids)
     if (!input) {
-      reload();
-      setStatus({ kind: "failed", message: unavailable.message });
-      return;
+      reload()
+      setStatus({ kind: "failed", message: unavailable.message })
+      return
     }
 
-    const fingerprint = JSON.stringify(input);
-    const current = attempt?.fingerprint === fingerprint ? attempt : { key: crypto.randomUUID(), fingerprint };
-    setAttempt(current);
-    setNotice(null);
-    setStatus({ kind: "sending" });
-    sending.current = true;
-    let result: Awaited<ReturnType<typeof createReservation>>;
+    const fingerprint = JSON.stringify(input)
+    const current = attempt?.fingerprint === fingerprint ? attempt : { key: crypto.randomUUID(), fingerprint }
+    setAttempt(current)
+    setNotice(null)
+    setStatus({ kind: "sending" })
+    sending.current = true
+    let result: Awaited<ReturnType<typeof createReservation>>
     try {
-      result = await createReservation(input, current.key);
+      result = await createReservation(input, current.key)
     } catch {
       // createReservation answers failures as values; this is only for a bug
       // that throws. The key is kept, so a retry can't book twice.
-      setStatus({ kind: "failed", message: unavailable.message });
-      return;
+      setStatus({ kind: "failed", message: unavailable.message })
+      return
     } finally {
       // Always released, or the button would stay locked until a reload.
-      sending.current = false;
+      sending.current = false
     }
 
     if (result.ok) {
-      finish();
-      setStatus({ kind: "held", reservation: result.data });
+      finish()
+      setStatus({ kind: "held", reservation: result.data })
       // A reload now shows the held seat (fetched by reference), not an empty form.
-      window.history.replaceState(null, "", `?held=${result.data.reference}`);
-      return;
+      window.history.replaceState(null, "", `?held=${result.data.reference}`)
+      return
     }
 
-    const { outcome, keepKey } = outcomeFor(result.error, input, context.departures);
-    if (!keepKey) setAttempt(null);
+    const { outcome, keepKey } = outcomeFor(result.error, input, context.departures)
+    if (!keepKey) setAttempt(null)
     switch (outcome.kind) {
       case "fix":
-        setStatus({ kind: "idle" });
-        goTo(outcome.step);
-        reveal(outcome.errors);
-        return;
+        setStatus({ kind: "idle" })
+        goTo(outcome.step)
+        reveal(outcome.errors)
+        return
       case "flightLost":
-        if (outcome.unavailable) markUnavailable(outcome.unavailable.id, outcome.unavailable.reason);
-        reveal(outcome.errors);
-        setNotice(outcome.notice);
-        setStatus({ kind: "idle" });
-        reload();
-        goTo("date");
-        return;
+        if (outcome.unavailable) markUnavailable(outcome.unavailable.id, outcome.unavailable.reason)
+        reveal(outcome.errors)
+        setNotice(outcome.notice)
+        setStatus({ kind: "idle" })
+        reload()
+        goTo("date")
+        return
       case "failed":
-        setStatus({ kind: "failed", message: outcome.message });
+        setStatus({ kind: "failed", message: outcome.message })
     }
-  };
+  }
 
-  const dismiss = () => setStatus({ kind: "idle" });
+  const dismiss = () => setStatus({ kind: "idle" })
 
-  return { status, notice, submit, dismiss } as const;
+  return { status, notice, submit, dismiss } as const
 }

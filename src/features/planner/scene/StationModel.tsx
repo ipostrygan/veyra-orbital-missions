@@ -1,24 +1,24 @@
-"use client";
+"use client"
 
-import { type RefObject, useEffect, useMemo, useRef } from "react";
-import { useFrame } from "@react-three/fiber";
-import { type BufferGeometry, type Group, Matrix4, type Mesh, MeshStandardMaterial } from "three";
-import { ACCENT } from "@/components/three/earth/shaders";
-import type { SuiteId } from "@/domain/mission";
-import { type SuiteModule, suiteModules } from "./station";
-import type { Track } from "./track";
+import { type RefObject, useEffect, useMemo, useRef } from "react"
+import { useFrame } from "@react-three/fiber"
+import { type BufferGeometry, type Group, Matrix4, type Mesh, MeshStandardMaterial } from "three"
+import { ACCENT } from "@/components/three/earth/shaders"
+import type { SuiteId } from "@/domain/mission"
+import { type SuiteModule, suiteModules } from "./station"
+import type { Track } from "./track"
 
 /** Seconds for a module's glow to settle on a new choice. */
-const GLOW_EASE = 0.35;
+const GLOW_EASE = 0.35
 
 type StationModelProps = {
-  readonly suite: SuiteId;
-  readonly track: RefObject<Track>;
-};
+  readonly suite: SuiteId
+  readonly track: RefObject<Track>
+}
 
-type ModuleMesh = Mesh<BufferGeometry, MeshStandardMaterial>;
+type ModuleMesh = Mesh<BufferGeometry, MeshStandardMaterial>
 
-const hull = () => new MeshStandardMaterial({ color: "#b4b4ba", metalness: 0.55, roughness: 0.42 });
+const hull = () => new MeshStandardMaterial({ color: "#b4b4ba", metalness: 0.55, roughness: 0.42 })
 
 /**
  * The station, drawn far larger than life so it reads at globe scale: a
@@ -29,9 +29,9 @@ const hull = () => new MeshStandardMaterial({ color: "#b4b4ba", metalness: 0.55,
  * from Earth.
  */
 export function StationModel({ suite, track }: StationModelProps) {
-  const frame = useRef<Group>(null);
-  const modules = useRef<Partial<Record<SuiteId, ModuleMesh | null>>>({});
-  const basis = useMemo(() => new Matrix4(), []);
+  const frame = useRef<Group>(null)
+  const modules = useRef<Partial<Record<SuiteId, ModuleMesh | null>>>({})
+  const basis = useMemo(() => new Matrix4(), [])
 
   const materials = useMemo(
     () => ({
@@ -44,37 +44,37 @@ export function StationModel({ suite, track }: StationModelProps) {
       } satisfies Record<SuiteId, MeshStandardMaterial>,
     }),
     [],
-  );
+  )
 
   useEffect(
     () => () => {
-      materials.core.dispose();
-      materials.wing.dispose();
-      Object.values(materials.suites).forEach((material) => material.dispose());
+      materials.core.dispose()
+      materials.wing.dispose()
+      Object.values(materials.suites).forEach((material) => material.dispose())
     },
     [materials],
-  );
+  )
 
   useFrame((state, delta) => {
-    const { position, forward, up, side } = track.current;
+    const { position, forward, up, side } = track.current
     if (frame.current) {
-      frame.current.position.copy(position);
-      frame.current.quaternion.setFromRotationMatrix(basis.makeBasis(forward, up, side));
+      frame.current.position.copy(position)
+      frame.current.quaternion.setFromRotationMatrix(basis.makeBasis(forward, up, side))
     }
-    const breathe = 0.85 + 0.15 * Math.sin(state.clock.elapsedTime * 1.6);
-    const blend = 1 - Math.exp(-Math.min(delta, 0.1) / GLOW_EASE);
+    const breathe = 0.85 + 0.15 * Math.sin(state.clock.elapsedTime * 1.6)
+    const blend = 1 - Math.exp(-Math.min(delta, 0.1) / GLOW_EASE)
     for (const id of Object.keys(suiteModules) as SuiteId[]) {
-      const material = modules.current[id]?.material;
-      if (!material) continue;
-      material.emissive.copy(ACCENT);
-      const target = id === suite ? 1.6 * breathe : 0;
-      material.emissiveIntensity += (target - material.emissiveIntensity) * blend;
+      const material = modules.current[id]?.material
+      if (!material) continue
+      material.emissive.copy(ACCENT)
+      const target = id === suite ? 1.6 * breathe : 0
+      material.emissiveIntensity += (target - material.emissiveIntensity) * blend
     }
-  });
+  })
 
   const setModule = (id: SuiteId) => (mesh: ModuleMesh | null) => {
-    modules.current[id] = mesh;
-  };
+    modules.current[id] = mesh
+  }
 
   return (
     <group ref={frame}>
@@ -105,17 +105,17 @@ export function StationModel({ suite, track }: StationModelProps) {
         </mesh>
       ))}
     </group>
-  );
+  )
 }
 
 function ModuleGeometry({ shape }: { readonly shape: SuiteModule["shape"] }) {
   switch (shape) {
     case "dome":
       // The lower half of a sphere.
-      return <sphereGeometry args={[0.0046, 28, 14, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2]} />;
+      return <sphereGeometry args={[0.0046, 28, 14, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2]} />
     case "ring":
-      return <torusGeometry args={[0.0064, 0.0017, 14, 48]} />;
+      return <torusGeometry args={[0.0064, 0.0017, 14, 48]} />
     case "deck":
-      return <cylinderGeometry args={[0.0058, 0.0058, 0.0016, 32]} />;
+      return <cylinderGeometry args={[0.0058, 0.0058, 0.0016, 32]} />
   }
 }

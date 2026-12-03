@@ -1,28 +1,28 @@
-"use client";
+"use client"
 
-import { useState } from "react";
-import { MIN_GUEST_AGE } from "@/contracts";
-import { Label } from "@/components/ui/Label";
-import { cn } from "@/lib/cn";
-import { type PartyId, parties } from "@/domain/mission";
-import { findCountry, listCountries } from "../utils/countries";
-import { CheckField, describedBy, Field, FieldMessages, fieldControl, Select, SelectField } from "../Field";
-import { type FieldName, type FormErrors, fieldId, type GuestDetails, type GuestField } from "../utils/form";
+import { useState } from "react"
+import { MIN_GUEST_AGE } from "@/contracts"
+import { Label } from "@/components/ui/Label"
+import { cn } from "@/lib/cn"
+import { type PartyId, parties } from "@/domain/mission"
+import { findCountry, listCountries } from "../utils/countries"
+import { CheckField, describedBy, Field, FieldMessages, fieldControl, Select, SelectField } from "../Field"
+import { type FieldName, type FormErrors, fieldId, type GuestDetails, type GuestField } from "../utils/form"
 
 type GuestsStepProps = {
-  readonly guest: GuestDetails;
-  readonly party: PartyId;
-  readonly errors: FormErrors;
-  readonly onGuest: <K extends GuestField>(field: K, value: GuestDetails[K]) => void;
-  readonly onParty: (party: PartyId) => void;
-  readonly onBlur: (field: FieldName) => void;
-};
+  readonly guest: GuestDetails
+  readonly party: PartyId
+  readonly errors: FormErrors
+  readonly onGuest: <K extends GuestField>(field: K, value: GuestDetails[K]) => void
+  readonly onParty: (party: PartyId) => void
+  readonly onBlur: (field: FieldName) => void
+}
 
 /** The latest birthday that is old enough today, for the date input's `max`. */
 function latestBirthday(): string {
-  const today = new Date();
-  today.setUTCFullYear(today.getUTCFullYear() - MIN_GUEST_AGE);
-  return today.toISOString().slice(0, 10);
+  const today = new Date()
+  today.setUTCFullYear(today.getUTCFullYear() - MIN_GUEST_AGE)
+  return today.toISOString().slice(0, 10)
 }
 
 /**
@@ -31,9 +31,9 @@ function latestBirthday(): string {
  * rules are the API's own (`reservationFields`).
  */
 export function GuestsStep({ guest, party, errors, onGuest, onParty, onBlur }: GuestsStepProps) {
-  const countries = listCountries();
-  const [maxBirthday] = useState(latestBirthday);
-  const dial = findCountry(guest.phoneCountry);
+  const countries = listCountries()
+  const [maxBirthday] = useState(latestBirthday)
+  const dial = findCountry(guest.phoneCountry)
   /** The wiring every text control shares: value, change, blur. */
   const control = (field: Exclude<GuestField, "medicalDeclaration" | "acceptTerms">) => ({
     id: fieldId(field),
@@ -41,11 +41,11 @@ export function GuestsStep({ guest, party, errors, onGuest, onParty, onBlur }: G
     value: guest[field],
     onChange: (event: { currentTarget: { value: string } }) => onGuest(field, event.currentTarget.value),
     onBlur: () => onBlur(field),
-  });
+  })
   const text = (field: Exclude<GuestField, "medicalDeclaration" | "acceptTerms">) => ({
     ...control(field),
     error: errors[field],
-  });
+  })
 
   return (
     <div className="flex flex-col gap-14">
@@ -242,5 +242,5 @@ export function GuestsStep({ guest, party, errors, onGuest, onParty, onBlur }: G
         <FieldMessages id={fieldId("requests")} hint={`${guest.requests.length} / 900`} error={errors.requests} />
       </div>
     </div>
-  );
+  )
 }

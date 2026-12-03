@@ -1,27 +1,27 @@
-"use client";
+"use client"
 
-import { useSearchParams } from "next/navigation";
-import type { ReactNode, SubmitEvent } from "react";
-import { CtaButton } from "@/components/ui/CtaLink";
-import { Label } from "@/components/ui/Label";
-import { cn } from "@/lib/cn";
-import { findDeparture, type PartyId, partyOf, quoteMission, seasonOf } from "@/domain/mission";
-import { useManifest } from "@/hooks/useManifest";
-import { useHydrated } from "@/hooks/useHydrated";
-import { ReserveSkeleton } from "./ReserveSkeleton";
-import { StepRail } from "./StepRail";
-import { CabinStep } from "./steps/CabinStep";
-import { ConfirmStep } from "./steps/ConfirmStep";
-import { DateStep } from "./steps/DateStep";
-import { GuestsStep } from "./steps/GuestsStep";
-import { StepLink } from "./StepLink";
-import { formatStepIndex, type StepId, stepAt, stepIndex, steps } from "./utils/steps";
-import { HeldReservation } from "./success/HeldReservation";
-import { Success } from "./success/Success";
-import { MobileSummary, SummaryCard } from "./Summary";
-import { useHoldSeat } from "./hooks/useHoldSeat";
-import { useReservation } from "./hooks/useReservation";
-import { useStepEnter } from "./hooks/useStepEnter";
+import { useSearchParams } from "next/navigation"
+import type { ReactNode, SubmitEvent } from "react"
+import { CtaButton } from "@/components/ui/CtaLink"
+import { Label } from "@/components/ui/Label"
+import { cn } from "@/lib/cn"
+import { findDeparture, type PartyId, partyOf, quoteMission, seasonOf } from "@/domain/mission"
+import { useManifest } from "@/hooks/useManifest"
+import { useHydrated } from "@/hooks/useHydrated"
+import { ReserveSkeleton } from "./ReserveSkeleton"
+import { StepRail } from "./StepRail"
+import { CabinStep } from "./steps/CabinStep"
+import { ConfirmStep } from "./steps/ConfirmStep"
+import { DateStep } from "./steps/DateStep"
+import { GuestsStep } from "./steps/GuestsStep"
+import { StepLink } from "./StepLink"
+import { formatStepIndex, type StepId, stepAt, stepIndex, steps } from "./utils/steps"
+import { HeldReservation } from "./success/HeldReservation"
+import { Success } from "./success/Success"
+import { MobileSummary, SummaryCard } from "./Summary"
+import { useHoldSeat } from "./hooks/useHoldSeat"
+import { useReservation } from "./hooks/useReservation"
+import { useStepEnter } from "./hooks/useStepEnter"
 
 /**
  * The draft lives in sessionStorage, which the server can't see, and with
@@ -30,7 +30,7 @@ import { useStepEnter } from "./hooks/useStepEnter";
  * and the flow mounts, reading storage, on the render after.
  */
 export function ReserveFlow() {
-  return useHydrated() ? <Flow /> : <ReserveSkeleton />;
+  return useHydrated() ? <Flow /> : <ReserveSkeleton />
 }
 
 /**
@@ -40,29 +40,29 @@ export function ReserveFlow() {
  * and the mission; sessionStorage holds the rest.
  */
 function Flow() {
-  const params = useSearchParams();
-  const manifest = useManifest(true);
-  const form = useReservation(manifest);
-  const hold = useHoldSeat(form, manifest);
-  const panel = useStepEnter<HTMLFormElement>(form.step);
+  const params = useSearchParams()
+  const manifest = useManifest(true)
+  const form = useReservation(manifest)
+  const hold = useHoldSeat(form, manifest)
+  const panel = useStepEnter<HTMLFormElement>(form.step)
 
-  if (hold.status.kind === "held") return <Success reservation={hold.status.reservation} />;
-  const held = params.get("held");
-  if (held) return <HeldReservation reference={held} />;
+  if (hold.status.kind === "held") return <Success reservation={hold.status.reservation} />
+  const held = params.get("held")
+  if (held) return <HeldReservation reference={held} />
 
-  const { draft, errors, step } = form;
-  const current = steps[stepIndex(step)] ?? steps[0];
-  const following = stepAt(stepIndex(step) + 1);
-  const quote = quoteMission(draft.mission, manifest.rates);
-  const departure = findDeparture(manifest.departures, draft.departureId) ?? null;
-  const departuresLoading = manifest.departures === null && manifest.status !== "failed";
+  const { draft, errors, step } = form
+  const current = steps[stepIndex(step)] ?? steps[0]
+  const following = stepAt(stepIndex(step) + 1)
+  const quote = quoteMission(draft.mission, manifest.rates)
+  const departure = findDeparture(manifest.departures, draft.departureId) ?? null
+  const departuresLoading = manifest.departures === null && manifest.status !== "failed"
 
   const submit = (event: SubmitEvent<HTMLFormElement>) => {
-    event.preventDefault();
+    event.preventDefault()
     // Enter in a field moves on a step; only the last step holds the seat.
-    if (step === "confirm") hold.submit();
-    else form.next();
-  };
+    if (step === "confirm") hold.submit()
+    else form.next()
+  }
 
   // Each step's panel; only the current one is rendered.
   const stepPanels: Readonly<Record<StepId, ReactNode>> = {
@@ -109,13 +109,13 @@ function Flow() {
         status={hold.status}
         onEdit={form.goTo}
         onRetry={() => {
-          hold.submit();
+          hold.submit()
         }}
       />
     ),
-  };
+  }
 
-  const summary = { mission: draft.mission, departure, departuresLoading, quote, live: manifest.live } as const;
+  const summary = { mission: draft.mission, departure, departuresLoading, quote, live: manifest.live } as const
 
   return (
     <>
@@ -184,5 +184,5 @@ function Flow() {
       </div>
       <MobileSummary {...summary} />
     </>
-  );
+  )
 }

@@ -1,13 +1,13 @@
-"use client";
+"use client"
 
-import { useEffect, useState } from "react";
-import { CtaButton } from "@/components/ui/CtaLink";
-import { Label } from "@/components/ui/Label";
-import { useIntroPhase } from "@/hooks/useIntroPhase";
-import { setConsent, useConsent } from "./hooks/useConsent";
+import { useEffect, useState } from "react"
+import { CtaButton } from "@/components/ui/CtaLink"
+import { Label } from "@/components/ui/Label"
+import { useIntroPhase } from "@/hooks/useIntroPhase"
+import { setConsent, useConsent } from "./hooks/useConsent"
 
 /** Long enough after the hand-off that the hero lands first. */
-const DELAY_MS = 2400;
+const DELAY_MS = 2400
 
 /**
  * A small card, bottom left, until the visitor answers. Not modal: it never
@@ -15,17 +15,17 @@ const DELAY_MS = 2400;
  * reduced motion gets it in place at once.
  */
 export function ConsentBanner() {
-  const consent = useConsent();
-  const phase = useIntroPhase();
-  const [due, setDue] = useState(false);
+  const consent = useConsent()
+  const phase = useIntroPhase()
+  const [due, setDue] = useState(false)
 
   useEffect(() => {
-    if (phase !== "done" || due) return;
-    const timer = setTimeout(() => setDue(true), DELAY_MS);
-    return () => clearTimeout(timer);
-  }, [phase, due]);
+    if (phase !== "done" || due) return
+    const timer = setTimeout(() => setDue(true), DELAY_MS)
+    return () => clearTimeout(timer)
+  }, [phase, due])
 
-  if (consent !== null || !due) return null;
+  if (consent !== null || !due) return null
 
   return (
     <section
@@ -45,5 +45,5 @@ export function ConsentBanner() {
         </CtaButton>
       </div>
     </section>
-  );
+  )
 }

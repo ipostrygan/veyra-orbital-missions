@@ -1,19 +1,19 @@
-"use client";
+"use client"
 
-import { Label, LiveDot } from "@/components/ui/Label";
-import { useNow } from "@/hooks/useNow";
-import { cn } from "@/lib/cn";
-import { formatFixed } from "@/lib/format";
-import { formatCountdown, formatLatLon, nextSunrise, stationState } from "./utils/orbit";
-import type { View } from "./scene/views";
+import { Label, LiveDot } from "@/components/ui/Label"
+import { useNow } from "@/hooks/useNow"
+import { cn } from "@/lib/cn"
+import { formatFixed } from "@/lib/format"
+import { formatCountdown, formatLatLon, nextSunrise, stationState } from "./utils/orbit"
+import type { View } from "./scene/views"
 
 
 type PlannerHudProps = {
   /** The 3D scene is running: show the camera switch. Otherwise the static chart's caption. */
-  readonly live: boolean;
-  readonly view: View;
-  readonly onViewChange: (view: View) => void;
-};
+  readonly live: boolean
+  readonly view: View
+  readonly onViewChange: (view: View) => void
+}
 
 /**
  * Instruments over the globe, live from the orbit model once a second:
@@ -22,12 +22,12 @@ type PlannerHudProps = {
  * placeholder of the same width.
  */
 export function PlannerHud({ live, view, onViewChange }: PlannerHudProps) {
-  const now = useNow()?.getTime() ?? null;
-  const station = now === null ? null : stationState(now);
-  const sunrise = now === null ? undefined : nextSunrise(now);
+  const now = useNow()?.getTime() ?? null
+  const station = now === null ? null : stationState(now)
+  const sunrise = now === null ? undefined : nextSunrise(now)
 
   const countdown =
-    sunrise === undefined ? "--:--" : sunrise === null ? "Daylight" : formatCountdown(sunrise - (now ?? 0));
+    sunrise === undefined ? "--:--" : sunrise === null ? "Daylight" : formatCountdown(sunrise - (now ?? 0))
 
   return (
     <div className="pointer-events-none absolute inset-0 flex flex-col justify-between p-4 sm:p-5">
@@ -83,7 +83,7 @@ export function PlannerHud({ live, view, onViewChange }: PlannerHudProps) {
         )}
       </div>
     </div>
-  );
+  )
 }
 
 function Readout({
@@ -92,10 +92,10 @@ function Readout({
   detail,
   align = "start",
 }: {
-  readonly label: string;
-  readonly value: string;
-  readonly detail?: string;
-  readonly align?: "start" | "end";
+  readonly label: string
+  readonly value: string
+  readonly detail?: string
+  readonly align?: "start" | "end"
 }) {
   return (
     <dl className={cn("flex flex-col gap-1", align === "end" && "items-end text-right")}>
@@ -105,12 +105,12 @@ function Readout({
       <dd className="label-mono text-fg tabular-nums">{value}</dd>
       {detail ? <dd className="label-mono hidden text-fg-subtle tabular-nums sm:block">{detail}</dd> : null}
     </dl>
-  );
+  )
 }
 
 /** Hairline brackets in the four corners: the frame of an instrument, not a box. */
 function Corners() {
-  const corner = "absolute size-3 border-hairline-strong";
+  const corner = "absolute size-3 border-hairline-strong"
   return (
     <div aria-hidden className="absolute inset-0">
       <span className={cn(corner, "top-0 left-0 border-t border-l")} />
@@ -118,5 +118,5 @@ function Corners() {
       <span className={cn(corner, "bottom-0 left-0 border-b border-l")} />
       <span className={cn(corner, "right-0 bottom-0 border-r border-b")} />
     </div>
-  );
+  )
 }

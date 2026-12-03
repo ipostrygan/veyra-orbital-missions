@@ -1,7 +1,7 @@
-import { MathUtils, type Vector3 } from "three";
-import { LIMB_TOP } from "./config";
+import { MathUtils, type Vector3 } from "three"
+import { LIMB_TOP } from "./config"
 
-const deg = MathUtils.degToRad;
+const deg = MathUtils.degToRad
 
 /** Limb height in normalised device coordinates (-1 bottom, 1 top). */
 const LIMB = {
@@ -11,21 +11,21 @@ const LIMB = {
   rest: 1 - 2 * LIMB_TOP,
   /** Earth fills the screen; a sliver of sky and atmosphere stays on top. */
   filled: 0.66,
-} as const;
+} as const
 
 /** Vertical field of view in degrees: wider on portrait so the planet still reads as a sphere. */
 export function fieldOfView(aspect: number): number {
-  return aspect < 1 ? 46 : 34;
+  return aspect < 1 ? 46 : 34
 }
 
 export type Framing = {
   /** Camera distance from the planet's centre, in planet radii. */
-  readonly distance: number;
+  readonly distance: number
   /** Camera pitch above the line to the planet's centre, in radians. */
-  readonly pitch: number;
+  readonly pitch: number
   /** The planet's angular radius in the first frame, in radians. */
-  readonly restAngularRadius: number;
-};
+  readonly restAngularRadius: number
+}
 
 /**
  * Frames the planet (unit sphere at the origin, camera on +z) so its limb
@@ -39,20 +39,20 @@ export type Framing = {
  * size follows the viewport's width so the arc spans edge to edge.
  */
 export function frameHero(aspect: number, fovDegrees: number, rise: number, progress: number): Framing {
-  const halfV = deg(fovDegrees) / 2;
-  const halfH = Math.atan(Math.tan(halfV) * aspect);
+  const halfV = deg(fovDegrees) / 2
+  const halfH = Math.atan(Math.tan(halfV) * aspect)
   // Portrait screens are narrow: a relatively larger planet keeps the arc grand.
-  const restAngularRadius = MathUtils.clamp(halfH * (aspect < 1 ? 2.1 : 1.5), deg(16), deg(44));
-  const filledAngularRadius = Math.min(restAngularRadius * 1.4, deg(64));
+  const restAngularRadius = MathUtils.clamp(halfH * (aspect < 1 ? 2.1 : 1.5), deg(16), deg(44))
+  const filledAngularRadius = Math.min(restAngularRadius * 1.4, deg(64))
 
-  const angularRadius = MathUtils.lerp(restAngularRadius, filledAngularRadius, progress);
-  const limb = MathUtils.lerp(MathUtils.lerp(LIMB.hidden, LIMB.rest, rise), LIMB.filled, progress);
+  const angularRadius = MathUtils.lerp(restAngularRadius, filledAngularRadius, progress)
+  const limb = MathUtils.lerp(MathUtils.lerp(LIMB.hidden, LIMB.rest, rise), LIMB.filled, progress)
 
   return {
     distance: 1 / Math.sin(angularRadius),
     pitch: angularRadius - Math.atan(limb * Math.tan(halfV)),
     restAngularRadius,
-  };
+  }
 }
 
 /**
@@ -62,13 +62,13 @@ export function frameHero(aspect: number, fovDegrees: number, rise: number, prog
  * middle of the screen: day on the right, city lights on the left.
  */
 export function sunDirection(target: Vector3, restAngularRadius: number, progress: number): Vector3 {
-  const elevation = restAngularRadius - deg(4);
-  const swing = MathUtils.smootherstep(progress, 0, 1);
+  const elevation = restAngularRadius - deg(4)
+  const swing = MathUtils.smootherstep(progress, 0, 1)
   return target
     .set(
       MathUtils.lerp(0, 1, swing),
       MathUtils.lerp(Math.sin(elevation), 0.3, swing),
       MathUtils.lerp(-Math.cos(elevation), -0.05, swing),
     )
-    .normalize();
+    .normalize()
 }

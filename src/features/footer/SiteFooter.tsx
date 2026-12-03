@@ -1,17 +1,17 @@
-import type { ReactNode } from "react";
-import { CtaLink } from "@/components/ui/CtaLink";
-import { IndexLabel, Label, LiveDot } from "@/components/ui/Label";
-import { MaskText } from "@/components/ui/MaskText";
-import { tiers } from "@/domain/mission";
-import { cn } from "@/lib/cn";
-import { site } from "@/lib/site";
-import { ConsentBanner } from "./ConsentBanner";
-import { ConsentLink } from "./ConsentLink";
-import { FooterClock } from "./FooterClock";
-import { Wordmark } from "./Wordmark";
+import type { ReactNode } from "react"
+import { CtaLink } from "@/components/ui/CtaLink"
+import { IndexLabel, Label, LiveDot } from "@/components/ui/Label"
+import { MaskText } from "@/components/ui/MaskText"
+import { tiers } from "@/domain/mission"
+import { cn } from "@/lib/cn"
+import { site } from "@/lib/site"
+import { ConsentBanner } from "./ConsentBanner"
+import { ConsentLink } from "./ConsentLink"
+import { FooterClock } from "./FooterClock"
+import { Wordmark } from "./Wordmark"
 
 const link =
-  "label-mono text-fg-muted transition-colors duration-300 hover:text-fg active:text-fg/70 cursor-pointer text-left";
+  "label-mono text-fg-muted transition-colors duration-300 hover:text-fg active:text-fg/70 cursor-pointer text-left"
 
 const explore = [
   { href: "#journey", label: "Journey" },
@@ -19,7 +19,7 @@ const explore = [
   { href: "#missions", label: "Missions" },
   { href: "#plan", label: "Plan your orbit" },
   { href: "#faq", label: "Questions" },
-] as const;
+] as const
 
 /**
  * The close: one last invitation to book, the site in mono columns (with a
@@ -95,7 +95,7 @@ export function SiteFooter() {
       <Wordmark />
       <ConsentBanner />
     </footer>
-  );
+  )
 }
 
 function Column({
@@ -103,14 +103,14 @@ function Column({
   className,
   children,
 }: {
-  readonly title: string;
-  readonly className?: string;
-  readonly children: ReactNode;
+  readonly title: string
+  readonly className?: string
+  readonly children: ReactNode
 }) {
   return (
     <div className={cn("flex flex-col gap-3", className)}>
       <Label className="mb-2">{title}</Label>
       {children}
     </div>
-  );
+  )
 }

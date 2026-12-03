@@ -1,22 +1,22 @@
-"use client";
+"use client"
 
-import { type MouseEvent, type ReactNode, useEffect, useRef } from "react";
-import { cn } from "@/lib/cn";
+import { type MouseEvent, type ReactNode, useEffect, useRef } from "react"
+import { cn } from "@/lib/cn"
 
 type SheetProps = {
-  readonly open: boolean;
+  readonly open: boolean
   /** Called however the sheet closes: Escape, the close button, the backdrop or an in-page link. */
-  readonly onClose: () => void;
+  readonly onClose: () => void
   /** Id of the sheet's heading. */
-  readonly labelledBy: string;
-  readonly children: ReactNode;
+  readonly labelledBy: string
+  readonly children: ReactNode
   /**
    * A lighter backdrop on wide screens, for when the thing the sheet
    * describes stays on show beside it.
    */
-  readonly seeThrough?: boolean;
-  readonly className?: string;
-};
+  readonly seeThrough?: boolean
+  readonly className?: string
+}
 
 /**
  * A detail panel on a native modal <dialog>: the browser traps focus,
@@ -26,26 +26,26 @@ type SheetProps = {
  * an instant swap.
  */
 export function Sheet({ open, onClose, labelledBy, children, seeThrough = false, className }: SheetProps) {
-  const ref = useRef<HTMLDialogElement>(null);
+  const ref = useRef<HTMLDialogElement>(null)
 
   useEffect(() => {
-    const dialog = ref.current;
-    if (!dialog) return;
-    if (open && !dialog.open) dialog.showModal();
-    if (!open && dialog.open) dialog.close();
-  }, [open]);
+    const dialog = ref.current
+    if (!dialog) return
+    if (open && !dialog.open) dialog.showModal()
+    if (!open && dialog.open) dialog.close()
+  }, [open])
 
   const handleClick = (event: MouseEvent<HTMLDialogElement>) => {
-    const dialog = event.currentTarget;
+    const dialog = event.currentTarget
     // The panel fills the dialog box, so a click on the dialog itself
     // landed on its backdrop.
     if (event.target === dialog) {
-      dialog.close();
-      return;
+      dialog.close()
+      return
     }
     // An in-page link (e.g. "Reserve") closes first, so the page under it can scroll.
-    if (event.target instanceof Element && event.target.closest('a[href^="#"]')) dialog.close();
-  };
+    if (event.target instanceof Element && event.target.closest('a[href^="#"]')) dialog.close()
+  }
 
   return (
     <dialog
@@ -76,5 +76,5 @@ export function Sheet({ open, onClose, labelledBy, children, seeThrough = false,
         {children}
       </div>
     </dialog>
-  );
+  )
 }
