@@ -1,7 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { type RefObject, Suspense, useCallback, useRef, useState } from "react";
+import { type RefObject, Suspense, useRef, useState } from "react";
 import { ErrorBoundary } from "@/components/ErrorBoundary";
 import { useInView } from "@/hooks/useInView";
 import { useNearView } from "@/hooks/useNearView";
@@ -25,7 +25,7 @@ export function JourneyVisual({ progress }: { readonly progress: RefObject<Journ
   const near = useNearView(frame, "150% 0px");
   const inView = useInView(frame);
   const [ready, setReady] = useState(false);
-  const handleReady = useCallback(() => setReady(true), []);
+  const handleReady = () => setReady(true);
 
   return (
     <div

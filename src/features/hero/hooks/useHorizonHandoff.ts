@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useRef } from "react";
+import { useRef } from "react";
 import { registerIntroAsset, settleIntroAsset, trackIntroAsset } from "@/lib/intro/assets";
 import { introPlayed, onIntroLaunch } from "@/lib/intro/store";
 import { deferInContext, gsap, MOTION_OK, useGSAP } from "@/lib/gsap";
@@ -29,11 +29,11 @@ export function useHorizonHandoff<T extends HTMLElement>(loadScene: () => Promis
   const sceneReady = useRef(false);
   const startRise = useRef<(() => void) | null>(null);
 
-  const onSceneReady = useCallback(() => {
+  const onSceneReady = () => {
     settleIntroAsset(SCENE_FRAME);
     sceneReady.current = true;
     startRise.current?.();
-  }, []);
+  };
 
   useGSAP(
     () => {

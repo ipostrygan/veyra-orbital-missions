@@ -1,7 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { Suspense, useCallback, useEffect, useRef, useState } from "react";
+import { Suspense, useEffect, useRef, useState } from "react";
 import { ErrorBoundary } from "@/components/ErrorBoundary";
 import { useInView } from "@/hooks/useInView";
 import { useLowEndDevice } from "@/hooks/useLowEndDevice";
@@ -37,7 +37,7 @@ export function SuccessPlanet() {
   const progress = useRef(0);
   const [ready, setReady] = useState(false);
 
-  const handleReady = useCallback(() => setReady(true), []);
+  const handleReady = () => setReady(true);
 
   useEffect(() => {
     const target = horizon.current;

@@ -1,7 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { Suspense, useCallback, useRef, useState } from "react";
+import { Suspense, useRef, useState } from "react";
 import { ErrorBoundary } from "@/components/ErrorBoundary";
 import { useInView } from "@/hooks/useInView";
 import { useLowEndDevice } from "@/hooks/useLowEndDevice";
@@ -36,7 +36,7 @@ export function PlannerVisual({ mission, view, onViewChange, className }: Planne
   const near = useNearView(frame);
   const inView = useInView(frame);
   const [ready, setReady] = useState(false);
-  const handleReady = useCallback(() => setReady(true), []);
+  const handleReady = () => setReady(true);
   const animated = near && !reducedMotion && !lowEnd;
   const live = animated && ready;
   const suite = suiteOf(mission);

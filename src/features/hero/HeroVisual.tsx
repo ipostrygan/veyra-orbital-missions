@@ -1,7 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { type RefObject, Suspense, useCallback, useEffect, useRef, useState } from "react";
+import { type RefObject, Suspense, useEffect, useRef, useState } from "react";
 import { ErrorBoundary } from "@/components/ErrorBoundary";
 import { useInView } from "@/hooks/useInView";
 import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
@@ -48,10 +48,10 @@ export function HeroVisual({ progress }: { readonly progress: RefObject<number> 
   const [ready, setReady] = useState(false);
   const { ref, rise, onSceneReady } = useHorizonHandoff<HTMLDivElement>(loadPlanetScene);
 
-  const handleReady = useCallback(() => {
+  const handleReady = () => {
     setReady(true);
     onSceneReady();
-  }, [onSceneReady]);
+  };
 
   return (
     <div ref={frame} aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-svh">
