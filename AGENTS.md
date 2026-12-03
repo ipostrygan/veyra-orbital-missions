@@ -33,3 +33,4 @@ Quality bar: arianatmar.com, linear.app, stripe.com. Take inspiration, never cop
 
 ## Code standards
 Strict TS, no any. Feature folders (features/hero, features/journey, …). Animations in hooks (useScrollChapter, useMaskReveal). 3D lazy-loaded with Suspense. Semantic HTML, visible focus, WCAG AA. Lighthouse 90+ on mobile.
+Async code uses async/await, never promise chains (.then/.catch/.finally): failures go through try/catch, and an effect declares an async function and calls it with `void`, checking a `cancelled` flag after each await. ESLint rejects .then and .finally; .catch stays allowed only for Zod schemas.
