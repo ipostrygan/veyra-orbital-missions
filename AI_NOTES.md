@@ -174,5 +174,7 @@ How AI (Claude Code) was used to build the VEYRA ORBITAL launch website. Updated
 - **async/await, no promise chains.** Asked for as a standing rule: the data hooks, the held-seat lookup, `ReadySignal`, the intro asset tracker and the API client's body read were rewritten, the rule went into AGENTS.md, and ESLint (`no-restricted-syntax`) rejects `.then` and `.finally`. `.catch` can't be banned the same way because Zod schemas use it, so the guideline covers that one. A follow-up dropped the `void load()` markers as well (also a rule now, enforced by `no-void`): async functions are called plainly and catch their own failures.
 - **The .ics is built in the browser** from what the API returned (RFC 5545: CRLF, escaped text, lines folded at 75 octets, an alarm a week before launch). Nothing private goes into it.
 
+- **No semicolons.** Asked for as a codebase-wide style. Prettier isn't in the project and would have reformatted far more than semicolons, so ESLint Stylistic (`semi: never`, `member-delimiter-style`) did it with `eslint --fix`: 177 files, semicolons only. GLSL in shader strings and CSS keep theirs. The one place ASI needed a leading `;` (a cast in `JourneyScene`'s `FitCamera`) was rewritten through a local variable.
+
 ## Written by hand
 - The project brief, art direction and code standards in AGENTS.md.
