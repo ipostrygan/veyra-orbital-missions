@@ -14,7 +14,7 @@ import {
   suiteOf,
   tierOf,
 } from "@/domain/mission";
-import { formatDay, formatPrice, formatSupplement, formatUsd } from "@/lib/format";
+import { formatDay, formatGuests, formatPrice, formatSupplement, formatUsd } from "@/lib/format";
 
 type SummaryProps = {
   readonly mission: Mission;
@@ -50,7 +50,7 @@ export function SummaryCard({ mission, departure, departuresLoading, quote, live
       <div className="flex flex-col gap-1">
         <p className="font-serif text-quote italic">{tier.name}</p>
         <p className="label-mono text-fg-subtle">
-          {tier.nights} nights · {guests === 1 ? "one guest" : "two guests"}
+          {tier.nights} nights · {formatGuests(guests)}
         </p>
       </div>
 

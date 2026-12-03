@@ -5,7 +5,7 @@ import type { Departure } from "@/contracts";
 import { CtaButton } from "@/components/ui/CtaLink";
 import { Label } from "@/components/ui/Label";
 import { cn } from "@/lib/cn";
-import { formatCalendarDate, formatFullDay, formatPrice } from "@/lib/format";
+import { capitalize, formatCalendarDate, formatFullDay, formatGuests, formatPrice } from "@/lib/format";
 import { formatUtcTime } from "@/lib/time";
 import { experienceOf, type Mission, partyOf, type Quote, suiteOf, tierOf } from "@/domain/mission";
 import { findCountry } from "../countries";
@@ -68,7 +68,7 @@ export function ConfirmStep({
           <Row term="Experience" value={experienceOf(mission).name} />
         </Review>
         <Review step="guests" mission={mission} onEdit={onEdit}>
-          <Row term="Guests" value={guests === 1 ? "One" : "Two"} />
+          <Row term="Guests" value={capitalize(formatGuests(guests))} />
           <Row term="Lead guest" value={guest.fullName} />
           <Row term="Email" value={guest.email} />
           <Row term="Phone" value={fullPhone(guest).replace(/^(\+\d{1,3}?)(\d{3,4})(\d+)$/, "$1 $2 $3")} />

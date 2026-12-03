@@ -30,6 +30,15 @@ export const formatArea = (m2: number): string => `${upToOneDecimal.format(m2)} 
 export const formatCount = (count: number, one: string, many: string): string =>
   `${whole.format(count)} ${count === 1 ? one : many}`;
 
+/** "two guests" → "Two guests", for a value that starts a line. */
+export const capitalize = (text: string): string => text.charAt(0).toUpperCase() + text.slice(1);
+
+const guestWords = ["one", "two", "three", "four"] as const;
+
+/** "one guest", "two guests": a party in words, as the site writes it; past four, in figures. */
+export const formatGuests = (count: number): string =>
+  `${guestWords[count - 1] ?? whole.format(count)} ${count === 1 ? "guest" : "guests"}`;
+
 /* ------------------------------------------------------------------ */
 /* Prices                                                              */
 /* ------------------------------------------------------------------ */

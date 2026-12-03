@@ -5,7 +5,7 @@ import type { Reservation } from "@/contracts";
 import { CtaButton, CtaLink } from "@/components/ui/CtaLink";
 import { Label, LiveDot } from "@/components/ui/Label";
 import { MaskText } from "@/components/ui/MaskText";
-import { formatDay, formatUsd } from "@/lib/format";
+import { formatDay, formatGuests, formatUsd } from "@/lib/format";
 import { downloadCalendar } from "../ics";
 import { SuccessPlanet } from "./SuccessPlanet";
 
@@ -34,7 +34,7 @@ export function Success({ reservation }: { readonly reservation: Reservation }) 
     { term: "Flight", value: `${departure.code} · ${formatDay(departure.launchDate)}` },
     { term: "From", value: departure.launchSite },
     { term: "Mission", value: `${tier.name} · ${tier.nights} nights` },
-    { term: "Suite", value: `${cabin.name} · ${guests === 1 ? "one guest" : `${guests} guests`}` },
+    { term: "Suite", value: `${cabin.name} · ${formatGuests(guests)}` },
     { term: "Stay", value: reservation.totalPriceUsd === null ? "Quoted by the concierge" : formatUsd(reservation.totalPriceUsd) },
   ];
 
