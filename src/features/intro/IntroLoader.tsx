@@ -1,8 +1,8 @@
 "use client";
 
-import { introPlayed } from "./introStore";
+import { introPlayed } from "@/lib/intro/store";
 import { COUNTDOWN_SECONDS } from "./utils/readout";
-import { useIntroPhase } from "./hooks/useIntroPhase";
+import { useIntroPhase } from "@/hooks/useIntroPhase";
 import { useIntroSequence } from "./hooks/useIntroSequence";
 
 /**

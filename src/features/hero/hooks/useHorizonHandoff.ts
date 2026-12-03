@@ -1,8 +1,8 @@
 "use client";
 
 import { useCallback, useRef } from "react";
-import { registerIntroAsset, settleIntroAsset, trackIntroAsset } from "@/features/intro/introAssets";
-import { introPlayed, onIntroLaunch } from "@/features/intro/introStore";
+import { registerIntroAsset, settleIntroAsset, trackIntroAsset } from "@/lib/intro/assets";
+import { introPlayed, onIntroLaunch } from "@/lib/intro/store";
 import { deferInContext, gsap, MOTION_OK, useGSAP } from "@/lib/gsap";
 import { LIMB_TOP } from "@/components/three/planet/config";
 

@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { CtaButton } from "@/components/ui/CtaLink";
 import { Label } from "@/components/ui/Label";
-import { useIntroPhase } from "@/features/intro/hooks/useIntroPhase";
+import { useIntroPhase } from "@/hooks/useIntroPhase";
 import { setConsent, useConsent } from "./consent";
 
 /** Long enough after the hand-off that the hero lands first. */

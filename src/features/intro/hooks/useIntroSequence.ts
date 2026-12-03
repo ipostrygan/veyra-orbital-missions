@@ -3,9 +3,9 @@
 import { useRef, useState } from "react";
 import { gsap, useGSAP } from "@/lib/gsap";
 import { prefersReducedMotion } from "@/lib/motion";
-import { INTRO } from "../config";
-import { getIntroAssetProgress, trackIntroAsset } from "../introAssets";
-import { getIntroPhase, launchIntro, writeAttribute } from "../introStore";
+import { INTRO } from "@/lib/intro/config";
+import { getIntroAssetProgress, trackIntroAsset } from "@/lib/intro/assets";
+import { getIntroPhase, launchIntro, writeAttribute } from "@/lib/intro/store";
 import { altitudeAt, countdownAt } from "../utils/readout";
 
 /** Share of the remaining gap the shown progress closes each 60fps frame. */

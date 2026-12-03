@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import Lenis from "lenis";
-import { useIntroPhase } from "@/features/intro/hooks/useIntroPhase";
+import { useIntroPhase } from "@/hooks/useIntroPhase";
 import { gsap, ScrollTrigger } from "@/lib/gsap";
 import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 

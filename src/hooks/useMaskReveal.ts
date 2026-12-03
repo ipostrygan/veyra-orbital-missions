@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef } from "react";
-import { onIntroLaunch } from "@/features/intro/introStore";
+import { onIntroLaunch } from "@/lib/intro/store";
 import { deferInContext, gsap, MOTION_OK, useGSAP } from "@/lib/gsap";
 
 type MaskRevealOptions = {
