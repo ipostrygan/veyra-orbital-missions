@@ -1,6 +1,6 @@
 "use client";
 
-import { useWordmarkLine } from "./useWordmarkLine";
+import { useWordmarkLine } from "./hooks/useWordmarkLine";
 
 /**
  * "VEYRA ——— ORBITAL", the loader's opening frame closing the page: the

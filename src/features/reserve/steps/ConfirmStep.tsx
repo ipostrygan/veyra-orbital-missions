@@ -12,7 +12,7 @@ import { findCountry } from "../utils/countries";
 import { formatPhone, type GuestDetails } from "../form";
 import { StepLink } from "../StepLink";
 import { formatStepIndex, type StepId, steps } from "../steps";
-import type { HoldStatus } from "../useHoldSeat";
+import type { HoldStatus } from "../hooks/useHoldSeat";
 
 type ConfirmStepProps = {
   readonly mission: Mission;

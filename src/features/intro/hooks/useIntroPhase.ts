@@ -1,7 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import { getIntroPhase, type IntroPhase, subscribeIntroPhase } from "./introStore";
+import { getIntroPhase, type IntroPhase, subscribeIntroPhase } from "../introStore";
 
 const getServerSnapshot = (): IntroPhase => "pending";
 

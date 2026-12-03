@@ -8,8 +8,8 @@ import { useNearView } from "@/hooks/useNearView";
 import { cn } from "@/lib/cn";
 import { CabinCaption } from "./CabinCaption";
 import { CabinDetail } from "./CabinDetail";
-import { useCabins } from "./useCabins";
-import { useCabinSequence } from "./useCabinSequence";
+import { useCabins } from "./hooks/useCabins";
+import { useCabinSequence } from "./hooks/useCabinSequence";
 
 /*
  * The stage's three slots. Each class string places one empty slot box, and

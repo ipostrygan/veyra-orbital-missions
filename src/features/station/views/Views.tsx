@@ -5,7 +5,7 @@ import type { CSSProperties } from "react";
 import { Label } from "@/components/ui/Label";
 import { cn } from "@/lib/cn";
 import { type ViewPass, type ViewTag, passes } from "./data";
-import { useViewsSequence } from "./useViewsSequence";
+import { useViewsSequence } from "./hooks/useViewsSequence";
 
 /**
  * Sizes the photograph's frame to cover its figure (a size container) at

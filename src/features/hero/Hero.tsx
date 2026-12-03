@@ -5,7 +5,7 @@ import { IndexLabel, Label } from "@/components/ui/Label";
 import { MaskText } from "@/components/ui/MaskText";
 import { SplitWords } from "@/components/ui/SplitWords";
 import { HeroVisual } from "./HeroVisual";
-import { useHeroSequence } from "./useHeroSequence";
+import { useHeroSequence } from "./hooks/useHeroSequence";
 
 /**
  * Chapter one. First screen: the headline over the top of the planet.

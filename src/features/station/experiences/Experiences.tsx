@@ -7,7 +7,7 @@ import { cn } from "@/lib/cn";
 import { ExperienceCard } from "./ExperienceCard";
 import { ExperienceDetail } from "./ExperienceDetail";
 import { experiences } from "./data";
-import { FIELD_PERSPECTIVE, useMicrogravity } from "./useMicrogravity";
+import { FIELD_PERSPECTIVE, useMicrogravity } from "./hooks/useMicrogravity";
 
 /** The field is a size container, so the cards' resting places are fractions of it. */
 const fieldStyle = { perspective: `${FIELD_PERSPECTIVE}px` } as CSSProperties;

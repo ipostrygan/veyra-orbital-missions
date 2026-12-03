@@ -4,8 +4,8 @@ import { useCallback, useRef, useState } from "react";
 import type { Reservation } from "@/contracts";
 import type { Manifest } from "@/domain/useManifest";
 import { createReservation, unavailable } from "@/lib/api";
-import { earliestStep, toReservationInput, validateStep } from "./form";
-import { outcomeFor, type SoldOutNotice } from "./utils/holdOutcome";
+import { earliestStep, toReservationInput, validateStep } from "../form";
+import { outcomeFor, type SoldOutNotice } from "../utils/holdOutcome";
 import type { ReservationForm } from "./useReservation";
 
 export type HoldStatus =

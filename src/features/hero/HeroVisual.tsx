@@ -7,7 +7,7 @@ import { useInView } from "@/hooks/useInView";
 import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 import { cn } from "@/lib/cn";
 import { HorizonLight } from "./HorizonLight";
-import { useHorizonHandoff } from "./useHorizonHandoff";
+import { useHorizonHandoff } from "./hooks/useHorizonHandoff";
 
 /** One loader, shared by next/dynamic and the intro's progress tracking. */
 const loadPlanetScene = () => import("@/components/three/planet/PlanetScene");

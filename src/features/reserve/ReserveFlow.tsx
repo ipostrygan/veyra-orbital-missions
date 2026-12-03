@@ -19,9 +19,9 @@ import { formatStepIndex, type StepId, stepAt, stepIndex, steps } from "./steps"
 import { HeldReservation } from "./success/HeldReservation";
 import { Success } from "./success/Success";
 import { MobileSummary, SummaryCard } from "./Summary";
-import { useHoldSeat } from "./useHoldSeat";
-import { useReservation } from "./useReservation";
-import { useStepEnter } from "./useStepEnter";
+import { useHoldSeat } from "./hooks/useHoldSeat";
+import { useReservation } from "./hooks/useReservation";
+import { useStepEnter } from "./hooks/useStepEnter";
 
 /**
  * The draft lives in sessionStorage, which the server can't see, and with

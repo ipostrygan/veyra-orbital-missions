@@ -9,7 +9,7 @@ import { useNearView } from "@/hooks/useNearView";
 import { useParallax } from "@/hooks/useParallax";
 import { usePointerLight } from "@/hooks/usePointerLight";
 import { MissionCard } from "./MissionCard";
-import { useMissions } from "./useMissions";
+import { useMissions } from "./hooks/useMissions";
 
 /**
  * Chapter four, the missions: Orbit, Apogee and Zenith as three cards over

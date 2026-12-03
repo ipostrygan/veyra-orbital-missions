@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import type { Tier } from "@/contracts";
 import { getTiers } from "@/lib/api";
-import { joinMissions, type MissionOffer } from "./data";
+import { joinMissions, type MissionOffer } from "../data";
 
 /**
  * The three missions, with figures from GET /api/tiers. Starts from the

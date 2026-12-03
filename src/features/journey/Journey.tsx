@@ -7,7 +7,7 @@ import { JourneyChapter } from "./JourneyChapter";
 import { JourneyHud } from "./JourneyHud";
 import { JourneyVisual } from "./JourneyVisual";
 import { SPHERE_CSS } from "./sphere";
-import { useJourneySequence } from "./useJourneySequence";
+import { useJourneySequence } from "./hooks/useJourneySequence";
 
 /** Type sizes follow the sphere, so the copy always fits inside it. */
 const sizing = {

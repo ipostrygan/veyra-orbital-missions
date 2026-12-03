@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { getCabinTypes } from "@/lib/api";
-import { type Cabin, type CabinSpecs, joinCabins, seededSpecs } from "./data";
+import { type Cabin, type CabinSpecs, joinCabins, seededSpecs } from "../data";
 
 export type CabinsSource = "seed" | "live";
 

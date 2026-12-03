@@ -2,8 +2,8 @@
 
 import { introPlayed } from "./introStore";
 import { COUNTDOWN_SECONDS } from "./utils/readout";
-import { useIntroPhase } from "./useIntroPhase";
-import { useIntroSequence } from "./useIntroSequence";
+import { useIntroPhase } from "./hooks/useIntroPhase";
+import { useIntroSequence } from "./hooks/useIntroSequence";
 
 /**
  * Black screen, "VEYRA" and "ORBITAL" at the edges, a 1px line growing
