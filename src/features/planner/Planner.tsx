@@ -12,7 +12,7 @@ import { MissionQuote } from "./MissionQuote";
 import { PlannerVisual } from "./PlannerVisual";
 import type { View } from "./scene/views";
 import { SentenceBuilder } from "./SentenceBuilder";
-import { useManifest } from "@/domain/useManifest";
+import { useManifest } from "@/hooks/useManifest";
 
 /** Which slots move the camera: the suite flies to the station, the launch window back to the route. */
 const viewForSlot: Partial<Record<Slot, View>> = { suite: "station", season: "route" };

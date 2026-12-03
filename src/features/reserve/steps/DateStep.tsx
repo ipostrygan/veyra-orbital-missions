@@ -7,7 +7,7 @@ import { cn } from "@/lib/cn";
 import { formatDay, formatShortDay, formatWeekday } from "@/lib/format";
 import { formatUtcTime } from "@/lib/time";
 import { canBoard, findDeparture, type Season, seasonOfLaunch } from "@/domain/mission";
-import type { ManifestStatus } from "@/domain/useManifest";
+import type { ManifestStatus } from "@/hooks/useManifest";
 import { FieldMessages } from "../Field";
 import { fieldId } from "../utils/form";
 import type { SoldOutNotice } from "../utils/holdOutcome";

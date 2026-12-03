@@ -2,7 +2,7 @@
 
 import { useCallback, useRef, useState } from "react";
 import type { Reservation } from "@/contracts";
-import type { Manifest } from "@/domain/useManifest";
+import type { Manifest } from "@/hooks/useManifest";
 import { createReservation, unavailable } from "@/lib/api";
 import { earliestStep, toReservationInput, validateStep } from "../utils/form";
 import { outcomeFor, type SoldOutNotice } from "../utils/holdOutcome";

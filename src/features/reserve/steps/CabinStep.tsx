@@ -15,7 +15,7 @@ import {
   tiers,
 } from "@/domain/mission";
 import { formatArea, formatPriceCompact, formatUsdCompact } from "@/lib/format";
-import type { CatalogIds } from "@/domain/useManifest";
+import type { CatalogIds } from "@/domain/manifest";
 import { missionStories } from "@/domain/missionStories";
 import { type Picture, suiteSpecs, tierPictures } from "../catalog";
 import { FieldMessages } from "../Field";

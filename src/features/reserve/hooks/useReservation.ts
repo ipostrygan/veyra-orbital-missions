@@ -3,7 +3,7 @@
 import { useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useMemo, useReducer, useRef } from "react";
 import type { Slot } from "@/domain/mission";
-import type { Manifest } from "@/domain/useManifest";
+import type { Manifest } from "@/hooks/useManifest";
 import { prefersReducedMotion } from "@/lib/motion";
 import {
   type FieldName,

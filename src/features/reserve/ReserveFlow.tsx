@@ -1,12 +1,12 @@
 "use client";
 
 import { useSearchParams } from "next/navigation";
-import type { FormEvent, ReactNode } from "react";
+import type { ReactNode, SubmitEvent } from "react";
 import { CtaButton } from "@/components/ui/CtaLink";
 import { Label } from "@/components/ui/Label";
 import { cn } from "@/lib/cn";
 import { findDeparture, type PartyId, partyOf, quoteMission, seasonOf } from "@/domain/mission";
-import { useManifest } from "@/domain/useManifest";
+import { useManifest } from "@/hooks/useManifest";
 import { useHydrated } from "@/hooks/useHydrated";
 import { ReserveSkeleton } from "./ReserveSkeleton";
 import { StepRail } from "./StepRail";
@@ -57,7 +57,7 @@ function Flow() {
   const departure = findDeparture(manifest.departures, draft.departureId) ?? null;
   const departuresLoading = manifest.departures === null && manifest.status !== "failed";
 
-  const submit = (event: FormEvent<HTMLFormElement>) => {
+  const submit = (event: SubmitEvent<HTMLFormElement>) => {
     event.preventDefault();
     // Enter in a field moves on a step; only the last step holds the seat.
     if (step === "confirm") void hold.submit();

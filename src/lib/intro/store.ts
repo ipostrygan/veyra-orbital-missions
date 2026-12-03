@@ -1,4 +1,4 @@
-import { INTRO, type IntroAttribute } from "./config";
+import type { IntroAttribute } from "./config";
 
 /**
  * Intro phase, shared outside React so animations can react to the launch
@@ -67,11 +67,6 @@ export function onIntroLaunch(callback: () => void): () => void {
 /** The loader's last frame: hero listeners take over, then the loader leaves. */
 export function launchIntro(): void {
   if (getIntroPhase() !== "playing") return;
-  try {
-    sessionStorage.setItem(INTRO.storageKey, "1");
-  } catch {
-    // Storage unavailable (privacy mode): the intro simply plays again.
-  }
   writeAttribute("done");
   setPhase("done");
   const listeners = [...launchListeners];
