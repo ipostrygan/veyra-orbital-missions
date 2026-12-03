@@ -77,7 +77,8 @@ export function useScrollChapter<T extends HTMLElement>({
       });
       return () => mm.revert();
     },
-    // `build` is expected to be stable (module-level or memoised).
+    // `build` is read when the timeline is made and is not a dependency:
+    // a new function each render doesn't rebuild the chapter.
     { scope: ref, dependencies: [length, scrub, pinNarrow, fallback] },
   );
 

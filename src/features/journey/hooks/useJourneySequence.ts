@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useRef } from "react";
+import { useRef } from "react";
 import { useScrollChapter } from "@/hooks/useScrollChapter";
 import { BEAT, handoverAt, JOURNEY_LENGTH } from "../chapters";
 import type { JourneyProgress } from "../utils/progress";
@@ -132,10 +132,8 @@ function buildJourneyTimeline(timeline: gsap.core.Timeline, root: HTMLElement, p
  */
 export function useJourneySequence<T extends HTMLElement>() {
   const progress = useRef<JourneyProgress>({ chapter: 0, position: 0 });
-  const build = useCallback(
-    (timeline: gsap.core.Timeline, root: HTMLElement) => buildJourneyTimeline(timeline, root, progress.current),
-    [],
-  );
+  const build = (timeline: gsap.core.Timeline, root: HTMLElement) =>
+    buildJourneyTimeline(timeline, root, progress.current);
   const ref = useScrollChapter<T>({ length: LENGTH, scrub: 1, pinNarrow: true, fallback: "none", build });
   return { ref, progress };
 }

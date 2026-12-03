@@ -1,6 +1,6 @@
 "use client";
 
-import { type RefObject, useCallback, useRef } from "react";
+import { type RefObject, useRef } from "react";
 import { type ChapterMedia, useScrollChapter } from "@/hooks/useScrollChapter";
 
 /** Pinned for this many viewport heights of scroll. */
@@ -62,11 +62,8 @@ function buildHeroTimeline(
  */
 export function useHeroSequence<T extends HTMLElement>() {
   const progress = useRef(0);
-  const build = useCallback(
-    (timeline: gsap.core.Timeline, root: HTMLElement, media: ChapterMedia) =>
-      buildHeroTimeline(timeline, root, progress, media),
-    [],
-  );
+  const build = (timeline: gsap.core.Timeline, root: HTMLElement, media: ChapterMedia) =>
+    buildHeroTimeline(timeline, root, progress, media);
   const ref = useScrollChapter<T>({ length: LENGTH, scrub: 1, pinNarrow: true, fallback: "none", build });
   return { ref, progress };
 }
