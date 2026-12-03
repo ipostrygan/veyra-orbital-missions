@@ -48,7 +48,7 @@ export function Hero() {
                 7 nights · 408 km · First departure 2031
               </Label>
               <div className="flex flex-wrap items-center gap-3">
-                <CtaLink href="#booking">Reserve a seat</CtaLink>
+                <CtaLink href="/reserve">Reserve a seat</CtaLink>
                 <CtaLink href="#journey" variant="ghost" arrow={false}>
                   Discover the journey
                 </CtaLink>
