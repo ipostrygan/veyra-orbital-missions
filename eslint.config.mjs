@@ -9,6 +9,14 @@ const eslintConfig = defineConfig([
     rules: {
       "@typescript-eslint/no-explicit-any": "error",
       "@typescript-eslint/consistent-type-imports": "error",
+      // async/await over promise chains (AGENTS.md). `.catch` isn't listed: Zod schemas use it too.
+      "no-restricted-syntax": [
+        "error",
+        {
+          selector: "CallExpression[callee.property.name=/^(then|finally)$/]",
+          message: "Use async/await instead of a promise chain (in an effect: an async function called with void).",
+        },
+      ],
     },
   },
   // Override default ignores of eslint-config-next.
