@@ -16,11 +16,13 @@ export function useMissions(enabled: boolean): { readonly missions: readonly Mis
   useEffect(() => {
     if (!enabled) return;
     let cancelled = false;
-    void getTiers().then((result) => {
+    const load = async () => {
+      const result = await getTiers();
       if (cancelled) return;
       if (result.ok) setLive(result.data);
       else console.warn("Missions: showing seeded figures,", result.error.message);
-    });
+    };
+    void load();
     return () => {
       cancelled = true;
     };

@@ -17,10 +17,16 @@ export function settleIntroAsset(name: string): void {
 /** Registers `task` and settles it when the promise does. */
 export function trackIntroAsset(name: string, task: Promise<unknown>): void {
   registerIntroAsset(name);
-  task.then(
-    () => settleIntroAsset(name),
-    () => settleIntroAsset(name),
-  );
+  void settleWhenDone(name, task);
+}
+
+async function settleWhenDone(name: string, task: Promise<unknown>): Promise<void> {
+  try {
+    await task;
+  } catch {
+    // A failure counts as settled: the loader never waits on what will not arrive.
+  }
+  settleIntroAsset(name);
 }
 
 /** Share of registered assets that have settled, 0 to 1. */

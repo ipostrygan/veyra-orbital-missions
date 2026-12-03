@@ -41,7 +41,8 @@ export function useManifest(enabled: boolean): Manifest {
   useEffect(() => {
     if (!enabled) return;
     let cancelled = false;
-    void Promise.all([getTiers(), getCabinTypes(), getDepartures()]).then(([tiers, cabins, departures]) => {
+    const load = async () => {
+      const [tiers, cabins, departures] = await Promise.all([getTiers(), getCabinTypes(), getDepartures()]);
       if (cancelled) return;
       setSettled({ attempt, ok: departures.ok });
       if (!tiers.ok && !cabins.ok && !departures.ok) {
@@ -55,7 +56,8 @@ export function useManifest(enabled: boolean): Manifest {
         departures: departures.ok ? departures.data : current.departures,
         live: true,
       }));
-    });
+    };
+    void load();
     return () => {
       cancelled = true;
     };

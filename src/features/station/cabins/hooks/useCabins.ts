@@ -18,11 +18,13 @@ export function useCabins(enabled: boolean): { readonly cabins: readonly Cabin[]
   useEffect(() => {
     if (!enabled) return;
     let cancelled = false;
-    void getCabinTypes().then((result) => {
+    const load = async () => {
+      const result = await getCabinTypes();
       if (cancelled) return;
       if (result.ok) setLive(result.data);
       else console.warn("Cabins: showing seeded figures,", result.error.message);
-    });
+    };
+    void load();
     return () => {
       cancelled = true;
     };

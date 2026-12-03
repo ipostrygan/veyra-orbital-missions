@@ -46,7 +46,7 @@ async function request<S extends z.ZodType<{ data: unknown }>>(
     return { ok: false, status: 0, error: unavailable };
   }
 
-  const body: unknown = await response.json().catch(() => null);
+  const body = await readJson(response);
   if (response.ok) {
     const parsed = schema.safeParse(body);
     if (parsed.success) return { ok: true, data: parsed.data.data };
@@ -60,6 +60,15 @@ async function request<S extends z.ZodType<{ data: unknown }>>(
     status: response.status,
     error: parsedError.success ? parsedError.data.error : unavailable,
   };
+}
+
+/** The response body as JSON, or null when it isn't JSON (an HTML error page, an empty 204). */
+async function readJson(response: Response): Promise<unknown> {
+  try {
+    return await response.json();
+  } catch {
+    return null;
+  }
 }
 
 export const getTiers = (): Promise<ApiResult<Tier[]>> => request("/tiers", tierListSchema);

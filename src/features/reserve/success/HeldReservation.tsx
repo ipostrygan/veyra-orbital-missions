@@ -25,12 +25,14 @@ export function HeldReservation({ reference }: { readonly reference: string }) {
   useEffect(() => {
     if (!parsed.success) return;
     let cancelled = false;
-    void getReservation(parsed.data).then((result) => {
+    const load = async (reference: string) => {
+      const result = await getReservation(reference);
       if (cancelled) return;
       if (result.ok) setState({ kind: "found", reservation: result.data });
       else if (result.status === 404 || result.status === 422) setState({ kind: "missing" });
       else setState({ kind: "failed", message: result.error.message });
-    });
+    };
+    void load(parsed.data);
     return () => {
       cancelled = true;
     };

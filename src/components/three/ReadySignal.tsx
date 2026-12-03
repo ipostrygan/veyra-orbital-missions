@@ -19,10 +19,15 @@ export function ReadySignal({ onReady }: { readonly onReady: () => void }) {
   useEffect(() => {
     let cancelled = false;
     let frame = 0;
-    const signal = () => {
+    const compile = async () => {
+      try {
+        await gl.compileAsync(scene, camera);
+      } catch {
+        // A failed precompile still shows the canvas: shaders compile on the first draw instead.
+      }
       if (!cancelled) frame = requestAnimationFrame(() => ready());
     };
-    gl.compileAsync(scene, camera).then(signal, signal);
+    void compile();
     return () => {
       cancelled = true;
       cancelAnimationFrame(frame);
