@@ -1,7 +1,7 @@
 "use client";
 
 import { useSearchParams } from "next/navigation";
-import { useCallback, useEffect, useMemo, useReducer, useRef } from "react";
+import { useEffect, useMemo, useReducer, useRef } from "react";
 import type { Slot } from "@/domain/mission";
 import type { Manifest } from "@/hooks/useManifest";
 import { prefersReducedMotion } from "@/lib/motion";
@@ -24,8 +24,7 @@ import { parseStep, STEP_PARAM, type StepId, stepAt, stepHref, stepIndex } from 
  * The reservation being filled in: the draft, its errors and the current
  * step. The URL holds the step (pushState, so Back walks the steps) and the
  * mission; the draft is mirrored to sessionStorage on every change. The
- * state itself is `reservationReducer`; the callbacks here only dispatch,
- * so typing in a field doesn't remake them.
+ * state itself is `reservationReducer`; the commands here only dispatch.
  */
 export function useReservation(manifest: Manifest) {
   const params = useSearchParams();
@@ -65,10 +64,10 @@ export function useReservation(manifest: Manifest) {
   }, [draft, attempt]);
 
   /** The seat is held: forget the draft and its key for good. */
-  const finish = useCallback(() => {
+  const finish = () => {
     finished.current = true;
     clearDraft();
-  }, []);
+  };
 
   // Focus moves after the error has rendered, so it is announced with the
   // field. If the error is on another step, it waits for that step to mount.
@@ -82,40 +81,32 @@ export function useReservation(manifest: Manifest) {
     control.scrollIntoView({ block: "center", behavior: prefersReducedMotion() ? "auto" : "smooth" });
   }, [focus, step]);
 
-  const goTo = useCallback(
-    (target: StepId) => {
-      if (target === step) return;
-      window.history.pushState(null, "", stepHref(draft.mission, target));
-    },
-    [draft.mission, step],
-  );
+  const goTo = (target: StepId) => {
+    if (target === step) return;
+    window.history.pushState(null, "", stepHref(draft.mission, target));
+  };
 
-  const chooseSlot = useCallback((slot: Slot, id: string) => dispatch({ type: "chooseSlot", slot, id, live }), [live]);
-  const chooseDeparture = useCallback((id: string) => dispatch({ type: "chooseDeparture", id, live }), [live]);
-  const setGuest = useCallback(
-    <K extends GuestField>(field: K, value: GuestDetails[K]) => dispatch({ type: "setGuest", field, value, live }),
-    [live],
-  );
+  const chooseSlot = (slot: Slot, id: string) => dispatch({ type: "chooseSlot", slot, id, live });
+  const chooseDeparture = (id: string) => dispatch({ type: "chooseDeparture", id, live });
+  const setGuest = <K extends GuestField>(field: K, value: GuestDetails[K]) =>
+    dispatch({ type: "setGuest", field, value, live });
   /** On blur: a field the visitor has typed into (or that already shows an error) is checked. */
-  const blur = useCallback((field: FieldName) => dispatch({ type: "blur", field, live }), [live]);
+  const blur = (field: FieldName) => dispatch({ type: "blur", field, live });
   /** Shows errors and focuses the first. */
-  const reveal = useCallback((found: FormErrors) => dispatch({ type: "reveal", errors: found }), []);
+  const reveal = (found: FormErrors) => dispatch({ type: "reveal", errors: found });
   /** A flight the API turned down: marked on step 1 and deselected. */
-  const markUnavailable = useCallback(
-    (id: string, reason: string) => dispatch({ type: "markUnavailable", id, reason }),
-    [],
-  );
-  const setAttempt = useCallback((next: Attempt | null) => dispatch({ type: "setAttempt", attempt: next }), []);
+  const markUnavailable = (id: string, reason: string) => dispatch({ type: "markUnavailable", id, reason });
+  const setAttempt = (next: Attempt | null) => dispatch({ type: "setAttempt", attempt: next });
 
   /** Validates the step; moves on if it's complete, otherwise shows its errors. */
-  const next = useCallback(() => {
+  const next = () => {
     const found = validateStep(step, draft, context);
     if (Object.keys(found).length > 0) {
       reveal(found);
       return;
     }
     goTo(stepAt(stepIndex(step) + 1).id);
-  }, [step, draft, context, reveal, goTo]);
+  };
 
   return {
     draft,

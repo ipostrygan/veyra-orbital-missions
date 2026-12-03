@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import type { Reservation } from "@/contracts";
 import type { Manifest } from "@/hooks/useManifest";
 import { createReservation, unavailable } from "@/lib/api";
@@ -37,7 +37,7 @@ export function useHoldSeat(
   const [notice, setNotice] = useState<SoldOutNotice | null>(null);
   const sending = useRef(false);
 
-  const submit = useCallback(async () => {
+  const submit = async () => {
     if (sending.current) return;
 
     const found = validateStep("confirm", draft, context);
@@ -100,9 +100,9 @@ export function useHoldSeat(
       case "failed":
         setStatus({ kind: "failed", message: outcome.message });
     }
-  }, [draft, context, attempt, setAttempt, reveal, goTo, markUnavailable, finish, ids, reload]);
+  };
 
-  const dismiss = useCallback(() => setStatus({ kind: "idle" }), []);
+  const dismiss = () => setStatus({ kind: "idle" });
 
   return { status, notice, submit, dismiss } as const;
 }

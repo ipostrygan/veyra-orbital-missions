@@ -1,7 +1,7 @@
 "use client";
 
 import Form from "next/form";
-import { useCallback, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { BackgroundWord } from "@/components/ui/BackgroundWord";
 import { IndexLabel, Label, LiveDot } from "@/components/ui/Label";
 import { MaskText } from "@/components/ui/MaskText";
@@ -30,11 +30,11 @@ export function Planner() {
   const near = useNearView(section, "150% 0px");
   const { rates, departures, live } = useManifest(near);
 
-  const choose = useCallback((slot: Slot, id: string) => {
+  const choose = (slot: Slot, id: string) => {
     setMission((current) => withChoice(current, slot, id));
     const next = viewForSlot[slot];
     if (next) setView(next);
-  }, []);
+  };
 
   return (
     <section
